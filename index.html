@@ -77,27 +77,52 @@ label.btn{cursor:pointer;text-align:center;justify-content:center}
 .impmsg.err{display:block;background:var(--dangerbg);border:1px solid #f2dcd9;color:var(--danger)}
 .impmsg.ok{display:block;background:#eef7f1;border:1px solid #cfe6d8;color:#14603f}
 /* worksheet row */
-.ws{border:1px solid var(--line);border-radius:16px;padding:11px;margin-bottom:10px;background:#fff}
-.wtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.witem{font-size:15px;font-weight:800;word-break:break-word;line-height:1.3}
-.wmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;align-items:center}
-.tag{background:#eef2ee;border:1px solid #e2e9e3;border-radius:999px;padding:2px 9px;font-size:11.5px;color:#3d5147}
+.ws{border:1px solid var(--line);border-radius:14px;padding:9px 10px;margin-bottom:8px;background:#fff}
+.wtop{display:flex;justify-content:space-between;align-items:flex-start;gap:6px}
+.witem{font-size:14.5px;font-weight:800;word-break:break-word;line-height:1.25}
+.wmeta{display:flex;gap:5px;flex-wrap:wrap;margin-top:3px;align-items:center}
+.tag{background:#eef2ee;border:1px solid #e2e9e3;border-radius:999px;padding:1px 8px;font-size:11px;color:#3d5147}
 .tag.bn{background:#f2f7f3;color:#20503a;font-weight:700;font-variant-numeric:tabular-nums}
-.acts{display:flex;gap:6px;flex-shrink:0}
-.iconbtn{background:#f4f7f4;border:1px solid var(--line);width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#3d5147}
+.acts{display:flex;gap:5px;flex-shrink:0}
+.iconbtn{background:#f4f7f4;border:1px solid var(--line);width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:13.5px;color:#3d5147}
 .iconbtn.del{background:#fdf2f1;border-color:#f2dcd9;color:var(--danger)}
-.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
-.cbox{border:1px solid var(--line);border-radius:12px;padding:6px 3px 5px;text-align:center;background:#fbfcfb;min-width:0}
-.cbox .lbl{font-size:10.5px;color:var(--muted);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cbox .val{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
-.cbox .kg{font-size:10.5px;color:#5f6f66;font-variant-numeric:tabular-nums;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cbtn{display:flex;gap:4px;margin-top:5px}
-.cbtn button{flex:1;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:20px;font-weight:800;line-height:1;color:var(--brand);padding:0}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
+.cbox{border:1px solid var(--line);border-radius:11px;padding:5px 2px 4px;text-align:center;background:#fbfcfb;min-width:0}
+.cbox .lbl{font-size:10px;color:var(--muted);margin-bottom:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbox .val{font-size:19px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.cbox .kg{font-size:10px;color:#5f6f66;font-variant-numeric:tabular-nums;margin-top:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbtn{display:flex;gap:4px;margin-top:4px}
+.cbtn button{flex:1;height:38px;border-radius:9px;border:1px solid var(--line);background:#fff;font-size:19px;font-weight:800;line-height:1;color:var(--brand);padding:0}
 .cbtn button.minus{color:var(--danger);border-color:#f2dcd9;background:#fdf2f1}
 .cbtn button:active{transform:scale(.95)}
-.rowtot{display:flex;gap:10px;flex-wrap:wrap;margin-top:9px;font-size:12.5px;color:var(--muted);align-items:baseline}
-.rowtot b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
-.rowtot .loss b{color:var(--danger)}
+.rowtot{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.chip{background:#f5f8f5;border:1px solid var(--line);border-radius:9px;padding:4px 8px;font-size:11.5px;color:var(--muted);display:inline-flex;align-items:baseline;gap:5px}
+.chip b{color:var(--ink);font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.chip.loss{background:var(--dangerbg);border-color:#f2dcd9}
+.chip.loss b{color:var(--danger)}
+.chip.loss b .num{color:var(--danger)}
+.chip.zero b{color:var(--muted);font-weight:700}
+.cinput{width:100%;border:1.5px solid var(--brand);border-radius:8px;padding:1px 2px;font:inherit;font-size:17px;font-weight:800;text-align:center;background:#fff;color:var(--ink);font-variant-numeric:tabular-nums;-moz-appearance:textfield}
+.cinput::-webkit-outer-spin-button,.cinput::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.cbox .val[data-act]{cursor:pointer;border-bottom:1px dashed #b9cdc1;display:inline-block;min-width:60%}
+.undo{display:none;align-items:center;gap:10px;justify-content:space-between;background:#14211b;color:#fff;border-radius:12px;padding:9px 12px;font-size:12.5px;margin-bottom:10px}
+.undo.on{display:flex}
+.undo button{background:#fff;color:#14211b;border:none;border-radius:8px;padding:6px 12px;font-size:12.5px;font-weight:800;flex-shrink:0}
+.ftot{display:none;font-size:12px;color:#14603f;background:#eef7f1;border:1px solid #cfe6d8;border-radius:10px;padding:7px 9px;margin-top:8px;line-height:1.7}
+.ws.flash{animation:flash 1.4s ease-out}
+.logsheet{max-height:80vh;display:flex;flex-direction:column;padding:14px}
+.loghead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.loghead h3{margin:0;font-size:16px}
+.loghead button{background:#f4f7f4;border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:700}
+.loglist{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;margin:0 -4px;padding:0 4px}
+.logday{font-size:11px;color:var(--muted);background:#f6f9f6;border-radius:7px;padding:3px 8px;margin:8px 0 4px;direction:ltr;text-align:center;font-variant-numeric:tabular-nums}
+.logrow{display:flex;gap:7px;align-items:baseline;padding:6px 1px;border-bottom:1px solid #f0f3f0;font-size:12.5px}
+.logrow .t{direction:ltr;color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums;flex-shrink:0}
+.logrow .a{font-weight:700;flex-shrink:0}
+.logrow .d{color:var(--muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:left}
+html[dir="rtl"] .logrow .d{text-align:right}
+.logcap{font-size:11px;color:var(--muted);margin:8px 0 0;text-align:center}
+@keyframes flash{from{background:#e4f2e9}to{background:#fff}}
 .wrowline{display:flex;gap:8px;align-items:center;margin-top:7px;font-size:12px;color:var(--muted);flex-wrap:wrap}
 /* tour */
 .tour{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(9,24,17,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:70}
@@ -125,7 +150,7 @@ html[dir="ltr"] .help{right:14px}
 .qmore[open] summary:before{content:'▾ '}
 .linkbtn{background:none;border:none;color:var(--brand);font-size:12.5px;text-decoration:underline;padding:6px 0 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-@media(min-width:620px){.cbtn button{height:46px}.cbox .val{font-size:24px}}
+@media(min-width:620px){.cbtn button{height:44px}.cbox .val{font-size:22px}.ws{padding:11px 12px}}
 </style>
 <script></script>
 </head>
@@ -163,6 +188,16 @@ html[dir="ltr"] .help{right:14px}
         <input type="number" id="inWeight" inputmode="decimal" min="0" step="any" placeholder="50" autocomplete="off">
       </div>
     </div>
+    <div class="row" style="margin-top:10px">
+      <div>
+        <label for="inUnit" data-i18n="f.unit">الوحدة</label>
+        <select id="inUnit">
+          <option value="g" data-i18n="unit.g">جم</option>
+          <option value="kg" data-i18n="unit.kg">كجم</option>
+          <option value="t" data-i18n="unit.t">طن</option>
+        </select>
+      </div>
+    </div>
     <div class="row two" style="margin-top:10px">
       <div>
         <label for="inDate" data-i18n="f.date">التاريخ</label>
@@ -178,18 +213,6 @@ html[dir="ltr"] .help{right:14px}
       <button class="btn primary" id="btnAdd" data-i18n="f.add">إضافة سطر</button>
       <button class="btn ghost" id="btnCancelEdit" data-i18n="btn.cancelEdit" style="display:none">إلغاء التعديل</button>
     </div>
-    <details class="qmore" id="qMore">
-      <summary data-i18n="f.options2">خيارات: وحدة الوزن</summary>
-      <div class="row" style="margin-top:10px">
-        <div>
-          <label for="inUnit" data-i18n="f.weightUnit">وحدة الوزن</label>
-          <select id="inUnit">
-            <option value="g" data-i18n="unit.g">جم</option>
-            <option value="kg" data-i18n="unit.kg">كجم</option>
-          </select>
-        </div>
-      </div>
-    </details>
   </div>
 
   <div class="stats">
@@ -241,9 +264,12 @@ html[dir="ltr"] .help{right:14px}
         <div><label for="fItem" data-i18n="f.item">العميل / الصنف</label><select id="fItem"><option value="" data-i18n="filter.all">الكل</option></select></div>
         <div><label for="fBn" data-i18n="f.bn">BN</label><select id="fBn"><option value="" data-i18n="filter.all">الكل</option></select></div>
       </div>
+      <div class="ftot" id="fTotals"></div>
       <button class="btn ghost" id="btnClearFilter" data-i18n="filter.clear" style="margin-top:10px">مسح الفلتر</button>
     </details>
   </div>
+
+  <div class="undo" id="undoBar"><span id="undoText"></span><button type="button" id="btnUndo" data-i18n="undo.btn">تراجع</button></div>
 
   <div class="card">
     <div class="toolbar">
@@ -267,6 +293,7 @@ html[dir="ltr"] .help{right:14px}
       <button class="btn ghost" id="btnJson" data-i18n="exp.json">نسخة احتياطية</button>
       <label class="btn ghost" for="fileImport" id="lblImportJson" data-i18n="imp.json">استيراد نسخة JSON</label>
       <label class="btn ghost" for="fileImport" id="lblImportSheet" data-i18n="imp.xlsx" style="grid-column:1 / -1">استيراد من إكسل / CSV</label>
+      <button class="btn ghost" id="btnShare" data-i18n="exp.share" style="grid-column:1 / -1">مشاركة الملخص (واتساب)</button>
     </div>
     <input type="file" id="fileImport" class="sr" accept=".xlsx,.csv,.json,application/json,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
     <div class="impmsg" id="impMsg"></div>
@@ -276,6 +303,7 @@ html[dir="ltr"] .help{right:14px}
     </div>
     <div class="status" style="margin-top:10px"><span class="dot"></span><span id="storeStatus" data-i18n="status.ready">جاهز</span></div>
     <div class="status" id="backupLine" style="color:#7a5200"></div>
+    <button class="linkbtn" id="btnLog" type="button"><span data-i18n="log.open">السجل</span> <span id="logCount"></span></button>
   </div>
 
   <p class="foot" data-i18n="foot">بياناتك مش بتطلع من جهازك ومفيش أي سيرفر. الشغل بيشتغل أوفلاين تمامًا.</p>
@@ -285,6 +313,14 @@ html[dir="ltr"] .help{right:14px}
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="sheet"><h3 id="mTitle"></h3><p id="mBody"></p><div class="btns" id="mBtns"></div></div>
+</div>
+
+<div class="modal" id="logModal" role="dialog" aria-modal="true">
+  <div class="sheet logsheet">
+    <div class="loghead"><h3 data-i18n="log.title">السجل</h3><button type="button" id="logClose" data-i18n="log.close">إغلاق</button></div>
+    <div class="loglist" id="logList"></div>
+    <p class="logcap" id="logCap"></p>
+  </div>
 </div>
 
 <div class="tour" id="tour" role="dialog" aria-modal="true">
@@ -301,7 +337,13 @@ html[dir="ltr"] .help{right:14px}
 (function(){
 'use strict';
 var KEY='hasr_sheet_v3', OLDKEYS=['hasr_runs_v2','hasr_lost_v1'], DBNAME='hasr_db', STORE='kv', BKEY='hasr_last_backup', LKEY='hasr_lang', LEGKEY='hasr_legacy_v2';
-var recs=[], editing=null, sortMode='date_desc', focusId=null, LANG='ar';
+var recs=[], log=[], editing=null, sortMode='date_desc', focusId=null, LANG='ar';
+var LOGMAX=400;
+function logPush(type,item,bn,n){
+  log.push({id:'l'+Date.now().toString(36)+Math.random().toString(36).slice(2,6), at:new Date().toISOString(), type:type, item:String(item||''), bn:String(bn||''), n:+n||0});
+  if(log.length>LOGMAX) log=log.slice(log.length-LOGMAX);
+}
+function renderLogCount(){ var el=$('logCount'); if(el) el.textContent=log.length?('('+log.length+')'):'' }
 var filt={from:'',to:'',item:'',bn:'',q:''};
 function $(id){return document.getElementById(id)}
 function uid(){return 'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
@@ -317,9 +359,9 @@ var STR={
   'warn.title':'البيانات محفوظة على الجهاز ده بس',
   'warn.body':'لو مسحت بيانات المتصفح، أو غيّرت الجهاز، النسخة المحلية تروح. خد نسخة احتياطية أو ملف إكسل كل فترة.',
   'f.new':'سطر جديد','f.edit':'تعديل السطر','f.item':'العميل / الصنف','f.itemPh':'بسلة سادة «البستان»',
-  'f.bn':'BN','f.bnPh':'004','f.weight':'الوزن','f.weightUnit':'وحدة الوزن','f.date':'التاريخ','f.time':'الوقت',
+  'f.bn':'BN','f.bnPh':'004','f.weight':'الوزن','f.weightUnit':'وحدة الوزن','f.date':'التاريخ','f.time':'الوقت','f.unit':'الوحدة',
   'f.options':'خيارات','f.options2':'خيارات: وحدة الوزن','f.add':'إضافة سطر',
-  'btn.edit':'تعديل','btn.saveEdit':'حفظ التعديل','btn.cancelEdit':'إلغاء التعديل','btn.delete':'حذف','btn.cancel':'إلغاء',
+  'btn.edit':'تعديل','btn.dup':'نسخ السطر','c.editTip':'اكتب العدد على طول','btn.saveEdit':'حفظ التعديل','btn.cancelEdit':'إلغاء التعديل','btn.delete':'حذف','btn.cancel':'إلغاء',
   'stat.in':'إجمالي الدخول','stat.out':'إجمالي الخروج','stat.kilos':'إجمالي الكيلو','stat.loss':'الفاقد',
   'u.cartons':'كرتونة','unit.g':'جم','unit.kg':'كجم','unit.t':'طن','unit.gram':'جرام',
   'c.in':'دخول','c.out':'خروج','c.short':'عجز','c.sort':'فرز',
@@ -329,14 +371,14 @@ var STR={
   'list.empty':'لسه مفيش سطور. ابدأ بسطر جديد من فوق.','list.noMatch':'مفيش سطور مطابقة للفلتر.',
   'list.more':'بيتم عرض أول {n} سطر من {m}. ضيّق الفلتر عشان تشوف الباقي — الإجماليات والتصدير شاملين الكل.',
   'list.count':'({n} من {m})','list.countOnly':'({n})',
-  'filter.title':'فلترة وبحث','filter.search':'بحث','filter.searchPh':'صنف، عميل، BN…','filter.from':'من تاريخ','filter.to':'إلى تاريخ','filter.fromTime':'من وقت','filter.toTime':'إلى وقت','filter.all':'الكل','filter.clear':'مسح الفلتر',
+  'filter.title':'فلترة وبحث','filter.search':'بحث','filter.searchPh':'صنف، عميل، BN…','filter.from':'من تاريخ','filter.to':'إلى تاريخ','filter.fromTime':'من وقت','filter.toTime':'إلى وقت','filter.all':'الكل','filter.clear':'مسح الفلتر','filter.totals':'المطابق: {n} سطر · كراتين {cart} · كيلو {k} · الفاقد {l} ({p}%)','undo.text':'اتحذف سطر {item}','undo.btn':'تراجع','exp.share':'مشاركة الملخص (واتساب)','share.head':'حساب الفاقد','log.title':'السجل','log.open':'السجل','log.close':'إغلاق','log.empty':'مفيش حركات مسجلة لسه.','log.capped':'(بيتم الاحتفاظ بآخر {n} حركة)','log.a.add':'إضافة','log.a.copy':'نسخ','log.a.edit':'تعديل','log.a.del':'حذف','log.a.undo':'تراجع','log.a.imp':'استيراد {n}','log.a.clr':'استبدال الكل','share.filtered':'(السطور المفلترة بس)',
   'exp.title':'التصدير والاستيراد','exp.note':'الإكسل بنفس ترتيب أعمدة الورقة + شيت ملخص. والاستيراد بيقبل إكسل أو CSV أو نسخة JSON.',
   'exp.xlsx':'تنزيل إكسل','exp.csv':'تنزيل CSV','exp.json':'نسخة احتياطية',
   'imp.json':'استيراد نسخة JSON','imp.xlsx':'استيراد من إكسل / CSV','imp.reading':'بيقرا الملف…',
   'imp.title':'لقيت {n} سطر','imp.body':'تحب تضيفهم للبيانات الحالية، ولا تستبدل كل اللي عندك؟',
   'imp.merge':'إضافة للبيانات الحالية','imp.replace':'استبدال كل البيانات',
   'msg.badDate':'اختار تاريخ صحيح.','msg.itemReq':'اكتب اسم العميل / الصنف.','msg.weightReq':'اكتب وزن الوحدة (أكبر من صفر).',
-  'msg.exported':'اتنزّل ملف فيه {n} سطر.','msg.added':'اتضاف وحُفظ.','msg.updated':'اتعدّل وحُفظ.','msg.nothingToExport':'مفيش سطور للتصدير بالفلتر الحالي.',
+  'msg.exported':'اتنزّل ملف فيه {n} سطر.','msg.duped':'اتنسخ السطر — عدّل العدّادات.','msg.undone':'رجع السطر زي ما كان.','msg.copied':'اتنسخ — الصقه في واتساب أو أي مكان.','msg.copyFail':'مش قادر أنسخ لوحدي — جرّب من متصفح تاني.','msg.added':'اتضاف وحُفظ.','msg.updated':'اتعدّل وحُفظ.','msg.nothingToExport':'مفيش سطور للتصدير بالفلتر الحالي.',
   'msg.noData':'مفيش بيانات تتحفظ.','msg.badFile':'الملف مش مقروء أو مش من البرنامج. جرّب ملف إكسل/CSV اللي البرنامج بيصدّره، أو نسخة JSON.',
   'msg.noValid':'مفيش صفوف صالحة في الملف.','msg.imported':'اتعمل استيراد {n} سطر.',
   'msg.zipUnsupported':'الملف مضغوط بطريقة مش مدعومة في المتصفح ده. افتحه في إكسل واحفظه من جديد، أو استخدم نسخة JSON.',
@@ -351,7 +393,7 @@ var STR={
   'foot':'بياناتك مش بتطلع من جهازك ومفيش أي سيرفر. الشغل بيشتغل أوفلاين تمامًا.',
   'tour.help':'شرح البرنامج','tour.next':'التالي','tour.prev':'السابق','tour.skip':'تخطي الشرح','tour.done':'يلا نبدأ','tour.step':'خطوة {n} من {m}',
   'tour.1.t':'١) اكتب العميل / الصنف و BN','tour.1.b':'زي الورقة: سطر واحد لكل عميل/صنف ورقم BN.',
-  'tour.2.t':'٢) اكتب وزن الوحدة','tour.2.b':'الوزن الثابت للكرتونة (مثال ٥٠ جم) — بيتكتب مرة واحدة وبيتحسب منه الكيلو. والتاريخ والوقت بيتسجلوا لوحدهم وتقدر تغيّرهم.',
+  'tour.2.t':'٢) اكتب وزن الوحدة','tour.2.b':'وزن الكرتونة الواحدة ووحدته (جم / كجم / طن) — بيتكتب مرة وبيتحسب منه الكيلو. والتاريخ والوقت بيتسجلوا لوحدهم وتقدر تغيّرهم.',
   'tour.3.t':'٣) زوّد العدّادات','tour.3.b':'دخول / خروج / عجز / فرز — كل ضغطة على + أو − بتزوّد أو تنقّص، وكل عدّاد بيورّي الكيلو بتاعه.',
   'tour.4.t':'٤) شوف الكراتين والكيلو والفاقد','tour.4.b':'الكراتين = مجموع العدّادات، والكيلو = الكراتين × الوزن، والفاقد = (الدخول − الخروج).',
   'tour.5.t':'٥) صدّر إكسل وخد نسخة','tour.5.b':'الإكسل بنفس ترتيب أعمدة الورقة، والنسخة الاحتياطية بتنقل بياناتك لجهاز تاني.'
@@ -362,9 +404,9 @@ var STR={
   'warn.title':'Data is saved on this device only',
   'warn.body':'If you clear browser data or switch devices, the local copy is gone. Take a backup or an Excel file now and then.',
   'f.new':'New line','f.edit':'Edit line','f.item':'Customer / item','f.itemPh':'Green peas “Al-Bustan”',
-  'f.bn':'BN','f.bnPh':'004','f.weight':'Weight','f.weightUnit':'Weight unit','f.date':'Date','f.time':'Time',
+  'f.bn':'BN','f.bnPh':'004','f.weight':'Weight','f.weightUnit':'Weight unit','f.date':'Date','f.time':'Time','f.unit':'Unit',
   'f.options':'Options','f.options2':'Options: weight unit','f.add':'Add line',
-  'btn.edit':'Edit','btn.saveEdit':'Save changes','btn.cancelEdit':'Cancel edit','btn.delete':'Delete','btn.cancel':'Cancel',
+  'btn.edit':'Edit','btn.dup':'Copy line','c.editTip':'Type the count','btn.saveEdit':'Save changes','btn.cancelEdit':'Cancel edit','btn.delete':'Delete','btn.cancel':'Cancel',
   'stat.in':'Total in','stat.out':'Total out','stat.kilos':'Total kilos','stat.loss':'Loss',
   'u.cartons':'cartons','unit.g':'g','unit.kg':'kg','unit.t':'t','unit.gram':'grams',
   'c.in':'In','c.out':'Out','c.short':'Short','c.sort':'Sorted',
@@ -374,14 +416,14 @@ var STR={
   'list.empty':'No lines yet. Add the first one above.','list.noMatch':'No lines match the filter.',
   'list.more':'Showing the first {n} of {m} lines. Narrow the filter to see the rest — totals and export cover everything.',
   'list.count':'({n} of {m})','list.countOnly':'({n})',
-  'filter.title':'Filter & search','filter.search':'Search','filter.searchPh':'item, customer, BN…','filter.from':'From date','filter.to':'To date','filter.fromTime':'From time','filter.toTime':'To time','filter.all':'All','filter.clear':'Clear filter',
+  'filter.title':'Filter & search','filter.search':'Search','filter.searchPh':'item, customer, BN…','filter.from':'From date','filter.to':'To date','filter.fromTime':'From time','filter.toTime':'To time','filter.all':'All','filter.clear':'Clear filter','filter.totals':'Matched: {n} line(s) · {cart} cartons · {k} · loss {l} ({p}%)','undo.text':'Deleted line {item}','undo.btn':'Undo','exp.share':'Share the summary (WhatsApp)','share.head':'Loss calculator','log.title':'Activity log','log.open':'Log','log.close':'Close','log.empty':'No activity recorded yet.','log.capped':'(last {n} entries kept)','log.a.add':'Added','log.a.copy':'Copied','log.a.edit':'Edited','log.a.del':'Deleted','log.a.undo':'Undo','log.a.imp':'Imported {n}','log.a.clr':'Replaced all','share.filtered':'(filtered lines only)',
   'exp.title':'Export & import','exp.note':'Excel follows the paper’s column order, plus a summary sheet. Import accepts Excel, CSV or a JSON backup.',
   'exp.xlsx':'Download Excel','exp.csv':'Download CSV','exp.json':'Backup',
   'imp.json':'Import JSON backup','imp.xlsx':'Import from Excel / CSV','imp.reading':'Reading the file…',
   'imp.title':'Found {n} line(s)','imp.body':'Add them to your current data, or replace everything?',
   'imp.merge':'Add to current data','imp.replace':'Replace all data',
   'msg.badDate':'Pick a valid date.','msg.itemReq':'Enter the customer / item name.','msg.weightReq':'Enter the unit weight (greater than zero).',
-  'msg.exported':'Downloaded a file with {n} line(s).','msg.added':'Added and saved.','msg.updated':'Updated and saved.','msg.nothingToExport':'No lines to export with the current filter.',
+  'msg.exported':'Downloaded a file with {n} line(s).','msg.duped':'Line copied — adjust the counters.','msg.undone':'Line restored.','msg.copied':'Copied — paste it into WhatsApp or anywhere.','msg.copyFail':'Could not copy automatically — try another browser.','msg.added':'Added and saved.','msg.updated':'Updated and saved.','msg.nothingToExport':'No lines to export with the current filter.',
   'msg.noData':'Nothing to back up.','msg.badFile':'This file could not be read, or it is not from this app. Try an Excel/CSV file this app exported, or a JSON backup.',
   'msg.noValid':'No usable rows found in the file.','msg.imported':'Imported {n} line(s).',
   'msg.zipUnsupported':'This file is compressed in a way this browser cannot unpack. Re-save it from Excel, or use a JSON backup.',
@@ -396,7 +438,7 @@ var STR={
   'foot':'Your data never leaves your device and there is no server. Everything works fully offline.',
   'tour.help':'How this app works','tour.next':'Next','tour.prev':'Back','tour.skip':'Skip','tour.done':'Let\'s start','tour.step':'Step {n} of {m}',
   'tour.1.t':'1) Enter the customer / item and BN','tour.1.b':'Like the paper: one line per item/customer and BN number.',
-  'tour.2.t':'2) Enter the unit weight','tour.2.b':'The fixed weight of one carton (e.g. 50 g) — entered once, and every kilo is worked out from it. Date and time fill in on their own and you can change them.',
+  'tour.2.t':'2) Enter the unit weight','tour.2.b':'The weight of one carton and its unit (g / kg / t) — entered once, and every kilo is worked out from it. Date and time fill in on their own and you can change them.',
   'tour.3.t':'3) Tap the counters','tour.3.b':'In / Out / Short / Sorted — each tap of + or − adds or removes one, and every counter shows its own kilos.',
   'tour.4.t':'4) See cartons, kilos and loss','tour.4.b':'Cartons = the four counters added up. Kilos = cartons × weight. Loss = (In − Out).',
   'tour.5.t':'5) Export and back up','tour.5.b':'Excel follows the paper’s column order, and the backup file moves your data to another device.'
@@ -407,8 +449,8 @@ function t(k,vars){ var d=STR[LANG]||STR.ar; var s=(d[k]!=null?d[k]:(STR.ar[k]!=
   return s }
 
 /* ===== calc-core:start ===== */
-var UNITS={g:{f:1,d:0},kg:{f:1000,d:2}};
-function uLabel(u){ if(u==='t') return t('unit.t'); return (typeof t==='function') ? t('unit.'+(UNITS[u]?u:'g')) : ({g:'جم',kg:'كجم'})[u] }
+var UNITS={g:{f:1,d:0},kg:{f:1000,d:2},t:{f:1000000,d:3}};
+function uLabel(u){ if(typeof t!=='function') return ({g:'جم',kg:'كجم',t:'طن'})[u]||'جم'; return t('unit.'+(UNITS[u]?u:'g')) }
 function num(v){ if(v===null||v===undefined||v==='') return NaN; var n=parseFloat(String(v).replace(',','.')); return isFinite(n)?n:NaN }
 function fmt(n,d){ if(!isFinite(n)) return '—'; d=(d==null?1:d); return n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}) }
 function toG(v,u){ var f=UNITS[u]?UNITS[u].f:1; return Math.round((v*f)*1e6)/1e6 }
@@ -485,7 +527,7 @@ function persist(){
     setStatus(okLs?'status.saved':'status.fallback');
   },180);
 }
-function serialize(){ return JSON.stringify({v:3,lang:LANG,rows:recs,savedAt:new Date().toISOString()}) }
+function serialize(){ return JSON.stringify({v:3,lang:LANG,rows:recs,log:log,savedAt:new Date().toISOString()}) }
 
 /* ---------- data helpers ---------- */
 function today(){ var d=new Date(), m=d.getMonth()+1, dd=d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd }
@@ -500,12 +542,28 @@ function normalize(o){
   var w=num(o.weight); if(!isFinite(w)||w<0) w=0;
   var c=o.c||{};
   var r={id:o.id||uid(), date:isDate(o.date)?o.date:today(), time:normTime(o.time!=null?o.time:(o.at||'')), item:item, bn:bn, weight:w,
-         unit:(o.unit==='kg'?'kg':'g'),
+         unit:(o.unit==='kg'||o.unit==='t')?o.unit:'g',
          c:{in:iv(c['in']!=null?c['in']:o['in']), out:iv(c.out!=null?c.out:o.out),
             short:iv(c.short!=null?c.short:o.short), sort:iv(c.sort!=null?c.sort:o.sort)},
          created:o.created||Date.now()};
   if(!r.item && !r.bn && !r.weight && !cartons(r)) return null;
   return r;
+}
+function parseStore(raw){
+  try{
+    var o=typeof raw==='string'?JSON.parse(raw):raw;
+    if(!o) return null;
+    var arr=o.rows||(Object.prototype.toString.call(o)==='[object Array]'?o:null);
+    if(!arr) return null;
+    var rows=[]; for(var i=0;i<arr.length;i++){ var r=normalize(arr[i]); if(r) rows.push(r) }
+    var lg=[];
+    if(o.log&&o.log.length){
+      for(var j=0;j<o.log.length;j++){ var e=o.log[j];
+        if(e&&e.at&&e.type) lg.push({id:e.id||('l'+j+Date.now().toString(36)),at:String(e.at),type:String(e.type),item:String(e.item||''),bn:String(e.bn||''),n:+e.n||0}) }
+      if(lg.length>LOGMAX) lg=lg.slice(lg.length-LOGMAX);
+    }
+    return {rows:rows, log:lg};
+  }catch(e){ return null }
 }
 function parseData(raw){
   try{
@@ -560,20 +618,22 @@ function cardHTML(r){
   h+='<div class="witem">'+(r.item?esc(r.item):'<span style="color:var(--muted)">—</span>')+'</div>';
   h+='<div class="wmeta"><span class="tag bn">BN '+esc(r.bn||'—')+'</span><span class="tag">'+numSpan(weightTxt(r))+'</span>';
   h+='<span class="tag">'+numSpan(esc(r.time?r.date+' · '+r.time:r.date))+'</span></div></div>';
-  h+='<div class="acts"><button class="iconbtn" data-act="edit" aria-label="'+esc(t('btn.edit'))+'" title="'+esc(t('btn.edit'))+'">✎</button>';
+  h+='<div class="acts"><button class="iconbtn" data-act="dup" aria-label="'+esc(t('btn.dup'))+'" title="'+esc(t('btn.dup'))+'">⧉</button>';
+  h+='<button class="iconbtn" data-act="edit" aria-label="'+esc(t('btn.edit'))+'" title="'+esc(t('btn.edit'))+'">✎</button>';
   h+='<button class="iconbtn del" data-act="del" aria-label="'+esc(t('btn.delete'))+'" title="'+esc(t('btn.delete'))+'">🗑</button></div></div>';
   h+='<div class="cnt">';
   for(var i=0;i<COUNTERS.length;i++){
     var k=COUNTERS[i][0], v=cnt(r,k);
-    h+='<div class="cbox"><div class="lbl">'+esc(t(COUNTERS[i][1]))+'</div><div class="val">'+numSpan(v)+'</div>';
+    h+='<div class="cbox"><div class="lbl">'+esc(t(COUNTERS[i][1]))+'</div>';
+    h+='<div class="val" role="button" tabindex="0" data-act="setval" data-k="'+k+'" title="'+esc(t('c.editTip'))+'">'+numSpan(v)+'</div>';
     h+='<div class="kg">'+numSpan(fmtKg(v*ug))+'</div>';
     h+='<div class="cbtn"><button type="button" data-act="inc" data-k="'+k+'" aria-label="+">+</button>';
     h+='<button type="button" class="minus" data-act="dec" data-k="'+k+'" aria-label="−">−</button></div></div>';
   }
   h+='</div>';
-  h+='<div class="rowtot"><span>'+esc(t('row.cartons'))+' <b>'+numSpan(cartons(r))+'</b></span>';
-  h+='<span>'+esc(t('row.kilos'))+' <b>'+numSpan(fmtKg(kilosG(r)))+'</b></span>';
-  h+='<span class="loss">'+esc(t('row.loss'))+' <b>'+lossTxt(r)+'</b></span></div>';
+  h+='<div class="rowtot"><span class="chip">'+esc(t('row.cartons'))+' <b>'+numSpan(cartons(r))+'</b></span>';
+  h+='<span class="chip">'+esc(t('row.kilos'))+' <b>'+numSpan(fmtKg(kilosG(r)))+'</b></span>';
+  h+='<span class="chip loss">'+esc(t('row.loss'))+' <b>'+lossTxt(r)+'</b></span></div>';
   h+='</div>';
   return h;
 }
@@ -621,10 +681,18 @@ function renderPickers(){
   $('itemList').innerHTML=items.map(function(v){ return '<option value="'+esc(v)+'"></option>' }).join('');
   $('bnList').innerHTML=bns.map(function(v){ return '<option value="'+esc(v)+'"></option>' }).join('');
 }
+function renderFilterTotals(){
+  var el=$('fTotals'); if(!el) return;
+  if(!filterOn()){ el.style.display='none'; el.textContent=''; return }
+  var list=visible(), tt=totalsOf(list);
+  el.style.display='block';
+  el.textContent=t('filter.totals',{n:list.length,cart:fmt(tt.cartons,0),k:fmtKg(tt.kilos),l:fmtKg(tt.lossK),p:fmt(tt.pct,1)});
+}
 function renderCount(){
   var n=visible().length, el=$('listCount');
   el.textContent = filterOn() ? t('list.count',{n:n,m:recs.length}) : (recs.length?t('list.countOnly',{n:recs.length}):'');
   $('filterBadge').textContent = filterOn() ? '• '+t('list.count',{n:n,m:recs.length}) : '';
+  renderFilterTotals();
 }
 function renderBackupLine(){
   var el=$('backupLine'), last=lsGet(BKEY);
@@ -634,7 +702,7 @@ function renderBackupLine(){
   el.textContent=t('exp.backup',{d:ds}) + (days<=0?t('exp.backupToday'):t('exp.backupDays',{n:days}));
 }
 function renderAll(){
-  renderStats(); renderList(); renderPickers(); renderCount(); renderBackupLine();
+  renderStats(); renderList(); renderPickers(); renderCount(); renderBackupLine(); renderLogCount();
 }
 
 /* ---------- form ---------- */
@@ -647,14 +715,15 @@ function fillForm(r){
   $('inItem').value=r?r.item:'';
   $('inBn').value=r?r.bn:'';
   $('inWeight').value=r?(+r.weight||''):'';
-  $('inUnit').value=r?r.unit:(lsGet('hasr_last_unit')==='kg'?'kg':'g');
+  var lu=lsGet('hasr_last_unit'); $('inUnit').value=r?r.unit:((lu==='kg'||lu==='t')?lu:'g');
   $('inDate').value=r?r.date:($('inDate').value||today());
   $('inTime').value=r?normTime(r.time):($('inTime').value||nowTime());
   syncWeightLabel();
 }
 function saveForm(){
   var item=$('inItem').value.trim(), bn=$('inBn').value.trim();
-  var w=num($('inWeight').value), unit=$('inUnit').value==='kg'?'kg':'g';
+  var w=num($('inWeight').value), unit=$('inUnit').value;
+  if(unit!=='kg'&&unit!=='t') unit='g';
   var date=$('inDate').value, time=normTime($('inTime').value);
   if(!isDate(date)) return msg(t('msg.badDate'),'err');
   if(!item && !bn) return msg(t('msg.itemReq'),'err');
@@ -665,9 +734,11 @@ function saveForm(){
     editing=null;
     $('formTitle').textContent=t('f.new'); $('btnAdd').textContent=t('f.add');
     $('btnCancelEdit').style.display='none';
+    logPush('edit',item,bn);
     msg(t('msg.updated'),'ok');
   } else {
     recs.push({id:uid(),date:date,time:time,item:item,bn:bn,weight:w,unit:unit,c:{in:0,out:0,short:0,sort:0},created:Date.now()});
+    logPush('add',item,bn);
     msg(t('msg.added'),'ok');
   }
   lsSet('hasr_last_unit',unit); lsSet('hasr_last_weight',String(w));
@@ -699,13 +770,68 @@ function bump(id,k,d){
 function askDelete(id){
   var r=byId(id); if(!r) return;
   ask(t('del.title'), t('del.body',{item:r.item||'—',bn:r.bn?' (BN '+r.bn+')':''}), [
-    {label:t('btn.delete'), cls:'primary', danger:true, fn:function(){
-      recs=recs.filter(function(x){ return x.id!==id });
-      if(editing===id) cancelEdit();
-      persist(); renderAll();
-    }},
+    {label:t('btn.delete'), cls:'primary', danger:true, fn:function(){ doDelete(id) }},
     {label:t('btn.cancel'), cls:'ghost'}
   ]);
+}
+var lastDel=null, undoTimer=null;
+function doDelete(id){
+  var idx=-1;
+  for(var i=0;i<recs.length;i++) if(recs[i].id===id){ idx=i; break }
+  if(idx<0) return;
+  lastDel={rec:recs[idx], idx:idx};
+  logPush('del',recs[idx].item,recs[idx].bn);
+  recs.splice(idx,1);
+  if(editing===id) cancelEdit();
+  persist(); renderAll(); showUndo();
+}
+function showUndo(){
+  var bar=$('undoBar'); if(!bar||!lastDel) return;
+  $('undoText').textContent=t('undo.text',{item:lastDel.rec.item||'—'});
+  bar.classList.add('on');
+  if(undoTimer) clearTimeout(undoTimer);
+  undoTimer=setTimeout(hideUndo,9000);
+}
+function hideUndo(){
+  var bar=$('undoBar'); if(bar) bar.classList.remove('on');
+  if(undoTimer){ clearTimeout(undoTimer); undoTimer=null }
+}
+function undoDelete(){
+  if(!lastDel) return;
+  var i=Math.min(lastDel.idx,recs.length);
+  logPush('undo',lastDel.rec.item,lastDel.rec.bn);
+  recs.splice(i,0,lastDel.rec);
+  lastDel=null; hideUndo(); persist(); renderAll();
+  msg(t('msg.undone'),'ok');
+}
+function dupRow(id){
+  var r=byId(id); if(!r) return;
+  var copy=normalize({date:today(),time:nowTime(),item:r.item,bn:r.bn,weight:r.weight,unit:r.unit,c:{in:0,out:0,short:0,sort:0}});
+  if(!copy) return;
+  copy.created=Date.now();
+  logPush('copy',copy.item,copy.bn);
+  recs.push(copy); persist(); renderAll();
+  var el=$('list').querySelector('[data-id="'+copy.id+'"]');
+  if(el){ el.classList.add('flash'); try{ el.scrollIntoView({behavior:'smooth',block:'center'}) }catch(e){} }
+  msg(t('msg.duped'),'ok');
+}
+function openCountEditor(cardEl,k){
+  var id=cardEl.getAttribute('data-id'), r=byId(id); if(!r) return;
+  var valEl=cardEl.querySelector('[data-act="setval"][data-k="'+k+'"]');
+  if(!valEl||valEl.querySelector('input')) return;
+  valEl.innerHTML='<input type="number" inputmode="numeric" min="0" step="1" class="cinput" value="'+cnt(r,k)+'">';
+  var inp=valEl.querySelector('input'), done=false;
+  function commit(ok){
+    if(done) return; done=true;
+    if(ok){ var n=parseInt(inp.value,10); if(!isFinite(n)||n<0) n=0; r.c[k]=n; persist() }
+    refreshCard(id); renderStats(); renderCount();
+  }
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){ e.preventDefault(); commit(true) }
+    else if(e.key==='Escape'){ e.preventDefault(); commit(false) }
+  });
+  inp.addEventListener('blur',function(){ commit(true) });
+  setTimeout(function(){ try{ inp.focus(); inp.select() }catch(e){} },10);
 }
 
 /* ---------- modal ---------- */
@@ -735,12 +861,14 @@ function r2(n){ return Math.round(n*100)/100 }
 function stamp(){ var d=new Date(), m=d.getMonth()+1, dd=d.getDate();
   return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd }
 function wCols(){
-  var units={}, mixed=false, first=null;
+  var units={}, first=null;
   recs.forEach(function(r){ units[r.unit]=1; if(first===null) first=r.unit });
-  mixed=Object.keys(units).length>1;
-  var useG = mixed || first!=='kg';
-  return {useG:useG, head:(useG?t('f.weight')+' ('+uLabel('g')+')':t('f.weight')+' ('+uLabel('kg')+')'),
-    val:function(r){ return useG?unitG(r):(+r.weight||0) }};
+  var keys=Object.keys(units);
+  var same=(keys.length===1)?keys[0]:null;
+  if(same&&same!=='g'){
+    return {useG:false, head:t('f.weight')+' ('+uLabel(same)+')', val:function(r){ return (+r.weight||0) }};
+  }
+  return {useG:true, head:t('f.weight')+' ('+uLabel('g')+')', val:function(r){ return unitG(r) }};
 }
 function kilosKg(r){ return kilosG(r)/1000 }
 function lossKg(r){ return lossG(r)/1000 }
@@ -907,11 +1035,80 @@ function doCsv(){
 }
 function doJson(){
   if(!recs.length){ msg(t('msg.noData'),'err'); impMsg(t('msg.noData'),'err'); return }
-  var payload={app:'hasr-lost',v:3,exportedAt:new Date().toISOString(),lang:LANG,rows:recs};
+  var payload={app:'hasr-lost',v:3,exportedAt:new Date().toISOString(),lang:LANG,rows:recs,log:log};
   download(t('file.json',{d:stamp()}), new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
   lsSet(BKEY,new Date().toISOString()); renderBackupLine();
   impMsg(t('msg.exported',{n:recs.length}),'ok');
 }
+/* ---------- log ---------- */
+function renderLog(){
+  var box=$('logList'); if(!box) return;
+  var cap=$('logCap'); if(cap) cap.textContent=log.length>=LOGMAX?t('log.capped',{n:LOGMAX}):'';
+  if(!log.length){ box.innerHTML='<div class="empty" style="padding:16px;border:none">'+esc(t('log.empty'))+'</div>'; return }
+  var h='', lastDay='';
+  for(var i=log.length-1;i>=0;i--){
+    var e=log[i], d=new Date(e.at);
+    if(isNaN(d.getTime())) continue;
+    var day=d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+    if(day!==lastDay){ h+='<div class="logday">'+esc(day)+'</div>'; lastDay=day }
+    var label=t('log.a.'+e.type);
+    if(!label||label==='log.a.'+e.type) label=e.type;
+    if(e.n) label=label.replace('{n}',e.n);
+    var desc=(e.item||'—')+(e.bn?' · BN '+e.bn:'');
+    h+='<div class="logrow"><span class="t">'+pad2(d.getHours())+':'+pad2(d.getMinutes())+'</span>';
+    h+='<span class="a">'+esc(label)+'</span><span class="d">'+esc(desc)+'</span></div>';
+  }
+  box.innerHTML=h;
+}
+function openLog(){ renderLog(); $('logModal').classList.add('on') }
+function closeLog(){ $('logModal').classList.remove('on') }
+
+/* ---------- share ---------- */
+function copyText(text){
+  var ok=false;
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ ok=document.execCommand('copy') }catch(e){}
+    document.body.removeChild(ta);
+  }catch(e){}
+  if(ok){ impMsg(t('msg.copied'),'ok'); return }
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ impMsg(t('msg.copied'),'ok') })
+      .catch(function(){ impMsg(t('msg.copyFail'),'err') });
+    return;
+  }
+  impMsg(t('msg.copyFail'),'err');
+}
+function summaryText(){
+  var filtered=filterOn();
+  var list=sortList(filtered?visible():recs);
+  if(!list.length) return null;
+  var tt=totalsOf(list), L=[];
+  L.push(t('share.head')+' — '+stamp());
+  if(filtered) L.push(t('share.filtered'));
+  L.push('');
+  list.forEach(function(r){
+    L.push((r.item||'—')+(r.bn?' · BN '+r.bn:'')+' · '+fmt(+r.weight||0,2)+' '+uLabel(r.unit)+(r.time?' · '+r.date+' '+r.time:' · '+r.date));
+    L.push(t('c.in')+' '+cnt(r,'in')+' · '+t('c.out')+' '+cnt(r,'out')+' · '+t('c.short')+' '+cnt(r,'short')+' · '+t('c.sort')+' '+cnt(r,'sort'));
+    L.push(t('row.cartons')+' '+cartons(r)+' · '+t('row.kilos')+' '+fmtKg(kilosG(r))+' · '+t('row.loss')+' '+lossCartons(r)+' '+t('u.cartons')+' ('+fmtKg(lossG(r))+' · '+fmt(lossPct(r),1)+'%)');
+    L.push('');
+  });
+  L.push('— — —');
+  L.push(t('xl.total')+': '+t('row.cartons')+' '+fmt(tt.cartons,0)+' · '+t('row.kilos')+' '+fmtKg(tt.kilos)+' · '+t('row.loss')+' '+fmt(tt.lossC,0)+' '+t('u.cartons')+' ('+fmtKg(tt.lossK)+' · '+fmt(tt.pct,1)+'%)');
+  return L.join('\n');
+}
+function shareSummary(){
+  var text=summaryText();
+  if(!text){ msg(t('msg.nothingToExport'),'err'); impMsg(t('msg.nothingToExport'),'err'); return }
+  if(navigator.share){
+    navigator.share({title:t('app.title'),text:text}).catch(function(){ copyText(text) });
+    return;
+  }
+  copyText(text);
+}
+
 /* ---------- update ---------- */
 function updateApp(){
   var btn=$('btnUpdate');
@@ -1175,6 +1372,7 @@ function headerMap(hdr){
 function parseWeightCell(v){
   var s=String(v==null?'':v), unit='g';
   if(/كجم|كيلو\s*جرام|kgs?|kilogram/i.test(s)) unit='kg';
+  else if(/طن|tons?|tonnes?|\bt\b/i.test(s)) unit='t';
   var n=parseFloat(s.replace(/[^\d.\-]/g,''));
   return {w:isFinite(n)?n:0, unit:unit};
 }
@@ -1235,11 +1433,20 @@ function finishImport(list){
   ]);
 }
 function applyImport(list,replace){
-  if(replace) recs=list.slice();
+  if(replace){ recs=list.slice(); logPush('clr','',''); }
   else recs=recs.concat(list);
+  logPush('imp','', '', list.length);
+  if(importLog&&importLog.length){
+    var seen={}, merged=[];
+    log.concat(importLog).forEach(function(e){ var k=e.id||(e.at+'|'+e.type); if(seen[k]) return; seen[k]=1; merged.push(e) });
+    merged.sort(function(a,b){ return String(a.at).localeCompare(String(b.at)) });
+    log = merged.length>LOGMAX ? merged.slice(merged.length-LOGMAX) : merged;
+  }
+  importLog=null;
   persist(); renderAll();
   impMsg(t('msg.imported',{n:list.length}),'ok');
 }
+var importLog=null;
 function handleImportFile(file){
   if(!file) return;
   impMsg(t('imp.reading'));
@@ -1250,7 +1457,8 @@ function handleImportFile(file){
     reader.onload=function(){
       var parsed=null;
       try{ var o=JSON.parse(String(reader.result)); var arr=o.rows||(Object.prototype.toString.call(o)==='[object Array]'?o:null);
-        if(arr){ parsed=[]; for(var i=0;i<arr.length;i++){ var r=normalize(arr[i]); if(r) parsed.push(r) } } }catch(e){}
+        if(arr){ parsed=[]; for(var i=0;i<arr.length;i++){ var r=normalize(arr[i]); if(r) parsed.push(r) }
+          importLog=Array.isArray(o.log)?o.log.filter(function(e){return e&&e.at&&e.type}):null } }catch(e){}
       if(!parsed) return impMsg(t('msg.badFile'),'err');
       finishImport(parsed);
     };
@@ -1377,11 +1585,13 @@ $('btnCancelEdit').addEventListener('click',function(){ cancelEdit(); renderAll(
 $('inWeight').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); saveForm() } });
 $('inUnit').addEventListener('change',syncWeightLabel);
 $('list').addEventListener('click',function(e){
-  var b=e.target.closest('button[data-act]'); if(!b) return;
+  var b=e.target.closest('[data-act]'); if(!b) return;
   var card=e.target.closest('.ws'); if(!card) return;
   var id=card.getAttribute('data-id'), a=b.getAttribute('data-act');
   if(a==='inc') bump(id,b.getAttribute('data-k'),1);
   else if(a==='dec') bump(id,b.getAttribute('data-k'),-1);
+  else if(a==='setval') openCountEditor(card,b.getAttribute('data-k'));
+  else if(a==='dup') dupRow(id);
   else if(a==='edit') startEdit(id);
   else if(a==='del') askDelete(id);
 });
@@ -1403,6 +1613,11 @@ $('btnCsv').addEventListener('click',doCsv);
 $('btnJson').addEventListener('click',doJson);
 $('fileImport').addEventListener('change',function(){ var f=this.files&&this.files[0]; this.value=''; handleImportFile(f) });
 $('btnLegacy').addEventListener('click',downloadLegacy);
+$('btnUndo').addEventListener('click',undoDelete);
+$('btnShare').addEventListener('click',shareSummary);
+$('btnLog').addEventListener('click',openLog);
+$('logClose').addEventListener('click',closeLog);
+$('logModal').addEventListener('click',function(e){ if(e.target===$('logModal')) closeLog() });
 $('btnUpdate').addEventListener('click',updateApp);
 $('btnHelp').addEventListener('click',function(){ openTour(0) });
 $('tourNext').addEventListener('click',function(){ if(tourIdx>=TOUR_STEPS-1) closeTour(true); else { tourIdx++; renderTour() } });
@@ -1410,7 +1625,7 @@ $('tourPrev').addEventListener('click',function(){ if(tourIdx>0){ tourIdx--; ren
 $('tourSkip').addEventListener('click',function(){ closeTour(true) });
 $('tour').addEventListener('click',function(e){ if(e.target===$('tour')) closeTour(false) });
 $('modal').addEventListener('click',function(e){ if(e.target===$('modal')) closeModal() });
-document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeModal(); closeTour(false) } });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeModal(); closeLog(); closeTour(false) } });
 
 /* ---------- boot ---------- */
 function boot(){
@@ -1421,10 +1636,11 @@ function boot(){
   $('langEn').className=(LANG==='en')?'on':'';
   applyI18n();
   idbGet(function(raw){
-    var data=parseData(raw);
-    if(!data) data=parseData(lsGet(KEY));
-    if(data&&data.length) storeMode='idb';
-    recs=data||[];
+    var st=parseStore(raw);
+    if(!st) st=parseStore(lsGet(KEY));
+    if(st) storeMode='idb';
+    recs=(st&&st.rows)||[];
+    log=(st&&st.log)||[];
     var lw=lsGet('hasr_last_weight');
     $('inDate').value=today();
     $('inTime').value=nowTime();
