@@ -1,8 +1,8 @@
 /* حساب الفاقد — كاش أوفلاين، محصور في نطاق التطبيق ده بس.
-   لو حدّثت الملفات، غيّر رقم النسخة تحت (v5 -> v6).
+   لو حدّثت الملفات، غيّر رقم النسخة تحت (v6 -> v7).
    ملاحظة: الـservice worker ده بيتعامل مع ملفات البرنامج بس — عمره ما بيلمس بيانات المستخدم
    (localStorage أو IndexedDB) ولا بيمسح أي كاش برّه hasr-lost-*. */
-const CACHE = 'hasr-lost-v5';
+const CACHE = 'hasr-lost-v6';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
