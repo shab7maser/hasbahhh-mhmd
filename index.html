@@ -276,6 +276,21 @@ h2{font-size:13.5px;margin:0 0 6px}
 .helpsheet{max-height:88vh;display:flex;flex-direction:column;padding:14px}
 .helplist{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;margin:0 -4px;padding:0 4px}
 .helpsheet .logcap{border-top:1px solid var(--line);padding-top:8px;margin:8px 0 0}
+.wmore{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.wmore summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--muted);list-style:none}
+.wmore summary::-webkit-details-marker{display:none}
+.wmore summary:before{content:'▸ ';color:#9bb3a5}
+.wmore[open] summary:before{content:'▾ '}
+.wgrid{display:grid;grid-template-columns:44px 1fr 1fr;gap:6px;align-items:center}
+.wgrid label{font-size:11px;margin:0;text-align:center}
+.wgrid input{padding:9px 8px;font-size:14px;height:38px;border-radius:9px}
+.graderow{display:grid;grid-template-columns:1fr auto;gap:6px}
+.graderow input{height:40px;padding:0 10px;font-size:14px}
+.graderow .btn{width:auto;padding:0 14px;font-size:13px}
+.gradechips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.gchip{display:inline-flex;align-items:center;gap:5px;background:#eef4f0;border:1px solid #d6e4dc;border-radius:999px;padding:3px 9px;font-size:11.5px;color:#20503a;font-weight:700}
+.gchip button{border:none;background:none;color:#8f1d16;font-size:13px;line-height:1;padding:0}
+.chip.grade{background:#f2f7f3;border-color:#d6e4dc;color:#20503a;font-weight:700}
 /* reports */
 .reptbl{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
 .reptbl th{background:#eef4f0;color:#3d5147;font-weight:800;padding:5px 4px;border-bottom:1px solid var(--line);font-size:10.5px;white-space:nowrap}
@@ -504,6 +519,16 @@ h2{font-size:13.5px;margin:0 0 6px}
             </div>
           </div>
 
+          <div class="card" id="gradeCard">
+            <h2 data-i18n="set.grades">أسماء الدرجات</h2>
+            <p class="hint" style="margin:0 0 8px" data-i18n="set.gradesHint">اكتب أسماء درجاتك زي ما تحب (بامية واحد، بامية اتنين…) وهتظهر كاقتراح في خانة الدرجة — مش اختيار إجباري.</p>
+            <div class="graderow">
+              <input type="text" id="newGrade" placeholder="اسم الدرجة" autocomplete="off">
+              <button type="button" class="btn ghost" id="btnAddGrade" data-i18n="set.gradeAdd">إضافة</button>
+            </div>
+            <div class="gradechips" id="gradeChips"></div>
+          </div>
+
           <div class="card">
             <h2 data-i18n="set.data">بياناتك</h2>
             <div class="status"><span class="dot"></span><span id="storeStatus2" data-i18n="status.ready">جاهز</span></div>
@@ -625,6 +650,22 @@ h2{font-size:13.5px;margin:0 0 6px}
               </div>
             </div>
             <p class="hint" style="margin:6px 0 0" data-i18n="f.shortAuto">العجز بيتحسب لوحده: الدخول − الخروج − الفرز</p>
+            <details class="wmore" id="wMore">
+              <summary><span data-i18n="w.more">أوزان ودرجات منفصلة (اختياري)</span> <span id="wMoreBadge" style="color:var(--brand);font-weight:700"></span></summary>
+              <p class="hint" style="margin:6px 0 8px" data-i18n="w.hint">لو سبت الوزن فاضي، العدّاد بياخد وزن السطر الأساسي. والدرجة اسم من عندك — سيبها فاضية لو مش محتاجها.</p>
+              <div class="wgrid">
+                <label data-i18n="c.in">دخول</label>
+                <input type="number" id="wIn" inputmode="decimal" min="0" step="any" placeholder="وزن" autocomplete="off">
+                <input type="text" id="gIn" list="gradeList" placeholder="درجة" autocomplete="off">
+                <label data-i18n="c.out">خروج</label>
+                <input type="number" id="wOut" inputmode="decimal" min="0" step="any" placeholder="وزن" autocomplete="off">
+                <input type="text" id="gOut" list="gradeList" placeholder="درجة" autocomplete="off">
+                <label data-i18n="c.sort">فرز</label>
+                <input type="number" id="wSort" inputmode="decimal" min="0" step="any" placeholder="وزن" autocomplete="off">
+                <input type="text" id="gSort" list="gradeList" placeholder="درجة" autocomplete="off">
+              </div>
+              <datalist id="gradeList"></datalist>
+            </details>
             <div class="msg" id="formMsg"></div>
             <div style="margin-top:12px;display:grid;gap:8px">
               <button class="btn primary" id="btnAdd" data-i18n="f.add">إضافة سطر</button>
@@ -766,7 +807,7 @@ var STR={
   'list.empty':'لسه مفيش سطور. ابدأ بسطر جديد من فوق.','list.noMatch':'مفيش سطور مطابقة للفلتر.',
   'list.more':'بيتم عرض أول {n} سطر من {m}. ضيّق الفلتر عشان تشوف الباقي — الإجماليات والتصدير شاملين الكل.',
   'list.tapHint':'✎ دوس على أي رقم عدّاد: اكتب الرقم ودوس «أضف» يزوّد على الموجود، أو «صحّح» يخلّيه هو الرقم.','list.count':'({n} من {m})','list.countOnly':'({n})',
-  'filter.title':'فلترة وبحث','filter.search':'بحث','filter.searchPh':'صنف، عميل، BN…','filter.from':'من تاريخ','filter.to':'إلى تاريخ','filter.fromTime':'من وقت','filter.toTime':'إلى وقت','filter.all':'الكل','filter.clear':'مسح الفلتر','filter.totals':'المطابق: {n} سطر · كراتين {cart} · كيلو {k} · الفاقد {l} ({p}%)','undo.text':'اتحذف سطر {item}','undo.btn':'تراجع','exp.share':'مشاركة الملف (واتساب)','exp.choose':'تنزيل الملف (اختار الصيغة)','exp.chooseTitle':'تنزيل أنهي صيغة؟','share.csv':'ملف CSV','share.backup':'نسخة احتياطية (JSON)','share.head':'حساب الفاقد','log.title':'السجل','log.open':'فتح السجل','nav.add':'إضافة','nav.rows':'السطور','nav.export':'تصدير','nav.settings':'إعدادات','rep.summary':'ملخص كل الأصناف','rep.worst':'أسوأ ١٠ أصناف','rep.byLoss':'بأكبر فاقد','rep.byPct':'بأعلى نسبة','rep.cause':'الفاقد حسب السبب','rep.noCause':'مفيش أسباب مسجلة لسه — تفتكر تضيف سبب لأي سطر من كارت السطر.','rep.cmp':'مقارنة بالفترة اللي فاتت','rep.cmpNone':'مفيش فترة سابقة فيها بيانات.','rep.xlsx':'إكسل','rep.pdf':'PDF','rep.docx':'وورد','rep.png':'صورة','rep.share':'واتساب','rep.limit':'الحد','rep.state':'الحالة','rep.over':'فوق الحد','rep.ok':'تمام','rep.empty':'مفيش أصناف لسه.','rep.up':'زاد','rep.down':'قل','rep.same':'زي ما هو','rep.worstLoss':'أكبر فاقد','rep.worstPct':'أعلى نسبة','rep.lossLine':'{k} · {p}','rep.cmpLine':'{m}: {a} ← {b}','cause.title':'سبب الفاقد','cause.none':'بدون سبب','cause.saved':'السبب: {c}','cause.chip':'سبب','cause.c1':'تالف','cause.c2':'انتهاء صلاحية','cause.c3':'فرق وزن','cause.c4':'خطأ جرد','cause.c5':'غير معروف','prod.limit':'حد الفاقد للصنف','prod.limitBody':'النسبة اللي لو عدّاها الصنف يبقى أحمر. سيبها فاضية = الحد العام ({n}%).','log.cause':'سبب الفاقد: {c}','log.limit':'حد فاقد الصنف: {n}','rep.file':'تقرير الأصناف - {d}','help.title':'دليل الاستخدام','help.cap':'تقدر ترجع للدليل ده في أي وقت من علامة «؟» اللي فوق.','mt.prods':'الأصناف','mt.reports':'التقارير','mt.exp':'تصدير','mt.set':'إعدادات','pt.add':'إضافة سطر','pt.rows':'السطور','pt.filter':'فلترة','rep.title':'تقارير','rep.soon':'تقارير الفاقد (أسباب الفاقد، أسوأ الأصناف، المقارنة بالفترة اللي فاتت) بتتبني دلوقتي.','add.hint':'لو الصنف والـBN موجودين قبل كده بنفس الوزن، الأعداد الجديدة بتتضاف على نفس السطر ومش بيتعمل سطر تاني.','log.hint':'كل حركة (إضافة · تعديل · دمج · حذف · تراجع · استيراد) بتتسجل بتاريخها ووقتها.','set.title':'الإعدادات','set.tour':'إعادة الشرح','set.update':'تحديث البرنامج','set.langHint':'اللغة بتتغير من AR / EN فوق.','set.data':'بياناتك','set.rowsCount':'السطور المحفوظة على الجهاز: {n}','set.openLog':'السجل','log.close':'إغلاق','log.empty':'مفيش حركات مسجلة لسه.','log.capped':'(بيتم الاحتفاظ بآخر {n} حركة)','log.a.add':'إضافة','log.a.copy':'نسخ','log.a.edit':'تعديل','log.a.del':'حذف','log.a.undo':'تراجع','log.a.imp':'استيراد','log.a.clr':'استبدال الكل','log.lines':'سطر','share.filtered':'(السطور المفلترة بس)',
+  'filter.title':'فلترة وبحث','filter.search':'بحث','filter.searchPh':'صنف، عميل، BN…','filter.from':'من تاريخ','filter.to':'إلى تاريخ','filter.fromTime':'من وقت','filter.toTime':'إلى وقت','filter.all':'الكل','filter.clear':'مسح الفلتر','filter.totals':'المطابق: {n} سطر · كراتين {cart} · كيلو {k} · الفاقد {l} ({p}%)','undo.text':'اتحذف سطر {item}','undo.btn':'تراجع','exp.share':'مشاركة الملف (واتساب)','exp.choose':'تنزيل الملف (اختار الصيغة)','exp.chooseTitle':'تنزيل أنهي صيغة؟','share.csv':'ملف CSV','share.backup':'نسخة احتياطية (JSON)','share.head':'حساب الفاقد','log.title':'السجل','log.open':'فتح السجل','nav.add':'إضافة','nav.rows':'السطور','nav.export':'تصدير','nav.settings':'إعدادات','w.more':'أوزان ودرجات منفصلة (اختياري)','w.hint':'لو سبت الوزن فاضي، العدّاد بياخد وزن السطر الأساسي. والدرجة اسم من عندك — سيبها فاضية لو مش محتاجها.','w.set':'مظبوط','set.grades':'أسماء الدرجات','set.gradesHint':'اكتب أسماء درجاتك زي ما تحب (بامية واحد، بامية اتنين…) وهتظهر كاقتراح في خانة الدرجة — مش اختيار إجباري.','set.gradesEmpty':'مفيش درجات لسه.','set.gradeAdd':'إضافة','set.gradeDel':'مسح','xl.h.grades':'الدرجات','rep.summary':'ملخص كل الأصناف','rep.worst':'أسوأ ١٠ أصناف','rep.byLoss':'بأكبر فاقد','rep.byPct':'بأعلى نسبة','rep.cause':'الفاقد حسب السبب','rep.noCause':'مفيش أسباب مسجلة لسه — تفتكر تضيف سبب لأي سطر من كارت السطر.','rep.cmp':'مقارنة بالفترة اللي فاتت','rep.cmpNone':'مفيش فترة سابقة فيها بيانات.','rep.xlsx':'إكسل','rep.pdf':'PDF','rep.docx':'وورد','rep.png':'صورة','rep.share':'واتساب','rep.limit':'الحد','rep.state':'الحالة','rep.over':'فوق الحد','rep.ok':'تمام','rep.empty':'مفيش أصناف لسه.','rep.up':'زاد','rep.down':'قل','rep.same':'زي ما هو','rep.worstLoss':'أكبر فاقد','rep.worstPct':'أعلى نسبة','rep.lossLine':'{k} · {p}','rep.cmpLine':'{m}: {a} ← {b}','cause.title':'سبب الفاقد','cause.none':'بدون سبب','cause.saved':'السبب: {c}','cause.chip':'سبب','cause.c1':'تالف','cause.c2':'انتهاء صلاحية','cause.c3':'فرق وزن','cause.c4':'خطأ جرد','cause.c5':'غير معروف','prod.limit':'حد الفاقد للصنف','prod.limitBody':'النسبة اللي لو عدّاها الصنف يبقى أحمر. سيبها فاضية = الحد العام ({n}%).','log.cause':'سبب الفاقد: {c}','log.limit':'حد فاقد الصنف: {n}','rep.file':'تقرير الأصناف - {d}','help.title':'دليل الاستخدام','help.cap':'تقدر ترجع للدليل ده في أي وقت من علامة «؟» اللي فوق.','mt.prods':'الأصناف','mt.reports':'التقارير','mt.exp':'تصدير','mt.set':'إعدادات','pt.add':'إضافة سطر','pt.rows':'السطور','pt.filter':'فلترة','rep.title':'تقارير','rep.soon':'تقارير الفاقد (أسباب الفاقد، أسوأ الأصناف، المقارنة بالفترة اللي فاتت) بتتبني دلوقتي.','add.hint':'لو الصنف والـBN موجودين قبل كده بنفس الوزن، الأعداد الجديدة بتتضاف على نفس السطر ومش بيتعمل سطر تاني.','log.hint':'كل حركة (إضافة · تعديل · دمج · حذف · تراجع · استيراد) بتتسجل بتاريخها ووقتها.','set.title':'الإعدادات','set.tour':'إعادة الشرح','set.update':'تحديث البرنامج','set.langHint':'اللغة بتتغير من AR / EN فوق.','set.data':'بياناتك','set.rowsCount':'السطور المحفوظة على الجهاز: {n}','set.openLog':'السجل','log.close':'إغلاق','log.empty':'مفيش حركات مسجلة لسه.','log.capped':'(بيتم الاحتفاظ بآخر {n} حركة)','log.a.add':'إضافة','log.a.copy':'نسخ','log.a.edit':'تعديل','log.a.del':'حذف','log.a.undo':'تراجع','log.a.imp':'استيراد','log.a.clr':'استبدال الكل','log.lines':'سطر','share.filtered':'(السطور المفلترة بس)',
   'exp.title':'التصدير والاستيراد','exp.note':'الإكسل بنفس ترتيب أعمدة الورقة + شيت ملخص. والاستيراد بيقبل إكسل أو CSV أو نسخة JSON.',
   'print.h.pct':'النسبة %','print.sub':'{d} · {n} سطر · كراتين {cart} · {k} كجم · الفاقد {l} كجم · النسبة \u2066{p}\u066A\u2069','print.foot':'اتعمل من تطبيق حساب الفاقد · {d}',
   'share.choose':'تبعت أنهي حاجة؟','share.png':'صورة PNG','share.pdf':'ملف PDF','share.xlsx':'ملف إكسل','share.docx':'ملف Word','share.text':'نص الرسالة',
@@ -814,7 +855,7 @@ var STR={
   'list.empty':'No lines yet. Add the first one above.','list.noMatch':'No lines match the filter.',
   'list.more':'Showing the first {n} of {m} lines. Narrow the filter to see the rest — totals and export cover everything.',
   'list.tapHint':'✎ Tap any counter number: type a number and tap “Add” to add it, or “Set” to replace the count.','list.count':'({n} of {m})','list.countOnly':'({n})',
-  'filter.title':'Filter & search','filter.search':'Search','filter.searchPh':'item, customer, BN…','filter.from':'From date','filter.to':'To date','filter.fromTime':'From time','filter.toTime':'To time','filter.all':'All','filter.clear':'Clear filter','filter.totals':'Matched: {n} line(s) · {cart} cartons · {k} · loss {l} ({p}%)','undo.text':'Deleted line {item}','undo.btn':'Undo','exp.share':'Share the file (WhatsApp)','exp.choose':'Download the file (choose a format)','exp.chooseTitle':'Download which format?','share.csv':'CSV file','share.backup':'Backup (JSON)','share.head':'Loss calculator','log.title':'Activity log','log.open':'Open log','nav.add':'Add','nav.rows':'Rows','nav.export':'Export','nav.settings':'Settings','rep.summary':'All products','rep.worst':'Worst 10 items','rep.byLoss':'By biggest loss','rep.byPct':'By highest %','rep.cause':'Loss by cause','rep.noCause':'No causes recorded yet — add one from a line card.','rep.cmp':'Compared with the previous period','rep.cmpNone':'There is no earlier period with data.','rep.xlsx':'Excel','rep.pdf':'PDF','rep.docx':'Word','rep.png':'Image','rep.share':'WhatsApp','rep.limit':'Limit','rep.state':'Status','rep.over':'Over','rep.ok':'OK','rep.empty':'No products yet.','rep.up':'up','rep.down':'down','rep.same':'same','rep.worstLoss':'biggest loss','rep.worstPct':'highest %','rep.lossLine':'{k} · {p}','rep.cmpLine':'{m}: {a} → {b}','cause.title':'Loss cause','cause.none':'No cause','cause.saved':'Cause: {c}','cause.chip':'cause','cause.c1':'Damaged','cause.c2':'Expired','cause.c3':'Weight difference','cause.c4':'Count error','cause.c5':'Unknown','prod.limit':'Item loss limit','prod.limitBody':'Above this percentage the item turns red. Leave it empty to use the general limit ({n}%).','log.cause':'Loss cause: {c}','log.limit':'Item loss limit: {n}','rep.file':'products-report-{d}','help.title':'How it works','help.cap':'Open this guide any time from the «?» button at the top.','mt.prods':'Products','mt.reports':'Reports','mt.exp':'Export','mt.set':'Settings','pt.add':'Add a line','pt.rows':'Lines','pt.filter':'Filter','rep.title':'Reports','rep.soon':'The loss reports (by cause, worst items, period comparison) are being built now.','add.hint':'If the item and BN already exist with the same weight, the new counts are added to that line instead of creating a second one.','log.hint':'Every action (add · edit · merge · delete · undo · import) is recorded with its date and time.','set.title':'Settings','set.tour':'Replay the guide','set.update':'Update the app','set.langHint':'Language switches from AR / EN at the top.','set.data':'Your data','set.rowsCount':'Lines saved on this device: {n}','set.openLog':'Activity log','log.close':'Close','log.empty':'No activity recorded yet.','log.capped':'(last {n} entries kept)','log.a.add':'Added','log.a.copy':'Copied','log.a.edit':'Edited','log.a.del':'Deleted','log.a.undo':'Undo','log.a.imp':'Imported','log.a.clr':'Replaced all','log.lines':'line(s)','share.filtered':'(filtered lines only)',
+  'filter.title':'Filter & search','filter.search':'Search','filter.searchPh':'item, customer, BN…','filter.from':'From date','filter.to':'To date','filter.fromTime':'From time','filter.toTime':'To time','filter.all':'All','filter.clear':'Clear filter','filter.totals':'Matched: {n} line(s) · {cart} cartons · {k} · loss {l} ({p}%)','undo.text':'Deleted line {item}','undo.btn':'Undo','exp.share':'Share the file (WhatsApp)','exp.choose':'Download the file (choose a format)','exp.chooseTitle':'Download which format?','share.csv':'CSV file','share.backup':'Backup (JSON)','share.head':'Loss calculator','log.title':'Activity log','log.open':'Open log','nav.add':'Add','nav.rows':'Rows','nav.export':'Export','nav.settings':'Settings','w.more':'Separate weights and grades (optional)','w.hint':'Leave a weight empty and that counter uses the line weight. A grade is your own name — leave it empty if you do not need it.','w.set':'set','set.grades':'Grade names','set.gradesHint':'Type your own grade names (okra one, okra two…) and they appear as suggestions in the grade field — never a forced choice.','set.gradesEmpty':'No grades yet.','set.gradeAdd':'Add','set.gradeDel':'Remove','xl.h.grades':'Grades','rep.summary':'All products','rep.worst':'Worst 10 items','rep.byLoss':'By biggest loss','rep.byPct':'By highest %','rep.cause':'Loss by cause','rep.noCause':'No causes recorded yet — add one from a line card.','rep.cmp':'Compared with the previous period','rep.cmpNone':'There is no earlier period with data.','rep.xlsx':'Excel','rep.pdf':'PDF','rep.docx':'Word','rep.png':'Image','rep.share':'WhatsApp','rep.limit':'Limit','rep.state':'Status','rep.over':'Over','rep.ok':'OK','rep.empty':'No products yet.','rep.up':'up','rep.down':'down','rep.same':'same','rep.worstLoss':'biggest loss','rep.worstPct':'highest %','rep.lossLine':'{k} · {p}','rep.cmpLine':'{m}: {a} → {b}','cause.title':'Loss cause','cause.none':'No cause','cause.saved':'Cause: {c}','cause.chip':'cause','cause.c1':'Damaged','cause.c2':'Expired','cause.c3':'Weight difference','cause.c4':'Count error','cause.c5':'Unknown','prod.limit':'Item loss limit','prod.limitBody':'Above this percentage the item turns red. Leave it empty to use the general limit ({n}%).','log.cause':'Loss cause: {c}','log.limit':'Item loss limit: {n}','rep.file':'products-report-{d}','help.title':'How it works','help.cap':'Open this guide any time from the «?» button at the top.','mt.prods':'Products','mt.reports':'Reports','mt.exp':'Export','mt.set':'Settings','pt.add':'Add a line','pt.rows':'Lines','pt.filter':'Filter','rep.title':'Reports','rep.soon':'The loss reports (by cause, worst items, period comparison) are being built now.','add.hint':'If the item and BN already exist with the same weight, the new counts are added to that line instead of creating a second one.','log.hint':'Every action (add · edit · merge · delete · undo · import) is recorded with its date and time.','set.title':'Settings','set.tour':'Replay the guide','set.update':'Update the app','set.langHint':'Language switches from AR / EN at the top.','set.data':'Your data','set.rowsCount':'Lines saved on this device: {n}','set.openLog':'Activity log','log.close':'Close','log.empty':'No activity recorded yet.','log.capped':'(last {n} entries kept)','log.a.add':'Added','log.a.copy':'Copied','log.a.edit':'Edited','log.a.del':'Deleted','log.a.undo':'Undo','log.a.imp':'Imported','log.a.clr':'Replaced all','log.lines':'line(s)','share.filtered':'(filtered lines only)',
   'exp.title':'Export & import','exp.note':'Excel follows the paper’s column order, plus a summary sheet. Import accepts Excel, CSV or a JSON backup.',
   'print.h.pct':'Loss %','print.sub':'{d} · {n} line(s) · {cart} cartons · {k} kg · loss {l} kg ({p}%)','print.foot':'Made with the loss-calculator app · {d}',
   'share.choose':'What do you want to send?','share.png':'PNG picture','share.pdf':'PDF file','share.xlsx':'Excel file','share.docx':'Word file','share.text':'Message text',
@@ -859,12 +900,25 @@ function rawCnt(r,k){ var c=(r&&r.c)||{}; var v=+c[k]; return isFinite(v)?v:0 }
 function shortOf(r){ return rawCnt(r,'in')-rawCnt(r,'out')-rawCnt(r,'sort') }
 function cnt(r,k){ if(k==='short') return shortOf(r); return rawCnt(r,k) }
 function unitG(r){ return toG(+r.weight||0, r.unit) }
+/* per-counter weight: a counter with its own weight uses it, otherwise the line weight applies */
+function wKey(k){ return k==='in'?'wIn':(k==='out'?'wOut':(k==='sort'?'wSort':'')) }
+function wVal(r,k){ var f=wKey(k), v=f?(+r[f]||0):0; return v>0?v:(+r.weight||0) }
+function wG(r,k){ return toG(wVal(r,k), r.unit) }
+function hasW(r,k){ var f=wKey(k); return !!(f&&(+r[f]||0)>0) }
 function cartons(r){ return rawCnt(r,'in')+rawCnt(r,'out')+rawCnt(r,'sort') }
-function kilosG(r){ return cartons(r)*unitG(r) }
-function inKilosG(r){ return cnt(r,'in')*unitG(r) }
+function kilosG(r){ return cnt(r,'in')*wG(r,'in') + cnt(r,'out')*wG(r,'out') + cnt(r,'sort')*wG(r,'sort') }
+function inKilosG(r){ return cnt(r,'in')*wG(r,'in') }
 function lossCartons(r){ return cnt(r,'in')-cnt(r,'out') }
-function lossG(r){ return lossCartons(r)*unitG(r) }
-function lossPct(r){ var i=cnt(r,'in'); return i>0 ? lossCartons(r)/i*100 : 0 }
+function lossG(r){ return cnt(r,'in')*wG(r,'in') - cnt(r,'out')*wG(r,'out') }
+function lossPct(r){ var i=inKilosG(r); return i>0 ? lossG(r)/i*100 : 0 }
+function gradeTxt(r){
+  var out=[], map=[['in','wIn','gIn'],['out','wOut','gOut'],['sort','wSort','gSort']];
+  for(var i=0;i<map.length;i++){
+    var k=map[i][0], w=+r[map[i][1]]||0, g=String(r[map[i][2]]||'');
+    if(w>0||g) out.push(t('c.'+k)+': '+(g||'—')+(w>0?(' ('+fmt(w,2)+' '+uLabel(r.unit)+')'):''));
+  }
+  return out.join(' · ');
+}
 function pad2(n){ return (n<10?'0':'')+n }
 function normTime(v){
   if(v===null||v===undefined) return '';
@@ -1011,6 +1065,8 @@ function normalize(o){
             short:iv(c.short!=null?c.short:o.short), sort:iv(c.sort!=null?c.sort:o.sort)},
          created:o.created||Date.now()};
   r.cause=String(o.cause||'');
+  ['wIn','wOut','wSort'].forEach(function(f){ var v=num(o[f]); r[f]=(isFinite(v)&&v>0)?v:0 });
+  ['gIn','gOut','gSort'].forEach(function(f){ r[f]=String(o[f]||'').trim() });
   if(o.added&&typeof o.added==='object'){
     r.added={in:iv(o.added['in']),out:iv(o.added.out),short:iv(o.added.short),sort:iv(o.added.sort)};
     r.addedAt=o.addedAt||'';
@@ -1148,6 +1204,30 @@ function deleteProduct(name){
   pmsg(t('prod.deleted',{n:prodName(name)}),'ok');
 }
 function lossLimit(){ var v=parseFloat(lsGet('hasr_loss_limit')); return isFinite(v)&&v>=0?v:5 }
+/* ---------- his own grade names ---------- */
+var GRKEY='hasr_grades';
+function grades(){ try{ var a=JSON.parse(lsGet(GRKEY)||'[]'); return Object.prototype.toString.call(a)==='[object Array]'?a.filter(function(x){return typeof x==='string'&&x.trim()}):[] }catch(e){ return [] } }
+function addGrade(name){
+  name=String(name||'').trim(); if(!name) return;
+  var a=grades(); if(a.indexOf(name)>=0) return;
+  a.push(name); lsSet(GRKEY,JSON.stringify(a)); renderGrades();
+}
+function removeGrade(name){
+  var a=grades().filter(function(x){ return x!==name });
+  lsSet(GRKEY,JSON.stringify(a)); renderGrades();
+}
+function renderGrades(){
+  var box=$('gradeChips'), dl=$('gradeList');
+  var a=grades();
+  if(box){
+    if(!a.length) box.innerHTML='<span class="hint" style="margin:0">'+esc(t('set.gradesEmpty'))+'</span>';
+    else box.innerHTML=a.map(function(g){
+      return '<span class="gchip">'+esc(g)+'<button type="button" data-grade="'+esc(g)+'" aria-label="'+esc(t('set.gradeDel'))+'">×</button></span>';
+    }).join('');
+  }
+  if(dl) dl.innerHTML=a.map(function(g){ return '<option value="'+esc(g)+'"></option>' }).join('');
+}
+
 /* per-item loss limit: an item with its own number uses it, otherwise the general limit */
 var PLKEY='hasr_prod_limits';
 function prodLimits(){ try{ var o=JSON.parse(lsGet(PLKEY)||'{}'); return (o&&typeof o==='object')?o:{} }catch(e){ return {} } }
@@ -1408,11 +1488,11 @@ function cardHTML(r){
     h+='<div class="cbox'+(calc?' calc':'')+'" data-cbox="'+k+'"><div class="lbl">'+esc(t(COUNTERS[i][1]))+(calc?' <span class="tagcalc">'+esc(t('c.computed'))+'</span>':'')+(dl>0?'<span class="delta">+'+dl+'</span>':'')+'</div>';
     if(calc){
       h+='<div class="val calcv" data-k="'+k+'">'+numSpan(v)+'</div>';
-      h+='<div class="kg">'+numSpan(fmtDisp(v*ug))+'</div>';
+      h+='<div class="kg">'+numSpan(fmtDisp(v*(hasW(r,k)?wG(r,k):ug)))+'</div>';
       h+='<div class="cbtn ghostbtn"><span></span></div>';
     } else {
       h+='<div class="val" role="button" tabindex="0" data-act="setval" data-k="'+k+'" title="'+esc(t('c.editTip'))+'">'+numSpan(v)+'</div>';
-      h+='<div class="kg">'+numSpan(fmtDisp(v*ug))+'</div>';
+      h+='<div class="kg">'+numSpan(fmtDisp(v*(hasW(r,k)?wG(r,k):ug)))+'</div>';
       h+='<div class="cbtn"><button type="button" data-act="inc" data-k="'+k+'" aria-label="+">+</button>';
       h+='<button type="button" class="minus" data-act="dec" data-k="'+k+'" aria-label="−">−</button></div>';
     }
@@ -1422,7 +1502,13 @@ function cardHTML(r){
   h+='<div class="rowtot"><span class="chip">'+esc(t('row.cartons'))+' <b>'+numSpan(cartons(r))+'</b></span>';
   h+='<span class="chip">'+esc(t('row.kilos'))+' <b>'+numSpan(fmtDisp(kilosG(r)))+'</b></span>';
   h+='<span class="chip loss">'+esc(t('row.loss'))+' <b>'+lossTxt(r)+'</b></span>';
-  h+='<button type="button" class="chip cause'+(r.cause?' set':'')+'" data-act="cause">'+esc(r.cause?causeLabel(r.cause):'+ '+t('cause.chip'))+'</button></div>';
+  h+='<button type="button" class="chip cause'+(r.cause?' set':'')+'" data-act="cause">'+esc(r.cause?causeLabel(r.cause):'+ '+t('cause.chip'))+'</button>';
+  var gm=[['in','wIn','gIn'],['out','wOut','gOut'],['sort','wSort','gSort']];
+  for(var gi=0;gi<gm.length;gi++){
+    var gk=gm[gi][0], gw=+r[gm[gi][1]]||0, gn=String(r[gm[gi][2]]||'');
+    if(gw>0||gn) h+='<span class="chip grade">'+esc(t('c.'+gk))+(gn?': '+esc(gn):'')+(gw>0?(' · '+numSpan(fmt(gw,2)+' '+uLabel(r.unit))):'')+'</span>';
+  }
+  h+='</div>';
   h+='</div>';
   return h;
 }
@@ -1523,6 +1609,13 @@ function updateQShort(){
   var v=iv($('qIn').value)-iv($('qOut').value)-iv($('qSort').value);
   el.textContent=fmt(v,0);
 }
+function renderWBadge(){
+  var b=$('wMoreBadge'); if(!b) return;
+  var n=0;
+  ['wIn','wOut','wSort'].forEach(function(id){ var el=$(id); if(el&&(+el.value)>0) n++ });
+  ['gIn','gOut','gSort'].forEach(function(id){ var el=$(id); if(el&&String(el.value||'').trim()) n++ });
+  b.textContent=n?('· '+t('w.set')):'';
+}
 function pmsg(text,cls){ var el=$('prodMsg'); if(!el) return; el.className='msg '+(cls||''); el.textContent=text||'' }
 function syncWeightLabel(){
   var u=$('inUnit').value;
@@ -1535,6 +1628,9 @@ function fillForm(r){
   var lu=lsGet('hasr_last_unit'); $('inUnit').value=r?r.unit:((lu==='kg'||lu==='t')?lu:'g');
   $('inDate').value=r?r.date:($('inDate').value||today());
   $('inTime').value=r?normTime(r.time):($('inTime').value||nowTime());
+  ['wIn','wOut','wSort'].forEach(function(id){ var el=$(id); if(el) el.value=r&&(+r[id]>0)?String(+r[id]):'' });
+  [['gIn','gIn'],['gOut','gOut'],['gSort','gSort']].forEach(function(m){ var el=$(m[0]); if(el) el.value=r?String(r[m[1]]||''):'' });
+  renderWBadge();
   var qw=$('qCntWrap'); if(qw) qw.style.display=r?'none':'block';
   ['qIn','qOut','qSort'].forEach(function(id){ var el=$(id); if(el) el.value='' });
   updateQShort();
@@ -1546,12 +1642,16 @@ function saveForm(){
   if(unit!=='kg'&&unit!=='t') unit='g';
   var qc={in:iv($('qIn').value), out:iv($('qOut').value), short:0, sort:iv($('qSort').value)};
   var date=$('inDate').value, time=normTime($('inTime').value);
+  var pw={in:num($('wIn').value), out:num($('wOut').value), sort:num($('wSort').value)};
+  ['in','out','sort'].forEach(function(k){ if(!isFinite(pw[k])||pw[k]<0) pw[k]=0 });
+  var pg={in:String($('gIn').value||'').trim(), out:String($('gOut').value||'').trim(), sort:String($('gSort').value||'').trim()};
   if(!isDate(date)) return msg(t('msg.badDate'),'err');
   if(!item && !bn) return msg(t('msg.itemReq'),'err');
   if(!isFinite(w)||w<=0) return msg(t('msg.weightReq'),'err');
   if(editing){
     var r=byId(editing), beforeEdit=r?cloneRow(r):null;
-    if(r){ r.item=item; r.bn=bn; r.weight=w; r.unit=unit; r.date=date; r.time=time }
+    if(r){ r.item=item; r.bn=bn; r.weight=w; r.unit=unit; r.date=date; r.time=time;
+      r.wIn=pw['in']; r.wOut=pw.out; r.wSort=pw.sort; r.gIn=pg['in']; r.gOut=pg.out; r.gSort=pg.sort }
     editing=null;
     $('formTitle').textContent=t('f.new'); $('btnAdd').textContent=t('f.add');
     $('btnCancelEdit').style.display='none';
@@ -1569,7 +1669,9 @@ function saveForm(){
       var note=noteBits.join(' · ');
       if(oldDate) note+=(note?' — ':'')+t('log.from')+' '+oldDate+(oldTime?' '+oldTime:'');
       recs=recs.filter(function(x){ return x.id!==ex.id });
-      var nr={id:uid(),rn:(+ex.rn||0),date:date,time:time,item:item,bn:bn,weight:w,unit:unit,c:merged,added:qc,addedAt:new Date().toISOString(),created:Date.now()};
+      var nr={id:uid(),rn:(+ex.rn||0),date:date,time:time,item:item,bn:bn,weight:w,unit:unit,c:merged,added:qc,addedAt:new Date().toISOString(),created:Date.now(),
+        wIn:pw['in']||ex.wIn||0,wOut:pw.out||ex.wOut||0,wSort:pw.sort||ex.wSort||0,
+        gIn:pg['in']||ex.gIn||'',gOut:pg.out||ex.gOut||'',gSort:pg.sort||ex.gSort||''};
       recs.push(nr);
       logPush('merge',item,bn,0,note,null,{b:[oldSnap],a:[cloneRow(nr)]});
       lastMerge={oldRow:ex, newId:nr.id, item:item};
@@ -1580,7 +1682,8 @@ function saveForm(){
     } else {
       var twin=null, key=normKey(item,bn);
       for(var i2=0;i2<recs.length;i2++){ if(normKey(recs[i2].item,recs[i2].bn)===key){ twin=recs[i2]; break } }
-      var newRow={id:uid(),rn:nextRn(),date:date,time:time,item:item,bn:bn,weight:w,unit:unit,c:{in:qc.in,out:qc.out,short:0,sort:qc.sort},created:Date.now()};
+      var newRow={id:uid(),rn:nextRn(),date:date,time:time,item:item,bn:bn,weight:w,unit:unit,c:{in:qc.in,out:qc.out,short:0,sort:qc.sort},created:Date.now(),
+        wIn:pw['in'],wOut:pw.out,wSort:pw.sort,gIn:pg['in'],gOut:pg.out,gSort:pg.sort};
       recs.push(newRow);
       logPush('add',item,bn,0,'',null,{b:[],a:[cloneRow(newRow)]});
       var clash=findBnClash(item,bn);
@@ -1810,12 +1913,12 @@ function csvText(){
   /* column order = his paper worksheet first (item, in, out, short, sort, cartons, BN),
      then the computed tail (weight, kilos, loss, %, date, time), then the row number last */
   L.push([t('xl.h.item2'),t('c.in'),t('c.out'),t('c.short'),t('c.sort'),t('xl.h.cartons2'),t('xl.h.bn'),w.head,
-          t('xl.h.kilos')+' ('+uLabel('kg')+')',t('xl.h.loss')+' ('+uLabel('kg')+')',t('xl.h.pct'),t('xl.h.date'),t('xl.h.time'),t('xl.h.no')].map(q).join(','));
+          t('xl.h.kilos')+' ('+uLabel('kg')+')',t('xl.h.loss')+' ('+uLabel('kg')+')',t('xl.h.pct'),t('xl.h.date'),t('xl.h.time'),t('xl.h.no'),t('xl.h.grades')].map(q).join(','));
   list.forEach(function(r){
     L.push([q(r.item),cnt(r,'in'),cnt(r,'out'),cnt(r,'short'),cnt(r,'sort'),cartons(r),q(r.bn),w.val(r),
-            r2(kilosKg(r)),r2(lossKg(r)),fmt(lossPct(r),1),q(r.date),q(r.time),(+r.rn||0)].join(','));
+            r2(kilosKg(r)),r2(lossKg(r)),fmt(lossPct(r),1),q(r.date),q(r.time),(+r.rn||0),q(gradeTxt(r))].join(','));
   });
-  L.push([q(t('xl.total')),tt.in,tt.out,tt.short,tt.sort,tt.cartons,'','','',r2(tt.kilos/1000),r2(tt.lossK/1000),fmt(tt.pct,1),'','',''].join(','));
+  L.push([q(t('xl.total')),tt.in,tt.out,tt.short,tt.sort,tt.cartons,'','','',r2(tt.kilos/1000),r2(tt.lossK/1000),fmt(tt.pct,1),'','','',''].join(','));
   return '\uFEFF'+L.join('\r\n');
 }
 /* minimal XLSX writer: stored zip + spreadsheetML, two sheets */
@@ -1874,19 +1977,19 @@ function sheetXml(rows,widths){
 function xlsxBytes(list){
   var tt=totalsOf(list), w=wCols(), d=[];
   var dh=[t('xl.h.item2'),t('c.in'),t('c.out'),t('c.short'),t('c.sort'),t('xl.h.cartons2'),t('xl.h.bn'),w.head,
-          t('xl.h.kilos')+' ('+uLabel('kg')+')',t('xl.h.loss')+' ('+uLabel('kg')+')',t('xl.h.pct'),t('xl.h.date'),t('xl.h.time'),t('xl.h.no')];
+          t('xl.h.kilos')+' ('+uLabel('kg')+')',t('xl.h.loss')+' ('+uLabel('kg')+')',t('xl.h.pct'),t('xl.h.date'),t('xl.h.time'),t('xl.h.no'),t('xl.h.grades')];
   d.push(dh.map(function(h){ return {v:h,s:1} }));
   list.forEach(function(r){
     d.push([
       {v:r.item,s:0},{v:cnt(r,'in'),s:2},{v:cnt(r,'out'),s:2},{v:cnt(r,'short'),s:2},{v:cnt(r,'sort'),s:2},
       {v:cartons(r),s:2},{v:r.bn,s:0},{v:w.val(r),s:2},
       {v:r2(kilosKg(r)),s:2},{v:r2(lossKg(r)),s:2},
-      {v:Math.round(lossPct(r)*10)/1000,s:3},{v:r.date,s:0},{v:r.time||'',s:0},{v:(+r.rn||0),s:2}
+      {v:Math.round(lossPct(r)*10)/1000,s:3},{v:r.date,s:0},{v:r.time||'',s:0},{v:(+r.rn||0),s:2},{v:gradeTxt(r),s:0}
     ]);
   });
   var tot=[{v:t('xl.total'),s:4},
     {v:tt.in,s:5},{v:tt.out,s:5},{v:tt.short,s:5},{v:tt.sort,s:5},{v:tt.cartons,s:5},{v:'',s:4},{v:'',s:4},
-    {v:r2(tt.kilos/1000),s:5},{v:r2(tt.lossK/1000),s:5},{v:Math.round(tt.pct*10)/1000,s:6},{v:'',s:4},{v:'',s:4},{v:'',s:4}];
+    {v:r2(tt.kilos/1000),s:5},{v:r2(tt.lossK/1000),s:5},{v:Math.round(tt.pct*10)/1000,s:6},{v:'',s:4},{v:'',s:4},{v:'',s:4},{v:'',s:4}];
   d.push(tot);
 
   var groups={}, order=[];
@@ -1947,7 +2050,7 @@ function xlsxBytes(list){
     {name:'xl/workbook.xml',data:wb},
     {name:'xl/_rels/workbook.xml.rels',data:wbRels},
     {name:'xl/styles.xml',data:styles},
-    {name:'xl/worksheets/sheet1.xml',data:sheetXml(d,[24,9,9,9,9,11,12,11,14,14,12,12,9,7])},
+    {name:'xl/worksheets/sheet1.xml',data:sheetXml(d,[24,9,9,9,9,11,12,11,14,14,12,12,9,7,30])},
     {name:'xl/worksheets/sheet2.xml',data:sheetXml(s,[24,11,10,10,10,10,11,14,14,12])}
   ]);
 }
@@ -1991,7 +2094,8 @@ function sheetCols(){
     {h:t('print.h.pct'),w:98,a:'center'},
     {h:t('xl.h.date'),w:128,a:'center'},
     {h:t('xl.h.time'),w:84,a:'center'},
-    {h:t('xl.h.no'),w:50,a:'center'}
+    {h:t('xl.h.no'),w:50,a:'center'},
+    {h:t('xl.h.grades'),w:230,a:'right'}
   ];
 }
 function sheetRow(r){
@@ -1999,13 +2103,13 @@ function sheetRow(r){
   return [r.item||'', numCell(cnt(r,'in')), numCell(cnt(r,'out')), numCell(cnt(r,'short')), numCell(cnt(r,'sort')),
     numCell(cartons(r)), r.bn||'', weightTxt(r),
     fmt(toDisp(kilosG(r)),dispDec()), fmt(toDisp(lossG(r)),dispDec()), fmt(lossPct(r),1)+pctSign(),
-    r.date||'', r.time||'', String(+r.rn||0)];
+    r.date||'', r.time||'', String(+r.rn||0), gradeTxt(r)];
 }
 function sheetTotal(list){
   if(RPT) return RPT.total(list);
   var tt=totalsOf(list);
   return [t('xl.total'), numCell(tt.in), numCell(tt.out), numCell(tt.short), numCell(tt.sort),
-    numCell(tt.cartons), '', '', fmt(toDisp(tt.kilos),dispDec()), fmt(toDisp(tt.lossK),dispDec()), fmt(tt.pct,1)+pctSign(), '', '', ''];
+    numCell(tt.cartons), '', '', fmt(toDisp(tt.kilos),dispDec()), fmt(toDisp(tt.lossK),dispDec()), fmt(tt.pct,1)+pctSign(), '', '', '', ''];
 }
 function clipText(g,s,maxW){
   s=String(s==null?'':s);
@@ -3293,6 +3397,10 @@ $('btnClearFilter').addEventListener('click',function(){
 });
 $('btnExport').addEventListener('click',exportChooser);
 $('btnSumXlsx').addEventListener('click',doSumXlsx);
+$('btnAddGrade').addEventListener('click',function(){ var el=$('newGrade'); addGrade(el?el.value:''); if(el){ el.value=''; el.focus() } });
+$('newGrade').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); addGrade(this.value); this.value='' } });
+$('gradeChips').addEventListener('click',function(e){ var b=e.target.closest('[data-grade]'); if(!b) return; removeGrade(b.getAttribute('data-grade')) });
+['wIn','wOut','wSort','gIn','gOut','gSort'].forEach(function(id){ var el=$(id); if(el) el.addEventListener('input',renderWBadge) });
 $('repXlsx').addEventListener('click',doRepXlsx);
 $('repPdf').addEventListener('click',doRepPdf);
 $('repDocx').addEventListener('click',doRepDocx);
@@ -3498,7 +3606,7 @@ function boot(){
     loadLegacy();
     renderAll();
     var ll=$('lossLimit'); if(ll) ll.value=String(lossLimit());
-    renderAutoBak(); maybeAutoBackup(); renderDispUnit();
+    renderAutoBak(); maybeAutoBackup(); renderDispUnit(); renderGrades();
     setView('products');
     wireTabs(); setMainTab('prods'); setProdTab(recs.length?'rows':'add'); renderReports();
     setStatus(recs.length?'status.saved':'status.ready');

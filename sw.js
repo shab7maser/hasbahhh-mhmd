@@ -2,7 +2,7 @@
    لو حدّثت الملفات، غيّر رقم النسخة تحت (v6 -> v7).
    ملاحظة: الـservice worker ده بيتعامل مع ملفات البرنامج بس — عمره ما بيلمس بيانات المستخدم
    (localStorage أو IndexedDB) ولا بيمسح أي كاش برّه hasr-lost-*. */
-const CACHE = 'hasr-lost-v8';
+const CACHE = 'hasr-lost-v9';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
