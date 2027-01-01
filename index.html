@@ -38,6 +38,10 @@ h1{font-size:22px;margin:0;letter-spacing:-.3px}
 .qitem:last-child{border-bottom:none}
 .qitem .qmeta{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
 .qempty{padding:10px 12px;font-size:12.5px;color:var(--muted)}
+.unitstep{display:grid;grid-template-columns:44px 1fr 44px;gap:6px;align-items:center;margin-top:4px}
+.ustep{height:44px;border-radius:10px;border:1px solid var(--line);background:#f4f7f4;color:var(--brand);font-size:20px;font-weight:800;line-height:1;padding:0}
+.ustep:active{background:#e4f2e9}
+.uval{height:44px;display:flex;align-items:center;justify-content:center;border:1.5px solid var(--brand);border-radius:10px;background:#fff;font-weight:800;font-size:15px;color:var(--brand)}
 .sumrow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
 .chipbtn{border:1px solid #f2dcd9;background:#fdf2f1;color:var(--danger);border-radius:10px;padding:0 10px;font-size:12px;font-weight:800;white-space:nowrap}
 .chipbtn.on{background:var(--danger);color:#fff;border-color:var(--danger)}
@@ -227,6 +231,103 @@ html[dir="ltr"] .help{right:14px}
 .linkbtn{background:none;border:none;color:var(--brand);font-size:12.5px;text-decoration:underline;padding:6px 0 0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(min-width:620px){.cbtn button{height:44px}.cbox .val{font-size:22px}.ws{padding:11px 12px}#unitRow{grid-template-columns:1fr 1fr}}
+/* ===== one-screen shell (v7): no page scroll, tabs, panels sized to the viewport ===== */
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column;min-height:0}
+.wrap{flex:1 1 auto;min-height:0;max-width:820px;width:100%;margin:0 auto;padding:6px 12px calc(6px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden}
+.hdr{flex:0 0 auto;margin:0 0 5px}
+h1{font-size:18px;line-height:1.2}
+.undo{flex:0 0 auto;margin-bottom:6px}
+.tabs{flex:0 0 auto;margin:0 0 6px;position:static;padding:3px}
+.tab{padding:6px 2px;font-size:12px}
+.page{flex:1 1 auto;min-height:0;display:none;flex-direction:column;overflow:hidden}
+.page.on{display:flex}
+.panels{flex:1 1 auto;min-height:0;display:none;flex-direction:column;overflow:hidden;gap:6px}
+.panels.on{display:flex}
+.pane{flex:1 1 auto;min-height:0;display:none;flex-direction:column;overflow:hidden;gap:6px}
+.pane.on{display:flex}
+.scroll{flex:1 1 auto;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:2px}
+.card{margin-bottom:0;padding:10px 12px;flex:0 0 auto}
+h2{font-size:13.5px;margin:0 0 6px}
+.qsearch{flex:0 0 auto;margin:0}
+.qsearch input{height:38px;font-size:13.5px}
+.sumgrid{gap:6px;margin-top:2px}
+.sumcell{padding:6px 4px}
+.sumcell .k{font-size:9.5px}
+.sumcell .v{font-size:15px}
+.sumrow{margin-top:6px}
+.sumrow .btn{width:auto;padding:8px 12px;font-size:12.5px}
+.stats{flex:0 0 auto;margin-bottom:0;grid-template-columns:repeat(4,1fr);gap:6px}
+.stat{padding:6px 7px;border-radius:11px}
+.stat .k{font-size:9.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:0}
+.stat .v{font-size:15px;letter-spacing:-.3px}
+.stat .u{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pbar{flex:0 0 auto;margin:0;padding:6px 9px}
+.pfoot{flex:0 0 auto;margin:0;grid-template-columns:1fr 1fr;gap:6px}
+.pfoot .btn{padding:9px;font-size:12.5px}
+.prodnew{flex:0 0 auto;margin:0;padding-top:6px;gap:6px}
+.prodnew label{display:none}
+.prodnew input{height:40px;padding:0 10px;font-size:14px}
+.prodnew .btn{padding:10px;font-size:14px}
+.prodnew .msg{margin-top:0}
+.foot{display:block;font-size:11px;margin:2px 0 4px}
+.help{bottom:calc(10px + env(safe-area-inset-bottom));width:38px;height:38px;font-size:16px;opacity:.92}
+.hdr .help{position:static;width:34px;height:34px;font-size:15px;box-shadow:none;opacity:1;flex-shrink:0}
+.helpsheet{max-height:88vh;display:flex;flex-direction:column;padding:14px}
+.helplist{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0;margin:0 -4px;padding:0 4px}
+.helpsheet .logcap{border-top:1px solid var(--line);padding-top:8px;margin:8px 0 0}
+/* reports */
+.reptbl{width:100%;border-collapse:collapse;font-size:11.5px;font-variant-numeric:tabular-nums}
+.reptbl th{background:#eef4f0;color:#3d5147;font-weight:800;padding:5px 4px;border-bottom:1px solid var(--line);font-size:10.5px;white-space:nowrap}
+.reptbl td{padding:5px 4px;border-bottom:1px solid #f0f3f0;text-align:center;white-space:nowrap}
+.reptbl td.r,.reptbl th.r{text-align:right;white-space:normal;word-break:break-word;max-width:120px}
+.reptbl tr.over td{background:#fdf4f3}
+.reptbl tr.over td:nth-child(5){color:var(--danger);font-weight:800}
+.reptbl tr.tot td{background:#e4efe8;font-weight:800;color:#0f2a1d}
+.repbtns{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin-top:8px}
+.repbtns .btn{padding:9px 2px;font-size:11.5px;font-weight:800}
+.seg{display:flex;gap:5px}
+.seg .chipbtn{padding:5px 8px;font-size:11px}
+.wlist{list-style:none;margin:0;padding:0}
+.wlist li{display:flex;align-items:center;gap:7px;padding:5px 0;border-bottom:1px solid #f0f3f0;font-size:12px}
+.wlist li:last-child{border-bottom:none}
+.wlist .wn{width:18px;height:18px;border-radius:6px;background:#eef4f0;color:#3d5147;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wlist .wt{flex:1;min-width:0;font-weight:700;word-break:break-word}
+.wlist .wv{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.wlist li.over .wt{color:var(--danger)}
+.causes{display:grid;gap:6px}
+.causerow{display:grid;grid-template-columns:92px 1fr 92px;gap:6px;align-items:center;font-size:11.5px}
+.causerow .cname{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.causerow .cbar{height:8px;border-radius:5px;background:#eef2ee;overflow:hidden}
+.causerow .cbar i{display:block;height:100%;background:var(--danger);opacity:.75}
+.causerow .cval{text-align:left;font-variant-numeric:tabular-nums;color:var(--muted);font-size:10.5px;white-space:nowrap}
+.cmphead{font-size:11.5px;color:var(--muted);margin-bottom:6px}
+.cmpgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cmpcell{border:1px solid var(--line);border-radius:10px;background:#fbfcfb;padding:6px;text-align:center;min-width:0}
+.cmpcell .k{font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmpcell .v{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmpcell .d{font-size:9.5px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.movelist{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px}
+.moverow{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;padding:3px 0}
+.moverow .mname{font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.good{color:var(--brand);font-weight:800}
+.bad{color:var(--danger);font-weight:800}
+.flat{color:var(--muted)}
+.chip.cause{border:1px dashed #b9cdc0;background:#fff;color:#3d5147;font-size:11px;padding:3px 8px}
+.chip.cause.set{background:#eef4f0;border-style:solid;border-color:#cfe0d6;color:#20503a;font-weight:700}
+.hsec{border-top:1px solid var(--line);padding:10px 0}
+.hsec:first-child{border-top:none;padding-top:2px}
+.hsec h4{font-size:13.5px;margin:0 0 5px;color:var(--brand);font-weight:800}
+.hsec p,.hsec li{font-size:12.5px;color:#3d5147;line-height:1.8;margin:0 0 5px}
+.hsec ol,.hsec ul{margin:0 0 4px;padding-inline-start:18px}
+.hsec b{color:var(--ink)}
+.stat .u{font-size:8.5px}
+.warn{margin-bottom:0;font-size:11.5px;padding:8px 10px}
+.ws{margin-bottom:6px;padding:8px 9px}
+.cbox .val{font-size:17px}
+.cbtn button{height:32px}
+@media(max-height:640px){h1{font-size:15px}.stat .v{font-size:13.5px}.sumcell .v{font-size:13.5px}.tab{padding:5px 2px;font-size:11.5px}.cbox .val{font-size:15px}.cbtn button{height:30px}.ws{padding:7px 8px}}
+@media(min-height:820px){.tab{padding:9px 2px;font-size:13px}.ws{padding:11px 11px}.cbox .val{font-size:21px}.cbtn button{height:40px}.stat .v{font-size:18px}.sumcell .v{font-size:17px}}
 </style>
 <script></script>
 </head>
@@ -235,6 +336,7 @@ html[dir="ltr"] .help{right:14px}
   <div class="hdr">
     <h1 data-i18n="app.title">حساب الفاقد</h1>
     <div class="hdrbtns">
+      <button type="button" class="help" id="btnHelp" aria-label="?" data-i18n-aria="tour.help">?</button>
       <button type="button" class="upd" id="btnUpdate" aria-label="تحديث" data-i18n-aria="btn.update" data-i18n-title="btn.updateTitle">↻</button>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" id="langAr" class="on">AR</button>
@@ -243,109 +345,182 @@ html[dir="ltr"] .help{right:14px}
     </div>
   </div>
 
-  <div class="qsearch">
-    <input type="search" id="qSearch" data-i18n-ph="search.ph" placeholder="ابحث بـ BN أو اسم الصنف" autocomplete="off">
-    <div class="qres" id="qRes"></div>
-  </div>
-
   <div class="undo" id="undoBar"><span id="undoText"></span><button type="button" id="btnUndo" data-i18n="undo.btn">تراجع</button></div>
 
-  <!-- ============ الصفحة الرئيسية: الأصناف ============ -->
+  <!-- ============ الصفحة الرئيسية ============ -->
   <section class="page on" id="page-products">
-    <div class="card" id="sumCard">
-      <div class="toolbar" style="margin-bottom:6px">
-        <h2 style="margin:0" data-i18n="sum.title">ملخص كل الأصناف</h2>
-        <span class="count" id="sumCount"></span>
-      </div>
-      <div class="sumgrid">
-        <div class="sumcell"><div class="k" data-i18n="sum.cartons">إجمالي الكراتين</div><div class="v" id="sumCartons">0</div></div>
-        <div class="sumcell"><div class="k" data-i18n="sum.kilos">إجمالي الكيلو</div><div class="v" id="sumKilos">0</div></div>
-        <div class="sumcell loss"><div class="k" data-i18n="sum.loss">إجمالي الفاقد</div><div class="v" id="sumLoss">0</div><div class="u" id="sumLossAlt"></div></div>
-      </div>
-      <div class="sumrow">
-        <button type="button" class="btn ghost" id="btnSumXlsx" data-i18n="sum.export">تنزيل ملخص الأصناف (إكسل)</button>
-        <button type="button" class="chipbtn" id="btnOverOnly"></button>
-      </div>
+    <div class="tabs" id="mainTabs" role="tablist">
+      <button type="button" class="tab on" data-mt="prods" role="tab"><span data-i18n="mt.prods">الأصناف</span></button>
+      <button type="button" class="tab" data-mt="reports" role="tab"><span data-i18n="mt.reports">التقارير</span></button>
+      <button type="button" class="tab" data-mt="exp" role="tab"><span data-i18n="mt.exp">تصدير</span></button>
+      <button type="button" class="tab" data-mt="set" role="tab"><span data-i18n="mt.set">إعدادات</span></button>
     </div>
 
-    <div class="card">
-      <div class="toolbar">
-        <h2 style="margin:0" data-i18n="prod.title">الأصناف</h2>
-        <span class="count" id="prodCount"></span>
-      </div>
-      <p class="hint" style="margin:0 0 10px" data-i18n="prod.hint">دوس على أي صنف تفتح صفحته: سطوره وعدّاداته وإجمالياته، وتضيف وتعدّل جواها.</p>
-      <div id="prodList" class="prodlist"></div>
-      <div class="prodnew">
-        <label for="newItem" data-i18n="prod.newLabel">صنف جديد</label>
-        <input type="text" id="newItem" list="itemList" data-i18n-ph="prod.newPh" placeholder="اسم الصنف / العميل" autocomplete="off">
-        <datalist id="itemList"></datalist>
-        <button type="button" class="btn primary" id="btnNewProduct" data-i18n="prod.newBtn">افتح صنف جديد</button>
-        <div class="msg" id="prodMsg"></div>
-      </div>
-    </div>
+    <div class="panels on" id="panelsMain">
 
-    <div class="card" id="expCard">
-      <h2 data-i18n="exp.title">التصدير والاستيراد</h2>
-      <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px" data-i18n="exp.note">الإكسل بنفس ترتيب أعمدة الورقة + شيت ملخص. والاستيراد بيقبل إكسل أو CSV أو نسخة JSON.</p>
-      <button class="btn primary" id="btnExport" data-i18n="exp.choose">تنزيل الملف (اختار الصيغة)</button>
-      <div class="grid2" style="margin-top:10px">
-        <label class="btn ghost" for="fileImport" id="lblImportJson" data-i18n="imp.json">استيراد نسخة JSON</label>
-        <label class="btn ghost" for="fileImport" id="lblImportSheet" data-i18n="imp.xlsx">استيراد من إكسل / CSV</label>
-        <button class="btn ghost" id="btnShare" data-i18n="exp.share" style="grid-column:1 / -1">مشاركة الملف (واتساب)</button>
-      </div>
-      <input type="file" id="fileImport" class="sr" accept=".xlsx,.csv,.json,application/json,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
-      <div class="impmsg" id="impMsg"></div>
-      <div id="legacyBox" style="display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px">
-        <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px" id="legacyText"></p>
-        <button class="btn ghost" id="btnLegacy" data-i18n="legacy.dl">تنزيل بيانات النسخة القديمة (CSV)</button>
-      </div>
-      <div class="status" style="margin-top:10px"><span class="dot"></span><span id="storeStatus" data-i18n="status.ready">جاهز</span></div>
-      <div class="status" id="backupLine" style="color:#7a5200"></div>
-    </div>
-
-    <div class="card">
-      <div class="toolbar" style="margin-bottom:0">
-        <h2 style="margin:0" data-i18n="log.title">السجل</h2>
-        <button class="btn ghost" id="btnLog" type="button" style="width:auto;padding:9px 14px"><span data-i18n="log.open">فتح السجل</span> <span id="logCount"></span></button>
-      </div>
-      <p class="hint" style="margin:8px 0 0" data-i18n="log.hint">كل حركة (إضافة · تعديل · دمج · حذف · تراجع · استيراد) بتتسجل بتاريخها ووقتها.</p>
-    </div>
-
-    <div class="card" id="setCard">
-      <h2 data-i18n="set.title">الإعدادات</h2>
-      <div class="grid2">
-        <button class="btn ghost" id="btnHelp2" data-i18n="set.tour">إعادة الشرح</button>
-        <button class="btn ghost" id="btnUpdate2" data-i18n="set.update">تحديث البرنامج</button>
-      </div>
-      <p class="hint" style="margin:10px 0 0" data-i18n="set.langHint">اللغة بتتغير من AR / EN فوق.</p>
-      <div class="row" style="margin-top:12px">
-        <div>
-          <label for="lossLimit" data-i18n="set.lossLimit">حد تحذير الفاقد (%)</label>
-          <input type="number" id="lossLimit" inputmode="decimal" min="0" step="0.5" placeholder="5">
-          <p class="hint" style="margin:6px 0 0" data-i18n="set.lossHint">أي صنف نسبة فاقده تعدّي الرقم ده بيظهر بالأحمر في قايمة الأصناف.</p>
+      <!-- ---------- تبويب الأصناف ---------- -->
+      <section class="pane on" id="mt-prods">
+        <div class="qsearch">
+          <input type="search" id="qSearch" data-i18n-ph="search.ph" placeholder="ابحث بـ BN أو اسم الصنف" autocomplete="off">
+          <div class="qres" id="qRes"></div>
         </div>
-      </div>
-    </div>
 
-    <div class="card">
-      <h2 data-i18n="set.data">بياناتك</h2>
-      <div class="status"><span class="dot"></span><span id="storeStatus2" data-i18n="status.ready">جاهز</span></div>
-      <div class="status" id="backupLine2" style="color:#7a5200"></div>
-      
-      <p class="hint" id="setRowsCount" style="margin:4px 0 0"></p>
-      <div class="status" id="autoBakLine" style="color:#3d5147;margin-top:6px"></div>
-      <button type="button" class="btn ghost" id="btnAutoBak" data-i18n="bak.restore">رجّع آخر نسخة تلقائية</button>
-    </div>
+        <div class="card" id="sumCard">
+          <div class="toolbar" style="margin-bottom:4px">
+            <h2 style="margin:0" data-i18n="sum.title">ملخص كل الأصناف</h2>
+            <span class="count" id="sumCount"></span>
+          </div>
+          <div class="sumgrid">
+            <div class="sumcell"><div class="k" data-i18n="sum.cartons">إجمالي الكراتين</div><div class="v" id="sumCartons">0</div></div>
+            <div class="sumcell"><div class="k" data-i18n="sum.kilos">إجمالي الكيلو</div><div class="v" id="sumKilos">0</div></div>
+            <div class="sumcell loss"><div class="k" data-i18n="sum.loss">إجمالي الفاقد</div><div class="v" id="sumLoss">0</div><div class="u" id="sumLossAlt"></div></div>
+          </div>
+          <div class="sumrow">
+            <button type="button" class="btn ghost" id="btnSumXlsx" data-i18n="sum.export">تنزيل ملخص الأصناف (إكسل)</button>
+            <button type="button" class="chipbtn" id="btnOverOnly"></button>
+          </div>
+        </div>
 
-    <div class="card">
-      <h2 data-i18n="new.cardTitle">ملف جديد</h2>
-      <p class="hint" style="margin:0 0 10px" data-i18n="new.cardBody">بياخد نسخة إكسل من الشيت الحالي الأول، وبعدين يفضّي الشيت ويبدأ من جديد. لو التنزيل فشل، الشيت مابيتفضّاش.</p>
-      <button class="btn ghost" id="btnNewFile" data-i18n="new.go" style="border-color:#f2dcd9;color:#b3261e">نزّل إكسل وابدأ ملف جديد</button>
-    </div>
+        <div class="scroll" id="prodScroll">
+          <div id="prodList" class="prodlist"></div>
+        </div>
 
-    <div class="warn">
-      <span aria-hidden="true">⚠️</span>
-      <span><b data-i18n="warn.title">البيانات محفوظة على الجهاز ده بس</b><span data-i18n="warn.body">لو مسحت بيانات المتصفح، أو غيّرت الجهاز، النسخة المحلية تروح. خد نسخة احتياطية أو ملف إكسل كل فترة.</span></span>
+        <div class="prodnew">
+          <input type="text" id="newItem" list="itemList" data-i18n-ph="prod.newPh" placeholder="اسم الصنف / العميل" autocomplete="off">
+          <datalist id="itemList"></datalist>
+          <button type="button" class="btn primary" id="btnNewProduct" data-i18n="prod.newBtn">افتح صنف جديد</button>
+          <div class="msg" id="prodMsg"></div>
+        </div>
+      </section>
+
+      <!-- ---------- تبويب التقارير ---------- -->
+      <section class="pane" id="mt-reports">
+        <div class="scroll">
+          <div class="card">
+            <div class="toolbar" style="margin-bottom:6px">
+              <h2 style="margin:0" data-i18n="rep.summary">ملخص كل الأصناف</h2>
+              <span class="count" id="repCount"></span>
+            </div>
+            <div id="repSummary"></div>
+            <div class="repbtns">
+              <button type="button" class="btn ghost" id="repXlsx" data-i18n="rep.xlsx">إكسل</button>
+              <button type="button" class="btn ghost" id="repPdf">PDF</button>
+              <button type="button" class="btn ghost" id="repDocx">Word</button>
+              <button type="button" class="btn ghost" id="repPng" data-i18n="rep.png">صورة</button>
+              <button type="button" class="btn ghost" id="repShare" data-i18n="rep.share">واتساب</button>
+            </div>
+            <div class="msg" id="repMsg"></div>
+          </div>
+
+          <div class="card">
+            <div class="toolbar" style="margin-bottom:6px">
+              <h2 style="margin:0" data-i18n="rep.worst">أسوأ ١٠ أصناف</h2>
+              <div class="seg">
+                <button type="button" class="chipbtn on" id="repByLoss" data-i18n="rep.byLoss">بأكبر فاقد</button>
+                <button type="button" class="chipbtn" id="repByPct" data-i18n="rep.byPct">بأعلى نسبة</button>
+              </div>
+            </div>
+            <div id="repWorst"></div>
+          </div>
+
+          <div class="card" id="repCauseCard">
+            <h2 data-i18n="rep.cause">الفاقد حسب السبب</h2>
+            <div id="repCause"></div>
+          </div>
+
+          <div class="card" id="repCmpCard">
+            <h2 data-i18n="rep.cmp">مقارنة بالفترة اللي فاتت</h2>
+            <div id="repCmp"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- تبويب التصدير ---------- -->
+      <section class="pane" id="mt-exp">
+        <div class="scroll">
+          <div class="card" id="expCard">
+            <h2 data-i18n="exp.title">التصدير والاستيراد</h2>
+            <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px" data-i18n="exp.note">الإكسل بنفس ترتيب أعمدة الورقة + شيت ملخص. والاستيراد بيقبل إكسل أو CSV أو نسخة JSON.</p>
+            <button class="btn primary" id="btnExport" data-i18n="exp.choose">تنزيل الملف (اختار الصيغة)</button>
+            <div class="grid2" style="margin-top:10px">
+              <label class="btn ghost" for="fileImport" id="lblImportJson" data-i18n="imp.json">استيراد نسخة JSON</label>
+              <label class="btn ghost" for="fileImport" id="lblImportSheet" data-i18n="imp.xlsx">استيراد من إكسل / CSV</label>
+              <button class="btn ghost" id="btnShare" data-i18n="exp.share" style="grid-column:1 / -1">مشاركة الملف (واتساب)</button>
+            </div>
+            <input type="file" id="fileImport" class="sr" accept=".xlsx,.csv,.json,application/json,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+            <div class="impmsg" id="impMsg"></div>
+            <div id="legacyBox" style="display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px">
+              <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px" id="legacyText"></p>
+              <button class="btn ghost" id="btnLegacy" data-i18n="legacy.dl">تنزيل بيانات النسخة القديمة (CSV)</button>
+            </div>
+            <div class="status" style="margin-top:10px"><span class="dot"></span><span id="storeStatus" data-i18n="status.ready">جاهز</span></div>
+            <div class="status" id="backupLine" style="color:#7a5200"></div>
+          </div>
+
+          <div class="card">
+            <div class="toolbar" style="margin-bottom:0">
+              <h2 style="margin:0" data-i18n="log.title">السجل</h2>
+              <button class="btn ghost" id="btnLog" type="button" style="width:auto;padding:9px 14px"><span data-i18n="log.open">فتح السجل</span> <span id="logCount"></span></button>
+            </div>
+            <p class="hint" style="margin:8px 0 0" data-i18n="log.hint">كل حركة (إضافة · تعديل · دمج · حذف · تراجع · استيراد) بتتسجل بتاريخها ووقتها.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- تبويب الإعدادات ---------- -->
+      <section class="pane" id="mt-set">
+        <div class="scroll">
+          <div class="card" id="setCard">
+            <h2 data-i18n="set.title">الإعدادات</h2>
+            <div class="grid2">
+              <button class="btn ghost" id="btnHelp2" data-i18n="set.tour">إعادة الشرح</button>
+              <button class="btn ghost" id="btnUpdate2" data-i18n="set.update">تحديث البرنامج</button>
+            </div>
+            <p class="hint" style="margin:10px 0 0" data-i18n="set.langHint">اللغة بتتغير من AR / EN فوق.</p>
+            <div class="row" style="margin-top:12px">
+              <div>
+                <label data-i18n="set.dispUnit">وحدة العرض</label>
+                <div class="unitstep">
+                  <button type="button" class="ustep" id="dispPrev" aria-label="prev">‹</button>
+                  <div class="uval" id="dispVal">كيلو</div>
+                  <button type="button" class="ustep" id="dispNext" aria-label="next">›</button>
+                </div>
+                <p class="hint" style="margin:6px 0 0" data-i18n="set.dispHint">كل الكيلو والفاقد بيتعرضوا بالوحدة دي — مهما كانت وحدة إدخال السطر.</p>
+              </div>
+            </div>
+            <div class="row" style="margin-top:12px">
+              <div>
+                <label for="lossLimit" data-i18n="set.lossLimit">حد تحذير الفاقد (%)</label>
+                <input type="number" id="lossLimit" inputmode="decimal" min="0" step="0.5" placeholder="5">
+                <p class="hint" style="margin:6px 0 0" data-i18n="set.lossHint">أي صنف نسبة فاقده تعدّي الرقم ده بيظهر بالأحمر في قايمة الأصناف.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 data-i18n="set.data">بياناتك</h2>
+            <div class="status"><span class="dot"></span><span id="storeStatus2" data-i18n="status.ready">جاهز</span></div>
+            <div class="status" id="backupLine2" style="color:#7a5200"></div>
+            <p class="hint" id="setRowsCount" style="margin:4px 0 0"></p>
+            <div class="status" id="autoBakLine" style="color:#3d5147;margin-top:6px"></div>
+            <button type="button" class="btn ghost" id="btnAutoBak" data-i18n="bak.restore">رجّع آخر نسخة تلقائية</button>
+          </div>
+
+          <div class="card">
+            <h2 data-i18n="new.cardTitle">ملف جديد</h2>
+            <p class="hint" style="margin:0 0 10px" data-i18n="new.cardBody">بياخد نسخة إكسل من الشيت الحالي الأول، وبعدين يفضّي الشيت ويبدأ من جديد. لو التنزيل فشل، الشيت مابيتفضّاش.</p>
+            <button class="btn ghost" id="btnNewFile" data-i18n="new.go" style="border-color:#f2dcd9;color:#b3261e">نزّل إكسل وابدأ ملف جديد</button>
+          </div>
+
+          <div class="warn">
+            <span aria-hidden="true">⚠️</span>
+            <span><b data-i18n="warn.title">البيانات محفوظة على الجهاز ده بس</b><span data-i18n="warn.body">لو مسحت بيانات المتصفح، أو غيّرت الجهاز، النسخة المحلية تروح. خد نسخة احتياطية أو ملف إكسل كل فترة.</span></span>
+          </div>
+
+          <p class="foot" data-i18n="foot">بياناتك مش بتطلع من جهازك ومفيش أي سيرفر. الشغل بيشتغل أوفلاين تمامًا.</p>
+        </div>
+      </section>
+
     </div>
   </section>
 
@@ -359,63 +534,6 @@ html[dir="ltr"] .help{right:14px}
       </div>
       <button type="button" class="pbtn" id="btnProdLog" data-i18n="log.open">فتح السجل</button>
     </div>
-
-    <div class="card">
-      <h2 id="formTitle" data-i18n="f.new">سطر جديد</h2>
-      <div class="row" id="itemRow">
-        <div>
-          <label for="inItem" data-i18n="f.item">العميل / الصنف</label>
-          <input type="text" id="inItem" list="itemList" data-i18n-ph="f.itemPh" placeholder="بسلة سادة «البستان»" autocomplete="off">
-        </div>
-      </div>
-      <div class="row two" style="margin-top:10px">
-        <div>
-          <label for="inBn" data-i18n="f.bn">BN</label>
-          <input type="text" id="inBn" list="bnList" data-i18n-ph="f.bnPh" placeholder="004" autocomplete="off">
-          <datalist id="bnList"></datalist>
-        </div>
-        <div>
-          <label for="inWeight" id="lblWeight" data-i18n="f.weight">الوزن</label>
-          <input type="number" id="inWeight" inputmode="decimal" min="0" step="any" placeholder="50" autocomplete="off">
-        </div>
-      </div>
-      <div class="row" id="unitRow" style="margin-top:10px">
-        <div>
-          <label for="inUnit" data-i18n="f.unit">الوحدة</label>
-          <select id="inUnit">
-            <option value="g" data-i18n="unit.g">جم</option>
-            <option value="kg" data-i18n="unit.kg">كجم</option>
-            <option value="t" data-i18n="unit.t">طن</option>
-          </select>
-        </div>
-      </div>
-      <div class="row two" style="margin-top:10px">
-        <div>
-          <label for="inDate" data-i18n="f.date">التاريخ</label>
-          <input type="date" id="inDate">
-        </div>
-        <div>
-          <label for="inTime" data-i18n="f.time">الوقت</label>
-          <input type="time" id="inTime">
-        </div>
-      </div>
-      <div id="qCntWrap" style="margin-top:10px">
-        <label data-i18n="f.counts">الأعداد (اختياري)</label>
-        <div class="qcnt">
-          <div><label for="qIn" data-i18n="c.in">دخول</label><input type="number" id="qIn" inputmode="numeric" min="0" step="1" placeholder="0"></div>
-          <div><label for="qOut" data-i18n="c.out">خروج</label><input type="number" id="qOut" inputmode="numeric" min="0" step="1" placeholder="0"></div>
-          <div><label data-i18n="c.short">عجز</label><div class="qauto" id="qShortAuto">0</div></div>
-          <div><label for="qSort" data-i18n="c.sort">فرز</label><input type="number" id="qSort" inputmode="numeric" min="0" step="1" placeholder="0"></div>
-        </div>
-      </div>
-      <p class="hint" style="margin:6px 0 0" data-i18n="f.shortAuto">العجز بيتحسب لوحده: الدخول − الخروج − الفرز</p>
-      <div class="msg" id="formMsg"></div>
-      <div style="margin-top:12px;display:grid;gap:8px">
-        <button class="btn primary" id="btnAdd" data-i18n="f.add">إضافة سطر</button>
-        <button class="btn ghost" id="btnCancelEdit" data-i18n="btn.cancelEdit" style="display:none">إلغاء التعديل</button>
-      </div>
-    </div>
-    <p class="hint" data-i18n="add.hint">لو الصنف والـBN موجودين قبل كده بنفس الوزن، الأعداد الجديدة بتتضاف على نفس السطر ومش بيتعمل سطر تاني.</p>
 
     <div class="stats">
       <div class="stat brand">
@@ -440,47 +558,123 @@ html[dir="ltr"] .help{right:14px}
       </div>
     </div>
 
-
-
-    <div class="card">
-      <details class="qmore" id="filterBox" style="border-top:none;padding-top:0;margin-top:0">
-        <summary><span data-i18n="filter.title">فلترة وبحث</span> <span id="filterBadge" style="color:var(--brand);font-weight:700"></span></summary>
-        <div class="row" style="margin-top:10px">
-          <div>
-            <label for="fSearch" data-i18n="filter.search">بحث</label>
-            <input type="search" id="fSearch" data-i18n-ph="filter.searchPh" placeholder="صنف، عميل، BN…" autocomplete="off">
-          </div>
-        </div>
-        <div class="row two" style="margin-top:8px">
-          <div><label for="fFrom" data-i18n="filter.from">من تاريخ</label><input type="date" id="fFrom"></div>
-          <div><label for="fFromT" data-i18n="filter.fromTime">من وقت</label><input type="time" id="fFromT"></div>
-        </div>
-        <div class="row two" style="margin-top:8px">
-          <div><label for="fTo" data-i18n="filter.to">إلى تاريخ</label><input type="date" id="fTo"></div>
-          <div><label for="fToT" data-i18n="filter.toTime">إلى وقت</label><input type="time" id="fToT"></div>
-        </div>
-        <div class="row two" style="margin-top:8px">
-          <div><label for="fItem" data-i18n="f.item">العميل / الصنف</label><select id="fItem"><option value="" data-i18n="filter.all">الكل</option></select></div>
-          <div><label for="fBn" data-i18n="f.bn">BN</label><select id="fBn"><option value="" data-i18n="filter.all">الكل</option></select></div>
-        </div>
-        <div class="ftot" id="fTotals"></div>
-        <button class="btn ghost" id="btnClearFilter" data-i18n="filter.clear" style="margin-top:10px">مسح الفلتر</button>
-      </details>
+    <div class="tabs" id="prodTabs" role="tablist">
+      <button type="button" class="tab" data-pt="add" role="tab"><span data-i18n="pt.add">إضافة سطر</span></button>
+      <button type="button" class="tab on" data-pt="rows" role="tab"><span data-i18n="pt.rows">السطور</span></button>
+      <button type="button" class="tab" data-pt="filter" role="tab"><span data-i18n="pt.filter">فلترة</span></button>
     </div>
 
-    <div class="card">
-      <div class="toolbar">
-        <h2 style="margin:0"><span data-i18n="list.title">السطور</span> <span class="count" id="listCount"></span></h2>
-        <select id="sortSel" style="width:auto;font-size:13.5px;padding:8px 28px 8px 10px;border-radius:10px">
-          <option value="date_desc" data-i18n="sort.new">الأحدث أولًا</option>
-          <option value="date_asc" data-i18n="sort.old">الأقدم أولًا</option>
-          <option value="loss_desc" data-i18n="sort.loss">أكبر فاقد</option>
-          <option value="pct_desc" data-i18n="sort.pct">أعلى نسبة فاقد</option>
-          <option value="rn_asc" data-i18n="sort.rn">رقم السطر</option>
-        </select>
-      </div>
-      <p class="hint" id="countHint" style="margin:0 0 8px" data-i18n="list.tapHint">✎ دوس على أي رقم عدّاد واكتب العدد على طول بدل ما تدوس + كذا مرة.</p>
-      <div id="list"></div>
+    <div class="panels on" id="panelsProd">
+
+      <!-- ---------- إضافة سطر ---------- -->
+      <section class="pane" id="pt-add">
+        <div class="scroll">
+          <div class="card">
+            <h2 id="formTitle" data-i18n="f.new">سطر جديد</h2>
+            <div class="row" id="itemRow">
+              <div>
+                <label for="inItem" data-i18n="f.item">العميل / الصنف</label>
+                <input type="text" id="inItem" list="itemList" data-i18n-ph="f.itemPh" placeholder="بسلة سادة «البستان»" autocomplete="off">
+              </div>
+            </div>
+            <div class="row two" style="margin-top:10px">
+              <div>
+                <label for="inBn" data-i18n="f.bn">BN</label>
+                <input type="text" id="inBn" list="bnList" data-i18n-ph="f.bnPh" placeholder="004" autocomplete="off">
+                <datalist id="bnList"></datalist>
+              </div>
+              <div>
+                <label for="inWeight" id="lblWeight" data-i18n="f.weight">الوزن</label>
+                <input type="number" id="inWeight" inputmode="decimal" min="0" step="any" placeholder="50" autocomplete="off">
+              </div>
+            </div>
+            <div class="row" id="unitRow" style="margin-top:10px">
+              <div>
+                <label for="inUnit" data-i18n="f.unit">الوحدة</label>
+                <select id="inUnit">
+                  <option value="g" data-i18n="unit.g">جم</option>
+                  <option value="kg" data-i18n="unit.kg">كجم</option>
+                  <option value="t" data-i18n="unit.t">طن</option>
+                </select>
+              </div>
+            </div>
+            <div class="row two" style="margin-top:10px">
+              <div>
+                <label for="inDate" data-i18n="f.date">التاريخ</label>
+                <input type="date" id="inDate">
+              </div>
+              <div>
+                <label for="inTime" data-i18n="f.time">الوقت</label>
+                <input type="time" id="inTime">
+              </div>
+            </div>
+            <div id="qCntWrap" style="margin-top:10px">
+              <label data-i18n="f.counts">الأعداد (اختياري)</label>
+              <div class="qcnt">
+                <div><label for="qIn" data-i18n="c.in">دخول</label><input type="number" id="qIn" inputmode="numeric" min="0" step="1" placeholder="0"></div>
+                <div><label for="qOut" data-i18n="c.out">خروج</label><input type="number" id="qOut" inputmode="numeric" min="0" step="1" placeholder="0"></div>
+                <div><label data-i18n="c.short">عجز</label><div class="qauto" id="qShortAuto">0</div></div>
+                <div><label for="qSort" data-i18n="c.sort">فرز</label><input type="number" id="qSort" inputmode="numeric" min="0" step="1" placeholder="0"></div>
+              </div>
+            </div>
+            <p class="hint" style="margin:6px 0 0" data-i18n="f.shortAuto">العجز بيتحسب لوحده: الدخول − الخروج − الفرز</p>
+            <div class="msg" id="formMsg"></div>
+            <div style="margin-top:12px;display:grid;gap:8px">
+              <button class="btn primary" id="btnAdd" data-i18n="f.add">إضافة سطر</button>
+              <button class="btn ghost" id="btnCancelEdit" data-i18n="btn.cancelEdit" style="display:none">إلغاء التعديل</button>
+            </div>
+            <p class="hint" data-i18n="add.hint">لو الصنف والـBN موجودين قبل كده بنفس الوزن، الأعداد الجديدة بتتضاف على نفس السطر ومش بيتعمل سطر تاني.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- السطور ---------- -->
+      <section class="pane on" id="pt-rows">
+        <div class="toolbar" style="flex:0 0 auto;margin:0">
+          <h2 style="margin:0"><span data-i18n="list.title">السطور</span> <span class="count" id="listCount"></span></h2>
+          <select id="sortSel" style="width:auto;font-size:12.5px;padding:6px 26px 6px 8px;border-radius:9px;min-height:0">
+            <option value="date_desc" data-i18n="sort.new">الأحدث أولًا</option>
+            <option value="date_asc" data-i18n="sort.old">الأقدم أولًا</option>
+            <option value="loss_desc" data-i18n="sort.loss">أكبر فاقد</option>
+            <option value="pct_desc" data-i18n="sort.pct">أعلى نسبة فاقد</option>
+            <option value="rn_asc" data-i18n="sort.rn">رقم السطر</option>
+          </select>
+        </div>
+        <p class="hint" id="countHint" style="margin:0;flex:0 0 auto" data-i18n="list.tapHint">✎ دوس على أي رقم عدّاد واكتب العدد على طول بدل ما تدوس + كذا مرة.</p>
+        <div class="scroll" id="list"><div class="empty" id="listEmpty" data-i18n="list.empty">مفيش سطور لسه</div></div>
+      </section>
+
+      <!-- ---------- فلترة ---------- -->
+      <section class="pane" id="pt-filter">
+        <div class="scroll">
+          <div class="card">
+            <div class="toolbar" style="margin-bottom:6px">
+              <h2 style="margin:0"><span data-i18n="filter.title">فلترة وبحث</span> <span id="filterBadge" style="color:var(--brand);font-weight:700"></span></h2>
+            </div>
+            <div class="row">
+              <div>
+                <label for="fSearch" data-i18n="filter.search">بحث</label>
+                <input type="search" id="fSearch" data-i18n-ph="filter.searchPh" placeholder="صنف، عميل، BN…" autocomplete="off">
+              </div>
+            </div>
+            <div class="row two" style="margin-top:8px">
+              <div><label for="fFrom" data-i18n="filter.from">من تاريخ</label><input type="date" id="fFrom"></div>
+              <div><label for="fFromT" data-i18n="filter.fromTime">من وقت</label><input type="time" id="fFromT"></div>
+            </div>
+            <div class="row two" style="margin-top:8px">
+              <div><label for="fTo" data-i18n="filter.to">إلى تاريخ</label><input type="date" id="fTo"></div>
+              <div><label for="fToT" data-i18n="filter.toTime">إلى وقت</label><input type="time" id="fToT"></div>
+            </div>
+            <div class="row two" style="margin-top:8px">
+              <div><label for="fItem" data-i18n="f.item">العميل / الصنف</label><select id="fItem"><option value="" data-i18n="filter.all">الكل</option></select></div>
+              <div><label for="fBn" data-i18n="f.bn">BN</label><select id="fBn"><option value="" data-i18n="filter.all">الكل</option></select></div>
+            </div>
+            <div class="ftot" id="fTotals"></div>
+            <button class="btn ghost" id="btnClearFilter" data-i18n="filter.clear" style="margin-top:10px">مسح الفلتر</button>
+          </div>
+        </div>
+      </section>
+
     </div>
 
     <div class="pfoot">
@@ -489,12 +683,8 @@ html[dir="ltr"] .help{right:14px}
     </div>
   </section>
 
-
-
-  <p class="foot" data-i18n="foot">بياناتك مش بتطلع من جهازك ومفيش أي سيرفر. الشغل بيشتغل أوفلاين تمامًا.</p>
 </div>
 
-<button class="help" id="btnHelp" aria-label="?" data-i18n-aria="tour.help">?</button>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="sheet"><h3 id="mTitle"></h3><p id="mBody"></p><div class="btns" id="mBtns"></div></div>
@@ -505,6 +695,14 @@ html[dir="ltr"] .help{right:14px}
     <div class="loghead"><h3 data-i18n="log.title">السجل</h3><button type="button" id="logClose" data-i18n="log.close">إغلاق</button></div>
     <div class="loglist" id="logList"></div>
     <p class="logcap" id="logCap"></p>
+  </div>
+</div>
+
+<div class="modal" id="helpModal" role="dialog" aria-modal="true">
+  <div class="sheet helpsheet">
+    <div class="loghead"><h3 data-i18n="help.title">دليل الاستخدام</h3><button type="button" id="helpClose" data-i18n="log.close">إغلاق</button></div>
+    <div class="helplist" id="helpList"></div>
+    <p class="logcap" data-i18n="help.cap">تقدر ترجع للدليل ده في أي وقت من علامة «؟» اللي فوق.</p>
   </div>
 </div>
 
@@ -551,7 +749,7 @@ var STR={
   'f.options':'خيارات','f.options2':'خيارات: وحدة الوزن','f.add':'إضافة سطر',
   'btn.edit':'تعديل','btn.dup':'نسخ السطر','c.editTip':'اكتب العدد على طول','c.add':'أضف','c.set':'صحّح','c.hint':'الحالي {n} — «أضف» بيجمع على العدد، «صحّح» بيستبدله','prod.title':'الأصناف','prod.hint':'دوس على أي صنف تفتح صفحته: سطوره وعدّاداته وإجمالياته، وتضيف وتعدّل جواها.','prod.newLabel':'صنف جديد','prod.newPh':'اسم الصنف / العميل','prod.newBtn':'افتح صنف جديد','prod.lines':'{n} سطر','prod.empty':'مفيش أصناف لسه — اكتب اسم الصنف تحت وافتحه، وبعد أول سطر هيظهر هنا.','prod.noName':'بدون اسم','prod.back':'رجوع للأصناف','prod.lossShort':'فاقد','prod.total':'إجمالي الصنف','prod.newEmpty':'اكتب اسم الصنف الأول.','prod.openTip':'افتح صفحة الصنف','prod.missing':'الصنف ده مش موجود في البيانات.','prod.menu':'خيارات الصنف','prod.over':'فوق الحد','sum.title':'ملخص كل الأصناف','sum.cartons':'إجمالي الكراتين','sum.kilos':'إجمالي الكيلو','sum.loss':'إجمالي الفاقد','sum.export':'تنزيل ملخص الأصناف (إكسل)','sum.file':'ملخص الأصناف - {d}.xlsx','sum.count':'{n} صنف · {m} سطر','set.lossLimit':'حد تحذير الفاقد (%)','set.lossHint':'أي صنف نسبة فاقده تعدّي الرقم ده بيظهر بالأحمر في قايمة الأصناف.','sum.empty':'مفيش سطور لسه.','search.ph':'ابحث بـ BN أو اسم الصنف','search.none':'مفيش صنف بالاسم أو الـBN ده.','search.title':'نتايج البحث','bak.restore':'رجّع آخر نسخة تلقائية','bak.line':'نسخة تلقائية: آخر نسخة {d} · عندك {n} نسخة على الجهاز','bak.none':'مفيش نسخة تلقائية لسه — أول ما تشتغل هتتعمل لوحدها كل يوم.','bak.done':'رجعت نسخة {d} ({n} سطر) — النسخة اللي كانت اتسجلت في السجل.','bak.confirm':'هيترجع {n} سطر من نسخة {d} بدل البيانات الحالية؟','bak.title':'رجوع لنسخة تلقائية','bak.fail':'مش قادر أرجّع النسخة التلقائية.','over.chip':'فوق الحد: {n}','over.none':'مفيش صنف فوق الحد — كله تمام.','prod.rename':'تغيير الاسم','prod.renameTitle':'اسم الصنف الجديد','prod.renameBody':'الاسم هيتغيّر على كل سطور الصنف.','prod.delete':'حذف الصنف','prod.delTitle':'حذف الصنف؟','prod.delGo':'حذف','prod.delBody':'هيتشال الصنف «{n}» بسطوره ({c} سطر). تقدر ترجّعه من السجل في أي وقت.','prod.deleted':'اتحذف الصنف «{n}» — تقدر ترجّعه من السجل.','prod.renamed':'اتغيّر الاسم لـ «{n}».','log.rename':'تغيير اسم الصنف: {old} ← {new}','log.prodDel':'حذف الصنف بالكامل ({n} سطر)','btn.save':'حفظ','btn.saveEdit':'حفظ التعديل','btn.cancelEdit':'إلغاء التعديل','btn.delete':'حذف','btn.cancel':'إلغاء',
   'stat.in':'إجمالي الدخول','stat.out':'إجمالي الخروج','stat.kilos':'إجمالي الكيلو','stat.loss':'الفاقد',
-  'u.cartons':'كرتونة','unit.g':'جم','unit.kg':'كجم','unit.t':'طن','unit.gram':'جرام',
+  'u.cartons':'كرتونة','unit.g':'جم','unit.kg':'كجم','unit.t':'طن','unit.gram':'جرام','set.dispUnit':'وحدة العرض','set.dispHint':'كل الكيلو والفاقد بيتعرضوا بالوحدة دي — مهما كانت وحدة إدخال السطر.','unit.mixed':'',
   'c.in':'دخول','c.out':'خروج','c.short':'عجز','c.computed':'محسوب','f.shortAuto':'العجز بيتحسب لوحده: الدخول − الخروج − الفرز','c.sort':'فرز',
   'row.cartons':'كراتين','row.kilos':'كيلو','row.loss':'الفاقد',
   'row.losstxt':'{c} كرتونة = {k}','row.pct':'{p}%',
@@ -559,7 +757,7 @@ var STR={
   'list.empty':'لسه مفيش سطور. ابدأ بسطر جديد من فوق.','list.noMatch':'مفيش سطور مطابقة للفلتر.',
   'list.more':'بيتم عرض أول {n} سطر من {m}. ضيّق الفلتر عشان تشوف الباقي — الإجماليات والتصدير شاملين الكل.',
   'list.tapHint':'✎ دوس على أي رقم عدّاد: اكتب الرقم ودوس «أضف» يزوّد على الموجود، أو «صحّح» يخلّيه هو الرقم.','list.count':'({n} من {m})','list.countOnly':'({n})',
-  'filter.title':'فلترة وبحث','filter.search':'بحث','filter.searchPh':'صنف، عميل، BN…','filter.from':'من تاريخ','filter.to':'إلى تاريخ','filter.fromTime':'من وقت','filter.toTime':'إلى وقت','filter.all':'الكل','filter.clear':'مسح الفلتر','filter.totals':'المطابق: {n} سطر · كراتين {cart} · كيلو {k} · الفاقد {l} ({p}%)','undo.text':'اتحذف سطر {item}','undo.btn':'تراجع','exp.share':'مشاركة الملف (واتساب)','exp.choose':'تنزيل الملف (اختار الصيغة)','exp.chooseTitle':'تنزيل أنهي صيغة؟','share.csv':'ملف CSV','share.backup':'نسخة احتياطية (JSON)','share.head':'حساب الفاقد','log.title':'السجل','log.open':'فتح السجل','nav.add':'إضافة','nav.rows':'السطور','nav.export':'تصدير','nav.settings':'إعدادات','add.hint':'لو الصنف والـBN موجودين قبل كده بنفس الوزن، الأعداد الجديدة بتتضاف على نفس السطر ومش بيتعمل سطر تاني.','log.hint':'كل حركة (إضافة · تعديل · دمج · حذف · تراجع · استيراد) بتتسجل بتاريخها ووقتها.','set.title':'الإعدادات','set.tour':'إعادة الشرح','set.update':'تحديث البرنامج','set.langHint':'اللغة بتتغير من AR / EN فوق.','set.data':'بياناتك','set.rowsCount':'السطور المحفوظة على الجهاز: {n}','set.openLog':'السجل','log.close':'إغلاق','log.empty':'مفيش حركات مسجلة لسه.','log.capped':'(بيتم الاحتفاظ بآخر {n} حركة)','log.a.add':'إضافة','log.a.copy':'نسخ','log.a.edit':'تعديل','log.a.del':'حذف','log.a.undo':'تراجع','log.a.imp':'استيراد','log.a.clr':'استبدال الكل','log.lines':'سطر','share.filtered':'(السطور المفلترة بس)',
+  'filter.title':'فلترة وبحث','filter.search':'بحث','filter.searchPh':'صنف، عميل، BN…','filter.from':'من تاريخ','filter.to':'إلى تاريخ','filter.fromTime':'من وقت','filter.toTime':'إلى وقت','filter.all':'الكل','filter.clear':'مسح الفلتر','filter.totals':'المطابق: {n} سطر · كراتين {cart} · كيلو {k} · الفاقد {l} ({p}%)','undo.text':'اتحذف سطر {item}','undo.btn':'تراجع','exp.share':'مشاركة الملف (واتساب)','exp.choose':'تنزيل الملف (اختار الصيغة)','exp.chooseTitle':'تنزيل أنهي صيغة؟','share.csv':'ملف CSV','share.backup':'نسخة احتياطية (JSON)','share.head':'حساب الفاقد','log.title':'السجل','log.open':'فتح السجل','nav.add':'إضافة','nav.rows':'السطور','nav.export':'تصدير','nav.settings':'إعدادات','rep.summary':'ملخص كل الأصناف','rep.worst':'أسوأ ١٠ أصناف','rep.byLoss':'بأكبر فاقد','rep.byPct':'بأعلى نسبة','rep.cause':'الفاقد حسب السبب','rep.noCause':'مفيش أسباب مسجلة لسه — تفتكر تضيف سبب لأي سطر من كارت السطر.','rep.cmp':'مقارنة بالفترة اللي فاتت','rep.cmpNone':'مفيش فترة سابقة فيها بيانات.','rep.xlsx':'إكسل','rep.pdf':'PDF','rep.docx':'وورد','rep.png':'صورة','rep.share':'واتساب','rep.limit':'الحد','rep.state':'الحالة','rep.over':'فوق الحد','rep.ok':'تمام','rep.empty':'مفيش أصناف لسه.','rep.up':'زاد','rep.down':'قل','rep.same':'زي ما هو','rep.worstLoss':'أكبر فاقد','rep.worstPct':'أعلى نسبة','rep.lossLine':'{k} · {p}','rep.cmpLine':'{m}: {a} ← {b}','cause.title':'سبب الفاقد','cause.none':'بدون سبب','cause.saved':'السبب: {c}','cause.chip':'سبب','cause.c1':'تالف','cause.c2':'انتهاء صلاحية','cause.c3':'فرق وزن','cause.c4':'خطأ جرد','cause.c5':'غير معروف','prod.limit':'حد الفاقد للصنف','prod.limitBody':'النسبة اللي لو عدّاها الصنف يبقى أحمر. سيبها فاضية = الحد العام ({n}%).','log.cause':'سبب الفاقد: {c}','log.limit':'حد فاقد الصنف: {n}','rep.file':'تقرير الأصناف - {d}','help.title':'دليل الاستخدام','help.cap':'تقدر ترجع للدليل ده في أي وقت من علامة «؟» اللي فوق.','mt.prods':'الأصناف','mt.reports':'التقارير','mt.exp':'تصدير','mt.set':'إعدادات','pt.add':'إضافة سطر','pt.rows':'السطور','pt.filter':'فلترة','rep.title':'تقارير','rep.soon':'تقارير الفاقد (أسباب الفاقد، أسوأ الأصناف، المقارنة بالفترة اللي فاتت) بتتبني دلوقتي.','add.hint':'لو الصنف والـBN موجودين قبل كده بنفس الوزن، الأعداد الجديدة بتتضاف على نفس السطر ومش بيتعمل سطر تاني.','log.hint':'كل حركة (إضافة · تعديل · دمج · حذف · تراجع · استيراد) بتتسجل بتاريخها ووقتها.','set.title':'الإعدادات','set.tour':'إعادة الشرح','set.update':'تحديث البرنامج','set.langHint':'اللغة بتتغير من AR / EN فوق.','set.data':'بياناتك','set.rowsCount':'السطور المحفوظة على الجهاز: {n}','set.openLog':'السجل','log.close':'إغلاق','log.empty':'مفيش حركات مسجلة لسه.','log.capped':'(بيتم الاحتفاظ بآخر {n} حركة)','log.a.add':'إضافة','log.a.copy':'نسخ','log.a.edit':'تعديل','log.a.del':'حذف','log.a.undo':'تراجع','log.a.imp':'استيراد','log.a.clr':'استبدال الكل','log.lines':'سطر','share.filtered':'(السطور المفلترة بس)',
   'exp.title':'التصدير والاستيراد','exp.note':'الإكسل بنفس ترتيب أعمدة الورقة + شيت ملخص. والاستيراد بيقبل إكسل أو CSV أو نسخة JSON.',
   'print.h.pct':'النسبة %','print.sub':'{d} · {n} سطر · كراتين {cart} · {k} كجم · الفاقد {l} كجم · النسبة \u2066{p}\u066A\u2069','print.foot':'اتعمل من تطبيق حساب الفاقد · {d}',
   'share.choose':'تبعت أنهي حاجة؟','share.png':'صورة PNG','share.pdf':'ملف PDF','share.xlsx':'ملف إكسل','share.docx':'ملف Word','share.text':'نص الرسالة',
@@ -578,7 +776,7 @@ var STR={
   'exp.backup':'آخر نسخة احتياطية: {d}','exp.backupDays':' (من {n} يوم)','exp.backupToday':' (النهاردة)','exp.noBackup':'لسه ماخدتش نسخة احتياطية — خد واحدة دلوقتي.',
   'legacy.dl':'تنزيل بيانات النسخة القديمة (CSV)','legacy.text':'عندك {n} سجل من النسخة القديمة (نظام الأوزان) — محفوظين ومش ظاهرين في الجدول الجديد. نزّلهم CSV لو محتاجهم.',
   'xl.sheet1':'الورقة','xl.sheet2':'ملخص','xl.total':'الإجمالي',
-  'xl.h.no':'م','xl.h.item':'العميل / الصنف','xl.h.bn':'BN','xl.h.weight':'الوزن','xl.h.in':'الدخول','xl.h.out':'الخروج','xl.h.short':'العجز','xl.h.sort':'الفرز',
+  'xl.h.no':'م','xl.h.item':'العميل / الصنف','xl.h.item2':'الصنف / العميل','xl.h.cartons2':'كراتين','xl.h.no':'م','xl.h.item':'العميل / الصنف','xl.h.bn':'BN','xl.h.weight':'الوزن','xl.h.in':'الدخول','xl.h.out':'الخروج','xl.h.short':'العجز','xl.h.sort':'الفرز',
   'xl.h.cartons':'الكراتين','xl.h.kilos':'الكيلو','xl.h.loss':'الفاقد','xl.h.pct':'نسبة الفاقد %','xl.h.date':'التاريخ','xl.h.time':'الوقت','xl.h.count':'عدد السطور',
   'file.xlsx':'حساب الفاقد - {d}.xlsx','file.csv':'حساب الفاقد - {d}.csv','file.pdf':'حساب الفاقد - {d}.pdf','file.docx':'حساب الفاقد - {d}.docx','file.png':'حساب الفاقد - {d}.png','file.json':'نسخة احتياطية - حساب الفاقد - {d}.json','file.legacy':'بيانات النسخة القديمة - {d}.csv',
   'foot':'بياناتك مش بتطلع من جهازك ومفيش أي سيرفر. الشغل بيشتغل أوفلاين تمامًا.',
@@ -599,7 +797,7 @@ var STR={
   'f.options':'Options','f.options2':'Options: weight unit','f.add':'Add line',
   'btn.edit':'Edit','btn.dup':'Copy line','c.editTip':'Type the count','c.add':'Add','c.set':'Set','c.hint':'Current {n} — “Add” sums, “Set” replaces','prod.title':'Products','prod.hint':'Tap a product to open its page: its lines, counters and totals — that is where you add and edit.','prod.newLabel':'New product','prod.newPh':'Product / customer name','prod.newBtn':'Open a new product','prod.lines':'{n} line(s)','prod.empty':'No products yet — type a product name below and open it; it appears here after the first line.','prod.noName':'No name','prod.back':'Back to products','prod.lossShort':'loss','prod.total':'Product total','prod.newEmpty':'Type the product name first.','prod.openTip':'Open the product page','prod.missing':'That product is not in the data.','prod.menu':'Product options','prod.over':'over limit','sum.title':'All products','sum.cartons':'Total cartons','sum.kilos':'Total kilos','sum.loss':'Total loss','sum.export':'Download the products summary (Excel)','sum.file':'products-summary-{d}.xlsx','sum.count':'{n} product(s) · {m} line(s)','set.lossLimit':'Loss warning limit (%)','set.lossHint':'Any product whose loss percentage goes above this number shows in red in the products list.','sum.empty':'No lines yet.','search.ph':'Search by BN or product name','search.none':'No product with that name or BN.','search.title':'Results','bak.restore':'Restore the latest automatic backup','bak.line':'Automatic backup: last one {d} · {n} kept on this device','bak.none':'No automatic backup yet — one is made every day by itself.','bak.done':'Restored the {d} backup ({n} line(s)) — the swap is in the log.','bak.confirm':'Restore {n} line(s) from the {d} backup over the current data?','bak.title':'Restore an automatic backup','bak.fail':'Could not restore the automatic backup.','over.chip':'Over limit: {n}','over.none':'No product is over the limit — all good.','prod.rename':'Rename','prod.renameTitle':'New product name','prod.renameBody':'The name changes on every line of this product.','prod.delete':'Delete product','prod.delTitle':'Delete this product?','prod.delGo':'Delete','prod.delBody':'“{n}” and its {c} line(s) will be removed. You can bring it back from the log at any time.','prod.deleted':'Product “{n}” deleted — you can restore it from the log.','prod.renamed':'Renamed to “{n}”.','log.rename':'Product renamed: {old} → {new}','log.prodDel':'Whole product deleted ({n} line(s))','btn.save':'Save','btn.saveEdit':'Save changes','btn.cancelEdit':'Cancel edit','btn.delete':'Delete','btn.cancel':'Cancel',
   'stat.in':'Total in','stat.out':'Total out','stat.kilos':'Total kilos','stat.loss':'Loss',
-  'u.cartons':'cartons','unit.g':'g','unit.kg':'kg','unit.t':'t','unit.gram':'grams',
+  'u.cartons':'cartons','unit.g':'g','unit.kg':'kg','unit.t':'t','unit.gram':'grams','set.dispUnit':'Display unit','set.dispHint':'Every kilo and loss figure is shown in this unit, whatever unit the line was entered in.','unit.mixed':'',
   'c.in':'In','c.out':'Out','c.short':'Short','c.computed':'auto','f.shortAuto':'Short is worked out for you: In − Out − Sorted','c.sort':'Sorted',
   'row.cartons':'Cartons','row.kilos':'Kilos','row.loss':'Loss',
   'row.losstxt':'{c} cartons = {k}','row.pct':'{p}%',
@@ -607,7 +805,7 @@ var STR={
   'list.empty':'No lines yet. Add the first one above.','list.noMatch':'No lines match the filter.',
   'list.more':'Showing the first {n} of {m} lines. Narrow the filter to see the rest — totals and export cover everything.',
   'list.tapHint':'✎ Tap any counter number: type a number and tap “Add” to add it, or “Set” to replace the count.','list.count':'({n} of {m})','list.countOnly':'({n})',
-  'filter.title':'Filter & search','filter.search':'Search','filter.searchPh':'item, customer, BN…','filter.from':'From date','filter.to':'To date','filter.fromTime':'From time','filter.toTime':'To time','filter.all':'All','filter.clear':'Clear filter','filter.totals':'Matched: {n} line(s) · {cart} cartons · {k} · loss {l} ({p}%)','undo.text':'Deleted line {item}','undo.btn':'Undo','exp.share':'Share the file (WhatsApp)','exp.choose':'Download the file (choose a format)','exp.chooseTitle':'Download which format?','share.csv':'CSV file','share.backup':'Backup (JSON)','share.head':'Loss calculator','log.title':'Activity log','log.open':'Open log','nav.add':'Add','nav.rows':'Rows','nav.export':'Export','nav.settings':'Settings','add.hint':'If the item and BN already exist with the same weight, the new counts are added to that line instead of creating a second one.','log.hint':'Every action (add · edit · merge · delete · undo · import) is recorded with its date and time.','set.title':'Settings','set.tour':'Replay the guide','set.update':'Update the app','set.langHint':'Language switches from AR / EN at the top.','set.data':'Your data','set.rowsCount':'Lines saved on this device: {n}','set.openLog':'Activity log','log.close':'Close','log.empty':'No activity recorded yet.','log.capped':'(last {n} entries kept)','log.a.add':'Added','log.a.copy':'Copied','log.a.edit':'Edited','log.a.del':'Deleted','log.a.undo':'Undo','log.a.imp':'Imported','log.a.clr':'Replaced all','log.lines':'line(s)','share.filtered':'(filtered lines only)',
+  'filter.title':'Filter & search','filter.search':'Search','filter.searchPh':'item, customer, BN…','filter.from':'From date','filter.to':'To date','filter.fromTime':'From time','filter.toTime':'To time','filter.all':'All','filter.clear':'Clear filter','filter.totals':'Matched: {n} line(s) · {cart} cartons · {k} · loss {l} ({p}%)','undo.text':'Deleted line {item}','undo.btn':'Undo','exp.share':'Share the file (WhatsApp)','exp.choose':'Download the file (choose a format)','exp.chooseTitle':'Download which format?','share.csv':'CSV file','share.backup':'Backup (JSON)','share.head':'Loss calculator','log.title':'Activity log','log.open':'Open log','nav.add':'Add','nav.rows':'Rows','nav.export':'Export','nav.settings':'Settings','rep.summary':'All products','rep.worst':'Worst 10 items','rep.byLoss':'By biggest loss','rep.byPct':'By highest %','rep.cause':'Loss by cause','rep.noCause':'No causes recorded yet — add one from a line card.','rep.cmp':'Compared with the previous period','rep.cmpNone':'There is no earlier period with data.','rep.xlsx':'Excel','rep.pdf':'PDF','rep.docx':'Word','rep.png':'Image','rep.share':'WhatsApp','rep.limit':'Limit','rep.state':'Status','rep.over':'Over','rep.ok':'OK','rep.empty':'No products yet.','rep.up':'up','rep.down':'down','rep.same':'same','rep.worstLoss':'biggest loss','rep.worstPct':'highest %','rep.lossLine':'{k} · {p}','rep.cmpLine':'{m}: {a} → {b}','cause.title':'Loss cause','cause.none':'No cause','cause.saved':'Cause: {c}','cause.chip':'cause','cause.c1':'Damaged','cause.c2':'Expired','cause.c3':'Weight difference','cause.c4':'Count error','cause.c5':'Unknown','prod.limit':'Item loss limit','prod.limitBody':'Above this percentage the item turns red. Leave it empty to use the general limit ({n}%).','log.cause':'Loss cause: {c}','log.limit':'Item loss limit: {n}','rep.file':'products-report-{d}','help.title':'How it works','help.cap':'Open this guide any time from the «?» button at the top.','mt.prods':'Products','mt.reports':'Reports','mt.exp':'Export','mt.set':'Settings','pt.add':'Add a line','pt.rows':'Lines','pt.filter':'Filter','rep.title':'Reports','rep.soon':'The loss reports (by cause, worst items, period comparison) are being built now.','add.hint':'If the item and BN already exist with the same weight, the new counts are added to that line instead of creating a second one.','log.hint':'Every action (add · edit · merge · delete · undo · import) is recorded with its date and time.','set.title':'Settings','set.tour':'Replay the guide','set.update':'Update the app','set.langHint':'Language switches from AR / EN at the top.','set.data':'Your data','set.rowsCount':'Lines saved on this device: {n}','set.openLog':'Activity log','log.close':'Close','log.empty':'No activity recorded yet.','log.capped':'(last {n} entries kept)','log.a.add':'Added','log.a.copy':'Copied','log.a.edit':'Edited','log.a.del':'Deleted','log.a.undo':'Undo','log.a.imp':'Imported','log.a.clr':'Replaced all','log.lines':'line(s)','share.filtered':'(filtered lines only)',
   'exp.title':'Export & import','exp.note':'Excel follows the paper’s column order, plus a summary sheet. Import accepts Excel, CSV or a JSON backup.',
   'print.h.pct':'Loss %','print.sub':'{d} · {n} line(s) · {cart} cartons · {k} kg · loss {l} kg ({p}%)','print.foot':'Made with the loss-calculator app · {d}',
   'share.choose':'What do you want to send?','share.png':'PNG picture','share.pdf':'PDF file','share.xlsx':'Excel file','share.docx':'Word file','share.text':'Message text',
@@ -626,7 +824,7 @@ var STR={
   'exp.backup':'Last backup: {d}','exp.backupDays':' ({n} days ago)','exp.backupToday':' (today)','exp.noBackup':'No backup yet — take one now.',
   'legacy.dl':'Download the old-version data (CSV)','legacy.text':'You have {n} record(s) from the previous version (weights system). They are kept but not shown in the new table — download them as CSV if you need them.',
   'xl.sheet1':'Sheet','xl.sheet2':'Summary','xl.total':'Total',
-  'xl.h.no':'No.','xl.h.item':'Customer / item','xl.h.bn':'BN','xl.h.weight':'Weight','xl.h.in':'In','xl.h.out':'Out','xl.h.short':'Short','xl.h.sort':'Sorted',
+  'xl.h.no':'No.','xl.h.item':'Customer / item','xl.h.item2':'Item / customer','xl.h.cartons2':'Cartons','xl.h.no':'No.','xl.h.item':'Customer / item','xl.h.bn':'BN','xl.h.weight':'Weight','xl.h.in':'In','xl.h.out':'Out','xl.h.short':'Short','xl.h.sort':'Sorted',
   'xl.h.cartons':'Cartons','xl.h.kilos':'Kilos','xl.h.loss':'Loss','xl.h.pct':'Loss %','xl.h.date':'Date','xl.h.time':'Time','xl.h.count':'Lines',
   'file.xlsx':'loss-calculator-{d}.xlsx','file.csv':'loss-calculator-{d}.csv','file.pdf':'loss-calculator-{d}.pdf','file.docx':'loss-calculator-{d}.docx','file.png':'loss-calculator-{d}.png','file.json':'backup-loss-calculator-{d}.json','file.legacy':'old-data-{d}.csv',
   'foot':'Your data never leaves your device and there is no server. Everything works fully offline.',
@@ -678,6 +876,25 @@ function totalsOf(list){ var o={in:0,out:0,short:0,sort:0,cartons:0,kilos:0,inKi
     o.cartons+=cartons(r); o.kilos+=kilosG(r); o.inKilos+=inKilosG(r); o.lossC+=lossCartons(r); o.lossK+=lossG(r); o.n++ });
   o.pct = o.inKilos>0 ? o.lossK/o.inKilos*100 : 0;
   return o }
+function dispUnit(){ var u=lsGet('hasr_display_unit'); return (u==='g'||u==='t')?u:'kg' }
+function dispDec(){ var u=dispUnit(); return u==='t'?3:(u==='kg'?2:0) }
+function toDisp(g){ var u=dispUnit(); return u==='t'?g/1000000:(u==='kg'?g/1000:g) }
+function fmtDisp(g){ return fmt(toDisp(g),dispDec())+' '+uLabel(dispUnit()) }
+function unitOf(r){ return (r&&(r.unit==='kg'||r.unit==='t'))?r.unit:'g' }
+function fmtUnit(g,u){
+  u=u||'g';
+  if(u==='t') return fmt(g/1000000,3)+' '+uLabel('t');
+  if(u==='kg') return fmt(g/1000,2)+' '+uLabel('kg');
+  return fmt(g,0)+' '+uLabel('g');
+}
+function totalUnitInfo(list){
+  var seen={}, arr=list||recs||[];
+  for(var i=0;i<arr.length;i++) seen[unitOf(arr[i])]=1;
+  var keys=Object.keys(seen);
+  if(keys.length===1) return {unit:keys[0],mixed:false};
+  if(keys.length===0) return {unit:'g',mixed:false};
+  return {unit:'kg',mixed:true};
+}
 function fmtKg(g){ var a=Math.abs(g);
   if(a>=1000000) return fmt(g/1000000,3)+' '+uLabel('t');
   if(a>=1000) return fmt(g/1000,2)+' '+uLabel('kg');
@@ -784,6 +1001,7 @@ function normalize(o){
          c:{in:iv(c['in']!=null?c['in']:o['in']), out:iv(c.out!=null?c.out:o.out),
             short:iv(c.short!=null?c.short:o.short), sort:iv(c.sort!=null?c.sort:o.sort)},
          created:o.created||Date.now()};
+  r.cause=String(o.cause||'');
   if(o.added&&typeof o.added==='object'){
     r.added={in:iv(o.added['in']),out:iv(o.added.out),short:iv(o.added.short),sort:iv(o.added.sort)};
     r.addedAt=o.addedAt||'';
@@ -860,6 +1078,7 @@ function openProduct(name){
   var inp=$('inItem'); if(inp) inp.value=curProduct;
   setView('product'); renderAll();
   if(editing) cancelEdit();
+  try{ setProdTab(productRows(curProduct).length?'rows':'add') }catch(e){}
 }
 function goProducts(){
   curProduct=null;
@@ -884,6 +1103,7 @@ function productMenu(name){
     {label:t('prod.rename'), cls:'primary', fn:function(){
       askInput(t('prod.renameTitle'), t('prod.renameBody'), name, function(v){ renameProduct(name,v) });
     }},
+    {label:t('prod.limit'), cls:'ghost', fn:function(){ askProdLimit(name) }},
     {label:t('prod.delete'), cls:'ghost', danger:true, fn:function(){ confirmDeleteProduct(name) }},
     {label:t('btn.cancel'), cls:'ghost'}
   ]);
@@ -919,6 +1139,22 @@ function deleteProduct(name){
   pmsg(t('prod.deleted',{n:prodName(name)}),'ok');
 }
 function lossLimit(){ var v=parseFloat(lsGet('hasr_loss_limit')); return isFinite(v)&&v>=0?v:5 }
+/* per-item loss limit: an item with its own number uses it, otherwise the general limit */
+var PLKEY='hasr_prod_limits';
+function prodLimits(){ try{ var o=JSON.parse(lsGet(PLKEY)||'{}'); return (o&&typeof o==='object')?o:{} }catch(e){ return {} } }
+function prodLimitHas(name){ var m=prodLimits(), v=parseFloat(m[String(name)]); return isFinite(v)&&v>=0 }
+function prodLimit(name){ if(prodLimitHas(name)) return parseFloat(prodLimits()[String(name)]); return lossLimit() }
+function setProdLimit(name,val){
+  var m=prodLimits(), key=String(name), v=parseFloat(val);
+  var clear=(val===null||val===''||!isFinite(v));
+  if(clear) delete m[key]; else m[key]=Math.round(v*10)/10;
+  lsSet(PLKEY,JSON.stringify(m));
+  logPush('limit', name, '', 0, t('log.limit',{n:clear?t('cause.none'):(Math.round(v*10)/10+'%')}), null, null);
+  persist(); renderAll(); renderReports();
+}
+function askProdLimit(name){
+  askInput(t('prod.limit'), t('prod.limitBody',{n:lossLimit()}), prodLimitHas(name)?String(prodLimit(name)):'', function(v){ setProdLimit(name,v) });
+}
 var overOnly=false;
 function searchProducts(q){
   q=String(q||'').trim().toLowerCase();
@@ -940,7 +1176,7 @@ function renderSearch(){
   if(!res.length){ box.innerHTML='<div class="qempty">'+esc(t('search.none'))+'</div>'; return }
   box.innerHTML=res.slice(0,8).map(function(o){
     return '<button type="button" class="qitem" data-qprod="'+esc(o.n)+'"><span>'+esc(prodName(o.n))+'</span>'+
-      '<span class="qmeta">'+esc(t('prod.lines',{n:o.rows}))+' · '+numSpan(fmtKg(o.tt.lossK))+'</span></button>';
+      '<span class="qmeta">'+esc(t('prod.lines',{n:o.rows}))+' · '+numSpan(fmtDisp(o.tt.lossK))+'</span></button>';
   }).join('');
 }
 var ABKEY='hasr_autobak_v1', ABDAY='hasr_autobak_day', ABMAX=7;
@@ -988,14 +1224,14 @@ function renderSummary(){
   var c=$('sumCartons'), k=$('sumKilos'), l=$('sumLoss'), a=$('sumLossAlt'), n=$('sumCount');
   var tt=totalsOf(recs), prods=productNames().length;
   if(c) c.textContent=fmt(tt.cartons,0);
-  if(k) k.textContent=fmtKg(tt.kilos);
-  if(l) l.textContent=tt.n?fmtKg(tt.lossK):'—';
+  if(k) k.textContent=fmtDisp(tt.kilos);
+  if(l) l.textContent=tt.n?fmtDisp(tt.lossK):'—';
   if(a) a.textContent=tt.n?(fmt(tt.lossC,0)+' '+t('u.cartons')+' · '+fmt(tt.pct,1)+pctSign()):'';
   if(n) n.textContent=tt.n?t('sum.count',{n:prods,m:tt.n}):'';
   var chip=$('btnOverOnly');
   if(chip){
     var over=0, lim=lossLimit();
-    productNames().forEach(function(nm){ var t2=totalsOf(productRows(nm)); if(t2.inKilos>0 && t2.pct>lim) over++ });
+    productNames().forEach(function(nm){ var t2=totalsOf(productRows(nm)); if(t2.inKilos>0 && t2.pct>prodLimit(nm)) over++ });
     chip.textContent=t('over.chip',{n:over});
     chip.className='chipbtn'+(overOnly?' on':'');
     chip.style.display=prods?'':'none';
@@ -1009,7 +1245,7 @@ function summarySheetBytes(){
   names.forEach(function(n){
     var list=productRows(n), tt=totalsOf(list), bns={};
     list.forEach(function(r){ if(r.bn) bns[r.bn]=1 });
-    var over=(tt.inKilos>0 && tt.pct>lim);
+    var over=(tt.inKilos>0 && tt.pct>prodLimit(n));
     d.push([
       {v:prodName(n),s:0},{v:Object.keys(bns).join(' · '),s:0},{v:tt.n,s:2},
       {v:tt.in,s:2},{v:tt.out,s:2},{v:tt.short,s:2},{v:tt.sort,s:2},
@@ -1079,12 +1315,12 @@ function renderProducts(){
     list.forEach(function(r){ if(r.bn) bns[r.bn]=1; var d=dt(r); if(d>last) last=d });
     return {n:n,cnt:list.length,tt:tt,bns:Object.keys(bns),last:last};
   });
-  if(overOnly) rows=rows.filter(function(o){ return o.tt.inKilos>0 && o.tt.pct>lim0 });
+  if(overOnly) rows=rows.filter(function(o){ return o.tt.inKilos>0 && o.tt.pct>prodLimit(o.n) });
   rows.sort(function(a,b){ return String(b.last).localeCompare(String(a.last)) });
   if(!rows.length){ box.innerHTML='<div class="empty">'+esc(overOnly?t('over.none'):t('prod.empty'))+'</div>'; return }
   var h='';
   rows.forEach(function(o){
-    var over=(o.tt.inKilos>0 && o.tt.pct>lossLimit());
+    var over=(o.tt.inKilos>0 && o.tt.pct>prodLimit(o.n));
     h+='<div class="prodcard'+(over?' over':'')+'" data-prod="'+esc(o.n)+'" title="'+esc(t('prod.openTip'))+'">';
     h+='<span class="pcarrow">‹</span>';
     h+='<span class="pcmain"><span class="pcname">'+esc(prodName(o.n))+'</span><span class="pcmeta">';
@@ -1092,7 +1328,7 @@ function renderProducts(){
     h+='<span class="tag">'+esc(t('prod.lines',{n:o.cnt}))+'</span>';
     h+='<span class="tag">'+esc(t('c.in'))+' '+numSpan(fmt(o.tt.in,0))+' · '+esc(t('c.out'))+' '+numSpan(fmt(o.tt.out,0))+'</span>';
     h+='</span></span>';
-    h+='<span class="pcnum"><b>'+numSpan(fmtKg(o.tt.lossK))+'</b><span>'+esc(t('prod.lossShort'))+' · '+numSpan(fmt(o.tt.pct,1)+pctSign())+'</span>'+(over?'<span class="pcover">'+esc(t('prod.over'))+'</span>':'')+'</span>';
+    h+='<span class="pcnum"><b>'+numSpan(fmtDisp(o.tt.lossK))+'</b><span>'+esc(t('prod.lossShort'))+' · '+numSpan(fmt(o.tt.pct,1)+pctSign())+'</span>'+(over?'<span class="pcover">'+esc(t('prod.over'))+'</span>':'')+'</span>';
     h+='<button type="button" class="pmenu" data-prodmenu="'+esc(o.n)+'" aria-label="'+esc(t('prod.menu'))+'" title="'+esc(t('prod.menu'))+'">⋯</button>';
     h+='</div>';
   });
@@ -1145,7 +1381,7 @@ function weightTxt(r){ var w=+r.weight||0; return fmt(w,2)+' '+uLabel(r.unit) }
 function lossTxt(r){
   if(!cnt(r,'in') && !lossCartons(r)) return '<span style="color:var(--muted)">—</span>';
   var p=lossPct(r);
-  return numSpan(lossCartons(r))+' '+t('u.cartons')+' · '+numSpan(fmtKg(lossG(r)))+' · '+numSpan(fmt(p,1)+'%');
+  return numSpan(lossCartons(r))+' '+t('u.cartons')+' · '+numSpan(fmtDisp(lossG(r)))+' · '+numSpan(fmt(p,1)+pctSign());
 }
 function cardHTML(r){
   var ug=unitG(r), h='<div class="ws" data-id="'+r.id+'">';
@@ -1163,11 +1399,11 @@ function cardHTML(r){
     h+='<div class="cbox'+(calc?' calc':'')+'" data-cbox="'+k+'"><div class="lbl">'+esc(t(COUNTERS[i][1]))+(calc?' <span class="tagcalc">'+esc(t('c.computed'))+'</span>':'')+(dl>0?'<span class="delta">+'+dl+'</span>':'')+'</div>';
     if(calc){
       h+='<div class="val calcv" data-k="'+k+'">'+numSpan(v)+'</div>';
-      h+='<div class="kg">'+numSpan(fmtKg(v*ug))+'</div>';
+      h+='<div class="kg">'+numSpan(fmtDisp(v*ug))+'</div>';
       h+='<div class="cbtn ghostbtn"><span></span></div>';
     } else {
       h+='<div class="val" role="button" tabindex="0" data-act="setval" data-k="'+k+'" title="'+esc(t('c.editTip'))+'">'+numSpan(v)+'</div>';
-      h+='<div class="kg">'+numSpan(fmtKg(v*ug))+'</div>';
+      h+='<div class="kg">'+numSpan(fmtDisp(v*ug))+'</div>';
       h+='<div class="cbtn"><button type="button" data-act="inc" data-k="'+k+'" aria-label="+">+</button>';
       h+='<button type="button" class="minus" data-act="dec" data-k="'+k+'" aria-label="−">−</button></div>';
     }
@@ -1175,8 +1411,9 @@ function cardHTML(r){
   }
   h+='</div>';
   h+='<div class="rowtot"><span class="chip">'+esc(t('row.cartons'))+' <b>'+numSpan(cartons(r))+'</b></span>';
-  h+='<span class="chip">'+esc(t('row.kilos'))+' <b>'+numSpan(fmtKg(kilosG(r)))+'</b></span>';
-  h+='<span class="chip loss">'+esc(t('row.loss'))+' <b>'+lossTxt(r)+'</b></span></div>';
+  h+='<span class="chip">'+esc(t('row.kilos'))+' <b>'+numSpan(fmtDisp(kilosG(r)))+'</b></span>';
+  h+='<span class="chip loss">'+esc(t('row.loss'))+' <b>'+lossTxt(r)+'</b></span>';
+  h+='<button type="button" class="chip cause'+(r.cause?' set':'')+'" data-act="cause">'+esc(r.cause?causeLabel(r.cause):'+ '+t('cause.chip'))+'</button></div>';
   h+='</div>';
   return h;
 }
@@ -1198,11 +1435,11 @@ function renderStats(){
   var tt=totalsOf(curProduct!==null?recs.filter(inProduct):recs);
   $('statIn').textContent=fmt(tt.in,0);
   $('statOut').textContent=fmt(tt.out,0);
-  $('statKilos').textContent=fmtKg(tt.kilos);
-  $('statKilosAlt').textContent=tt.n?fmt(tt.kilos,0)+' '+uLabel('g'):'';
+  $('statKilos').textContent=fmtDisp(tt.kilos);
+  $('statKilosAlt').textContent=tt.n?uLabel(dispUnit()):'';
   if(!tt.n){ $('statLoss').textContent='—'; $('statLossAlt').textContent=''; }
   else {
-    $('statLoss').textContent=fmtKg(tt.lossK);
+    $('statLoss').textContent=fmtDisp(tt.lossK);
     $('statLossAlt').textContent=fmt(tt.lossC,0)+' '+t('u.cartons')+' · '+fmt(tt.pct,1)+'%';
   }
 }
@@ -1230,7 +1467,7 @@ function renderFilterTotals(){
   if(!filterOn()){ el.style.display='none'; el.textContent=''; return }
   var list=visible(), tt=totalsOf(list);
   el.style.display='block';
-  el.textContent=t('filter.totals',{n:list.length,cart:fmt(tt.cartons,0),k:fmtKg(tt.kilos),l:fmtKg(tt.lossK),p:fmt(tt.pct,1)});
+  el.textContent=t('filter.totals',{n:list.length,cart:fmt(tt.cartons,0),k:fmtDisp(tt.kilos),l:fmtDisp(tt.lossK),p:fmt(tt.pct,1)});
 }
 function renderCount(){
   var n=visible().length, el=$('listCount');
@@ -1257,8 +1494,9 @@ function renderCountHint(){
 function renderAll(){
   renderCountHint();
   renderStats(); renderList(); renderPickers(); renderCount(); renderBackupLine(); renderLogCount(); renderTabCount();
-  renderProducts(); renderProductHead(); renderSummary();
+  renderProducts(); renderProductHead(); renderSummary(); renderReports();
 }
+function rmsg(text,cls){ var el=$('repMsg'); if(!el) return; el.className='msg '+(cls||''); el.textContent=text||'' }
 
 /* ---------- form ---------- */
 function msg(text,cls){ var el=$('formMsg'); if(!el) return; el.className='msg '+(cls||''); el.textContent=text||'' }
@@ -1526,13 +1764,15 @@ function exportList(){
 function csvText(){
   var list=exportList(); if(!list) return null;
   var tt=totalsOf(list), w=wCols(), L=[];
-  L.push([t('xl.h.no'),t('xl.h.item'),t('xl.h.bn'),w.head,t('xl.h.in'),t('xl.h.out'),t('xl.h.short'),t('xl.h.sort'),
-          t('xl.h.cartons'),t('xl.h.kilos')+' ('+uLabel('kg')+')',t('xl.h.loss')+' ('+uLabel('kg')+')',t('xl.h.pct'),t('xl.h.date'),t('xl.h.time')].map(q).join(','));
+  /* column order = his paper worksheet first (item, in, out, short, sort, cartons, BN),
+     then the computed tail (weight, kilos, loss, %, date, time), then the row number last */
+  L.push([t('xl.h.item2'),t('c.in'),t('c.out'),t('c.short'),t('c.sort'),t('xl.h.cartons2'),t('xl.h.bn'),w.head,
+          t('xl.h.kilos')+' ('+uLabel('kg')+')',t('xl.h.loss')+' ('+uLabel('kg')+')',t('xl.h.pct'),t('xl.h.date'),t('xl.h.time'),t('xl.h.no')].map(q).join(','));
   list.forEach(function(r){
-    L.push([(+r.rn||0),q(r.item),q(r.bn),w.val(r),cnt(r,'in'),cnt(r,'out'),cnt(r,'short'),cnt(r,'sort'),
-            cartons(r),r2(kilosKg(r)),r2(lossKg(r)),fmt(lossPct(r),1),q(r.date),q(r.time)].join(','));
+    L.push([q(r.item),cnt(r,'in'),cnt(r,'out'),cnt(r,'short'),cnt(r,'sort'),cartons(r),q(r.bn),w.val(r),
+            r2(kilosKg(r)),r2(lossKg(r)),fmt(lossPct(r),1),q(r.date),q(r.time),(+r.rn||0)].join(','));
   });
-  L.push([q(t('xl.total')),'','','','','','','',tt.cartons,r2(tt.kilos/1000),r2(tt.lossK/1000),fmt(tt.pct,1),'',''].join(','));
+  L.push([q(t('xl.total')),tt.in,tt.out,tt.short,tt.sort,tt.cartons,'','','',r2(tt.kilos/1000),r2(tt.lossK/1000),fmt(tt.pct,1),'','',''].join(','));
   return '\uFEFF'+L.join('\r\n');
 }
 /* minimal XLSX writer: stored zip + spreadsheetML, two sheets */
@@ -1590,20 +1830,20 @@ function sheetXml(rows,widths){
 }
 function xlsxBytes(list){
   var tt=totalsOf(list), w=wCols(), d=[];
-  var dh=[t('xl.h.no'),t('xl.h.item'),t('xl.h.bn'),w.head,t('xl.h.in'),t('xl.h.out'),t('xl.h.short'),t('xl.h.sort'),
-          t('xl.h.cartons'),t('xl.h.kilos')+' ('+uLabel('kg')+')',t('xl.h.loss')+' ('+uLabel('kg')+')',t('xl.h.pct'),t('xl.h.date'),t('xl.h.time')];
+  var dh=[t('xl.h.item2'),t('c.in'),t('c.out'),t('c.short'),t('c.sort'),t('xl.h.cartons2'),t('xl.h.bn'),w.head,
+          t('xl.h.kilos')+' ('+uLabel('kg')+')',t('xl.h.loss')+' ('+uLabel('kg')+')',t('xl.h.pct'),t('xl.h.date'),t('xl.h.time'),t('xl.h.no')];
   d.push(dh.map(function(h){ return {v:h,s:1} }));
   list.forEach(function(r){
     d.push([
-      {v:(+r.rn||0),s:2},{v:r.item,s:0},{v:r.bn,s:0},{v:w.val(r),s:2},
-      {v:cnt(r,'in'),s:2},{v:cnt(r,'out'),s:2},{v:cnt(r,'short'),s:2},{v:cnt(r,'sort'),s:2},
-      {v:cartons(r),s:2},{v:r2(kilosKg(r)),s:2},{v:r2(lossKg(r)),s:2},
-      {v:Math.round(lossPct(r)*10)/1000,s:3},{v:r.date,s:0},{v:r.time||'',s:0}
+      {v:r.item,s:0},{v:cnt(r,'in'),s:2},{v:cnt(r,'out'),s:2},{v:cnt(r,'short'),s:2},{v:cnt(r,'sort'),s:2},
+      {v:cartons(r),s:2},{v:r.bn,s:0},{v:w.val(r),s:2},
+      {v:r2(kilosKg(r)),s:2},{v:r2(lossKg(r)),s:2},
+      {v:Math.round(lossPct(r)*10)/1000,s:3},{v:r.date,s:0},{v:r.time||'',s:0},{v:(+r.rn||0),s:2}
     ]);
   });
-  var tot=[{v:t('xl.total'),s:4}];
-  for(var i=1;i<8;i++) tot.push({v:'',s:4});
-  tot.push({v:tt.cartons,s:5},{v:r2(tt.kilos/1000),s:5},{v:r2(tt.lossK/1000),s:5},{v:Math.round(tt.pct*10)/1000,s:6},{v:'',s:4},{v:'',s:4});
+  var tot=[{v:t('xl.total'),s:4},
+    {v:tt.in,s:5},{v:tt.out,s:5},{v:tt.short,s:5},{v:tt.sort,s:5},{v:tt.cartons,s:5},{v:'',s:4},{v:'',s:4},
+    {v:r2(tt.kilos/1000),s:5},{v:r2(tt.lossK/1000),s:5},{v:Math.round(tt.pct*10)/1000,s:6},{v:'',s:4},{v:'',s:4},{v:'',s:4}];
   d.push(tot);
 
   var groups={}, order=[];
@@ -1664,7 +1904,7 @@ function xlsxBytes(list){
     {name:'xl/workbook.xml',data:wb},
     {name:'xl/_rels/workbook.xml.rels',data:wbRels},
     {name:'xl/styles.xml',data:styles},
-    {name:'xl/worksheets/sheet1.xml',data:sheetXml(d,[22,10,15,10,10,10,10,11,14,14,12,12,9])},
+    {name:'xl/worksheets/sheet1.xml',data:sheetXml(d,[24,9,9,9,9,11,12,11,14,14,12,12,9,7])},
     {name:'xl/worksheets/sheet2.xml',data:sheetXml(s,[24,11,10,10,10,10,11,14,14,12])}
   ]);
 }
@@ -1690,35 +1930,39 @@ function doJson(){
 /* ================= print: PNG image, PDF, Word ================= */
 function numCell(n,d){ return fmt(n,d==null?0:d) }
 function pctSign(){ return LANG==='ar'?'\u066A':'%' }
+var RPT=null;   /* when set, the print/PDF/Word/image exporters render the products report instead of the line sheet */
 function sheetCols(){
+  if(RPT) return RPT.cols;
   var w=wCols();
   return [
-    {h:t('xl.h.no'),w:50,a:'center'},
-    {h:t('xl.h.item'),w:262,a:'right'},
-    {h:t('xl.h.bn'),w:80,a:'center'},
-    {h:w.head,w:96,a:'center'},
+    {h:t('xl.h.item2'),w:262,a:'right'},
     {h:t('c.in'),w:72,a:'center'},
     {h:t('c.out'),w:72,a:'center'},
     {h:t('c.short'),w:72,a:'center'},
     {h:t('c.sort'),w:72,a:'center'},
-    {h:t('xl.h.cartons'),w:98,a:'center'},
-    {h:t('xl.h.kilos')+' ('+uLabel('kg')+')',w:96,a:'center'},
-    {h:t('xl.h.loss')+' ('+uLabel('kg')+')',w:96,a:'center'},
+    {h:t('xl.h.cartons2'),w:98,a:'center'},
+    {h:t('xl.h.bn'),w:80,a:'center'},
+    {h:w.head,w:96,a:'center'},
+    {h:t('xl.h.kilos')+' ('+uLabel(dispUnit())+')',w:96,a:'center'},
+    {h:t('xl.h.loss')+' ('+uLabel(dispUnit())+')',w:96,a:'center'},
     {h:t('print.h.pct'),w:98,a:'center'},
     {h:t('xl.h.date'),w:128,a:'center'},
-    {h:t('xl.h.time'),w:84,a:'center'}
+    {h:t('xl.h.time'),w:84,a:'center'},
+    {h:t('xl.h.no'),w:50,a:'center'}
   ];
 }
 function sheetRow(r){
-  return [String(+r.rn||0), r.item||'', r.bn||'', weightTxt(r),
-    numCell(cnt(r,'in')), numCell(cnt(r,'out')), numCell(cnt(r,'short')), numCell(cnt(r,'sort')),
-    numCell(cartons(r)), fmt(kilosG(r)/1000,2), fmt(lossG(r)/1000,2), fmt(lossPct(r),1)+pctSign(),
-    r.date||'', r.time||''];
+  if(RPT) return RPT.row(r);
+  return [r.item||'', numCell(cnt(r,'in')), numCell(cnt(r,'out')), numCell(cnt(r,'short')), numCell(cnt(r,'sort')),
+    numCell(cartons(r)), r.bn||'', weightTxt(r),
+    fmt(toDisp(kilosG(r)),dispDec()), fmt(toDisp(lossG(r)),dispDec()), fmt(lossPct(r),1)+pctSign(),
+    r.date||'', r.time||'', String(+r.rn||0)];
 }
 function sheetTotal(list){
+  if(RPT) return RPT.total(list);
   var tt=totalsOf(list);
-  return ['', t('xl.total'), '', '', numCell(tt.in), numCell(tt.out), numCell(tt.short), numCell(tt.sort),
-    numCell(tt.cartons), fmt(tt.kilos/1000,2), fmt(tt.lossK/1000,2), fmt(tt.pct,1)+pctSign(),'',''];
+  return [t('xl.total'), numCell(tt.in), numCell(tt.out), numCell(tt.short), numCell(tt.sort),
+    numCell(tt.cartons), '', '', fmt(toDisp(tt.kilos),dispDec()), fmt(toDisp(tt.lossK),dispDec()), fmt(tt.pct,1)+pctSign(), '', '', ''];
 }
 function clipText(g,s,maxW){
   s=String(s==null?'':s);
@@ -1735,21 +1979,25 @@ function drawSheetPage(list, W, opt){
   var cols=sheetCols(), totalW=0;
   cols.forEach(function(c){ totalW+=c.w });
   var s=W/totalW, pad=Math.round(10*s);
+  s=(W-pad*2)/totalW; pad=Math.round(10*s);
   var headH=Math.round(34*s), titleH=opt.title?Math.round(96*s):Math.round(20*s), rowH=Math.round(34*s), footH=Math.round(34*s);
   var rows=list.length, totH=opt.totals?rowH:0;
   var H=opt.H||(titleH+headH+rows*rowH+totH+footH+pad*2);
   var c=document.createElement('canvas'); c.width=W; c.height=H;
   var g=c.getContext('2d');
-  try{ g.direction=(LANG==='ar')?'rtl':'ltr' }catch(e){}
+  /* the table draws in LTR direction so textAlign maps to physical edges; the title and footer are drawn RTL */
+  try{ g.direction='ltr' }catch(e){}
   g.fillStyle='#ffffff'; g.fillRect(0,0,W,H);
   var y=pad;
   if(opt.title){
+    try{ g.direction=(LANG==='ar')?'rtl':'ltr' }catch(e){}
     g.fillStyle='#0f6b46'; g.textAlign='center'; g.textBaseline='alphabetic';
     g.font='bold '+Math.round(30*s)+'px "Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif';
     g.fillText(opt.title, W/2, y+Math.round(34*s));
     g.fillStyle='#5f6f66';
     g.font=Math.round(15*s)+'px "Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif';
     if(opt.subtitle) g.fillText(opt.subtitle, W/2, y+Math.round(60*s));
+    try{ g.direction='ltr' }catch(e){}
     y+=titleH;
   }
   var x0=W-pad;
@@ -1773,8 +2021,9 @@ function drawSheetPage(list, W, opt){
     g.fillStyle='#14211b';
     for(var k=0;k<cols.length;k++){
       var cw2=cols[k].w*s, cx2=colX(k);
-      g.textAlign=(cols[k].a==='right')?'right':'center';
-      var tx=(cols[k].a==='right')?(cx2-pad*0.5):(cx2-cw2/2);
+      var isR=(cols[k].a==='right');
+      g.textAlign=isR?'right':'center';
+      var tx=isR?(cx2-pad*0.5):(cx2-cw2/2);
       g.fillText(clipText(g,cells[k],cw2-pad*0.6), tx, y+rowH/2);
     }
     y+=rowH;
@@ -1785,9 +2034,11 @@ function drawSheetPage(list, W, opt){
     g.fillStyle='#0f2a1d'; g.font='bold '+Math.round(14*s)+'px "Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif';
     for(var k2=0;k2<cols.length;k2++){
       var cw3=cols[k2].w*s, cx3=colX(k2);
-      g.textAlign=(cols[k2].a==='right')?'right':'center';
-      var tx2=(cols[k2].a==='right')?(cx3-pad*0.5):(cx3-cw3/2);
-      g.fillText(clipText(g,tot[k2],cw3-pad*0.6), tx2, y+rowH/2);
+      var isR2=(cols[k2].a==='right');
+      g.textAlign='center';
+      var tt2=clipText(g,tot[k2],cw3-pad*0.6);
+      var tx2=isR2?(cx3-cw3/2):(cx3-cw3/2);
+      g.fillText(tt2, tx2, y+rowH/2);
     }
     y+=rowH;
   }
@@ -1801,13 +2052,15 @@ function drawSheetPage(list, W, opt){
   g.beginPath(); g.moveTo(pad, y); g.lineTo(W-pad, y); g.stroke();
   g.beginPath(); g.moveTo(pad, top); g.lineTo(W-pad, top); g.stroke();
   // footer
+  try{ g.direction=(LANG==='ar')?'rtl':'ltr' }catch(e){}
   g.fillStyle='#5f6f66'; g.textAlign='center'; g.textBaseline='middle';
   g.font=Math.round(12*s)+'px "Segoe UI",Tahoma,"Noto Kufi Arabic",sans-serif';
-  g.fillText(opt.footer||'', W/2, Math.min(H-pad/2, y+footH/2));
+  g.fillText(opt.footer||'', W/2, Math.min(H-pad*0.7, y+footH*0.8));
   return c;
 }
-function sheetTitle(){ return t('app.title') }
+function sheetTitle(){ return RPT?t('rep.summary'):t('app.title') }
 function sheetSubtitle(list){
+  if(RPT) return t('sum.count',{n:list.length,m:totalsOf(recs).n})+' · '+stamp();
   var tt=totalsOf(list);
   return t('print.sub',{d:stamp(),n:list.length,cart:numCell(tt.cartons),k:fmt(tt.kilos/1000,2),l:fmt(tt.lossK/1000,2),p:fmt(tt.pct,1)});
 }
@@ -1819,8 +2072,7 @@ function pdfPages(list){
   var per=Math.max(1, Math.floor((maxH-pad*2-titleH-headH-rowH-footH)/rowH));
   var pages=[], n=list.length;
   function page(slice,last){
-    var H=pad*2+titleH+headH+slice.length*rowH+(last?rowH:0)+footH;
-    return drawSheetPage(slice, W, {W:W,H:H,title:sheetTitle(),subtitle:sheetSubtitle(list),footer:sheetFooter(),totals:last,totalList:list});
+    return drawSheetPage(slice, W, {title:sheetTitle(),subtitle:sheetSubtitle(list),footer:sheetFooter(),totals:last,totalList:list});
   }
   for(var i=0;i<n;i+=per) pages.push(page(list.slice(i,i+per), i+per>=n));
   if(!pages.length) pages.push(page([],true));
@@ -1829,8 +2081,7 @@ function pdfPages(list){
 function pngCanvas(list){
   var W=1520;
   var s=W/1440, rowH=Math.round(34*s), headH=Math.round(34*s), titleH=Math.round(96*s), footH=Math.round(34*s), pad=Math.round(10*s);
-  var H=pad*2+titleH+headH+list.length*rowH+rowH+footH;
-  return drawSheetPage(list, W, {W:W,H:H,title:sheetTitle(),subtitle:sheetSubtitle(list),footer:sheetFooter(),totals:true,totalList:list});
+  return drawSheetPage(list, W, {title:sheetTitle(),subtitle:sheetSubtitle(list),footer:sheetFooter(),totals:true,totalList:list});
 }
 function b64bytes(b64){
   var bin=atob(b64), out=new Uint8Array(bin.length);
@@ -1968,6 +2219,265 @@ function doPng(){
   var bytes=b64bytes(url.slice(url.indexOf(',')+1));
   download(t('file.png',{d:stamp()}), new Blob([bytes],{type:'image/png'}));
   impMsg(t('msg.exported',{n:list.length}),'ok');
+}
+
+/* ================= reports: cause, worst-10, period comparison, products report ================= */
+var CAUSES=[['damaged','cause.c1'],['expired','cause.c2'],['weight','cause.c3'],['count','cause.c4'],['unknown','cause.c5']];
+function causeLabel(c){ for(var i=0;i<CAUSES.length;i++) if(CAUSES[i][0]===c) return t(CAUSES[i][1]); return '' }
+function setCause(id,c){
+  var r=byId(id); if(!r) return;
+  var before=cloneRow(r);
+  r.cause=String(c||'');
+  logPush('cause', r.item||'', r.bn||'', 1, t('log.cause',{c:causeLabel(r.cause)||t('cause.none')}), null, {b:[before],a:[cloneRow(r)]});
+  persist(); renderAll(); renderReports();
+  pmsg(t('cause.saved',{c:causeLabel(r.cause)||t('cause.none')}),'ok');
+}
+function askCause(id){
+  var r=byId(id); if(!r) return;
+  var btns=[{label:(!r.cause?'✓ ':'')+t('cause.none'), cls:(!r.cause?'primary':'ghost'), fn:function(){ setCause(id,'') }}];
+  CAUSES.forEach(function(c){
+    btns.push({label:(r.cause===c[0]?'✓ ':'')+t(c[1]), cls:(r.cause===c[0]?'primary':'ghost'), fn:function(){ setCause(id,c[0]) }});
+  });
+  btns.push({label:t('btn.cancel'), cls:'ghost'});
+  ask(t('cause.title'), '', btns);
+}
+function prodStats(){
+  var lim0=lossLimit();
+  return productNames().map(function(n){
+    var list=productRows(n), tt=totalsOf(list), lim=prodLimit(n);
+    return {n:n, list:list, tt:tt, lim:lim, over:(tt.inKilos>0 && tt.pct>lim)};
+  });
+}
+function monthKeyOf(d){ return String(d||'').slice(0,7) }
+function monthLabel(k){
+  var y=+String(k).slice(0,4), m=+String(k).slice(5,7);
+  var ar=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  var en=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var names=(LANG==='ar')?ar:en;
+  if(!(m>=1&&m<=12)) return String(k);
+  return names[m-1]+' '+y;
+}
+var repWorst='loss';
+function reportCols(){
+  return [
+    {h:t('xl.h.item2'),w:300,a:'right'},
+    {h:t('c.in'),w:70,a:'center'},
+    {h:t('c.out'),w:70,a:'center'},
+    {h:t('c.short'),w:70,a:'center'},
+    {h:t('c.sort'),w:70,a:'center'},
+    {h:t('xl.h.cartons2'),w:84,a:'center'},
+    {h:t('xl.h.kilos')+' ('+uLabel(dispUnit())+')',w:104,a:'center'},
+    {h:t('xl.h.loss')+' ('+uLabel(dispUnit())+')',w:104,a:'center'},
+    {h:t('print.h.pct'),w:88,a:'center'},
+    {h:t('rep.limit'),w:66,a:'center'},
+    {h:t('rep.state'),w:84,a:'center'}
+  ];
+}
+function reportRow(o){
+  var tt=o.tt;
+  return [o.n||t('prod.noName'), numCell(tt.in), numCell(tt.out), numCell(tt.short), numCell(tt.sort), numCell(tt.cartons),
+    fmt(toDisp(tt.kilos),dispDec()), fmt(toDisp(tt.lossK),dispDec()), fmt(tt.pct,1)+pctSign(),
+    fmt(o.lim,1)+pctSign(), o.over?t('rep.over'):t('rep.ok')];
+}
+function reportTotal(){
+  var a=totalsOf(recs);
+  return [t('xl.total'), numCell(a.in), numCell(a.out), numCell(a.short), numCell(a.sort), numCell(a.cartons),
+    fmt(toDisp(a.kilos),dispDec()), fmt(toDisp(a.lossK),dispDec()), fmt(a.pct,1)+pctSign(), '', ''];
+}
+function withReport(fn){
+  var st=prodStats();
+  if(!st.length){ rmsg(t('rep.empty'),'warn'); return null }
+  RPT={cols:reportCols(), row:reportRow, total:reportTotal};
+  try{ return fn(st) } catch(e){ return null } finally { RPT=null }
+}
+function doRepXlsx(){
+  withReport(function(st){
+    var bytes=reportSheetBytes(st);
+    download(t('rep.file',{d:stamp()})+'.xlsx', new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    rmsg(t('msg.exported',{n:st.length}),'ok');
+  });
+}
+function doRepPdf(){
+  withReport(function(st){
+    download(t('rep.file',{d:stamp()})+'.pdf', new Blob([pdfBytes(pdfPages(st))],{type:'application/pdf'}));
+    rmsg(t('msg.exported',{n:st.length}),'ok');
+  });
+}
+function doRepDocx(){
+  withReport(function(st){
+    download(t('rep.file',{d:stamp()})+'.docx', new Blob([docxBytes(st)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'}));
+    rmsg(t('msg.exported',{n:st.length}),'ok');
+  });
+}
+function doRepPng(){
+  withReport(function(st){
+    var url=pngCanvas(st).toDataURL('image/png');
+    download(t('rep.file',{d:stamp()})+'.png', new Blob([b64bytes(url.slice(url.indexOf(',')+1))],{type:'image/png'}));
+    rmsg(t('msg.exported',{n:st.length}),'ok');
+  });
+}
+function doRepShare(){
+  withReport(function(st){
+    var url=pngCanvas(st).toDataURL('image/png');
+    shareFileBlob(t('rep.file',{d:stamp()})+'.png', new Blob([b64bytes(url.slice(url.indexOf(',')+1))],{type:'image/png'}));
+  });
+}
+function renderReports(){
+  var sum=$('repSummary'), worst=$('repWorst'), cz=$('repCause'), cmp=$('repCmp');
+  if(!sum) return;
+  var st=prodStats(), all=totalsOf(recs);
+  var cnt=$('repCount'); if(cnt) cnt.textContent=st.length?t('sum.count',{n:st.length,m:all.n}):'';
+  if(!st.length){
+    sum.innerHTML='<div class="empty">'+esc(t('rep.empty'))+'</div>';
+    if(worst) worst.innerHTML=''; if(cz) cz.innerHTML=''; if(cmp) cmp.innerHTML='';
+    var c1=$('repCauseCard'), c2=$('repCmpCard'); if(c1) c1.style.display='none'; if(c2) c2.style.display='none';
+    return;
+  }
+  /* 1) products summary table */
+  var h='<table class="reptbl"><thead><tr><th class="r">'+esc(t('xl.h.item2'))+'</th><th>'+esc(t('xl.h.cartons2'))+'</th><th>'+esc(t('xl.h.kilos'))+'</th><th>'+esc(t('xl.h.loss'))+'</th><th>'+esc(t('print.h.pct'))+'</th></tr></thead><tbody>';
+  st.forEach(function(o){
+    h+='<tr'+(o.over?' class="over"':'')+'><td class="r">'+esc(prodName(o.n))+'</td><td>'+numSpan(fmt(o.tt.cartons,0))+'</td><td>'+numSpan(fmtDisp(o.tt.kilos))+'</td><td>'+numSpan(fmtDisp(o.tt.lossK))+'</td><td>'+numSpan(fmt(o.tt.pct,1)+pctSign())+'</td></tr>';
+  });
+  h+='<tr class="tot"><td class="r">'+esc(t('xl.total'))+'</td><td>'+numSpan(fmt(all.cartons,0))+'</td><td>'+numSpan(fmtDisp(all.kilos))+'</td><td>'+numSpan(fmtDisp(all.lossK))+'</td><td>'+numSpan(fmt(all.pct,1)+pctSign())+'</td></tr>';
+  h+='</tbody></table>';
+  sum.innerHTML=h;
+  /* 2) worst 10 */
+  if(worst){
+    var arr=st.slice();
+    if(repWorst==='pct') arr.sort(function(a,b){ return (b.tt.pct-a.tt.pct) || (b.tt.lossK-a.tt.lossK) });
+    else arr.sort(function(a,b){ return (b.tt.lossK-a.tt.lossK) || (b.tt.pct-a.tt.pct) });
+    arr=arr.slice(0,10);
+    var w='<ol class="wlist">';
+    arr.forEach(function(o,i){
+      w+='<li'+(o.over?' class="over"':'')+'><span class="wn">'+(i+1)+'</span><span class="wt">'+esc(prodName(o.n))+'</span>'+
+         '<span class="wv">'+numSpan(fmtDisp(o.tt.lossK))+' · '+numSpan(fmt(o.tt.pct,1)+pctSign())+'</span></li>';
+    });
+    w+='</ol>';
+    worst.innerHTML=w;
+  }
+  /* 3) loss by cause (only when something was tagged) */
+  var c1=$('repCauseCard');
+  if(cz&&c1){
+    var by={}, any=false;
+    recs.forEach(function(r){ if(r.cause){ any=true; by[r.cause]=(by[r.cause]||0)+lossG(r) } });
+    if(!any){ c1.style.display='none'; cz.innerHTML=''; }
+    else{
+      c1.style.display='';
+      var tot=0; for(var k in by) if(by.hasOwnProperty(k)) tot+=by[k];
+      var rows=Object.keys(by).map(function(k){ return {k:k,v:by[k]} }).sort(function(a,b){ return b.v-a.v });
+      var ch='<div class="causes">';
+      rows.forEach(function(o){
+        var pct=tot>0?(o.v/tot*100):0;
+        ch+='<div class="causerow"><span class="cname">'+esc(causeLabel(o.k)||o.k)+'</span>'+
+            '<span class="cbar"><i style="width:'+Math.max(2,Math.round(pct))+'%"></i></span>'+
+            '<span class="cval">'+numSpan(fmtDisp(o.v))+' · '+numSpan(fmt(pct,1)+pctSign())+'</span></div>';
+      });
+      ch+='</div>';
+      cz.innerHTML=ch;
+    }
+  }
+  /* 4) period comparison (current month vs the one before, only if both have data) */
+  var c2=$('repCmpCard');
+  if(cmp&&c2){
+    var keys={};
+    recs.forEach(function(r){ var k=monthKeyOf(r.date); if(k) keys[k]=1 });
+    var ks=Object.keys(keys).sort();
+    if(ks.length<2){ c2.style.display='none'; cmp.innerHTML=''; }
+    else{
+      var cur=ks[ks.length-1], prev=ks[ks.length-2];
+      var curRows=recs.filter(function(r){ return monthKeyOf(r.date)===cur }), prevRows=recs.filter(function(r){ return monthKeyOf(r.date)===prev });
+      var ct=totalsOf(curRows), pt=totalsOf(prevRows);
+      function arrow(a,b,invert){
+        if(!b) return '<span class="flat">'+esc(t('rep.same'))+'</span>';
+        var d=a-b, up=d>0;
+        var good=invert?!up:up;
+        return '<span class="'+(good?'good':'bad')+'">'+(up?'▲':'▼')+' '+numSpan(fmt(Math.abs(d),1))+pctSign()+'</span>';
+      }
+      var ch2='<div class="cmphead">'+esc(monthLabel(cur))+' ← '+esc(monthLabel(prev))+'</div>';
+      ch2+='<div class="cmpgrid">';
+      ch2+='<div class="cmpcell"><div class="k">'+esc(t('xl.h.loss'))+'</div><div class="v">'+numSpan(fmtDisp(ct.lossK))+'</div><div class="d">'+arrow(ct.pct,pt.pct,false)+'</div></div>';
+      ch2+='<div class="cmpcell"><div class="k">'+esc(t('print.h.pct'))+'</div><div class="v">'+numSpan(fmt(ct.pct,1)+pctSign())+'</div><div class="d">'+numSpan(fmt(pt.pct,1)+pctSign())+'</div></div>';
+      ch2+='<div class="cmpcell"><div class="k">'+esc(t('xl.h.kilos'))+'</div><div class="v">'+numSpan(fmtDisp(ct.kilos))+'</div><div class="d">'+numSpan(fmtDisp(pt.kilos))+'</div></div>';
+      ch2+='</div>';
+      /* per-item movers: the biggest risers and fallers in loss % */
+      var moves=[];
+      productNames().forEach(function(n){
+        var a=totalsOf(curRows.filter(function(r){ return prodKey(r)===n }));
+        var b=totalsOf(prevRows.filter(function(r){ return prodKey(r)===n }));
+        if(a.n && b.n) moves.push({n:n,d:a.pct-b.pct,a:a.pct,b:b.pct});
+      });
+      if(moves.length){
+        moves.sort(function(x,y){ return Math.abs(y.d)-Math.abs(x.d) });
+        ch2+='<div class="movelist">';
+        moves.slice(0,6).forEach(function(m){
+          var cls=m.d>0.05?'bad':(m.d<-0.05?'good':'flat');
+          var sign=m.d>0.05?'▲':(m.d<-0.05?'▼':'=');
+          ch2+='<div class="moverow"><span class="mname">'+esc(prodName(m.n))+'</span><span class="'+cls+'">'+sign+' '+numSpan(fmt(Math.abs(m.d),1))+pctSign()+'</span></div>';
+        });
+        ch2+='</div>';
+      }
+      c2.style.display='';
+      cmp.innerHTML=ch2;
+    }
+  }
+}
+
+function reportSheetBytes(st){
+  var d=[], cols=reportCols();
+  d.push(cols.map(function(c){ return {v:c.h,s:1} }));
+  st.forEach(function(o){
+    var tt=o.tt, over=o.over;
+    d.push([
+      {v:prodName(o.n),s:0},{v:tt.in,s:2},{v:tt.out,s:2},{v:tt.short,s:2},{v:tt.sort,s:2},{v:tt.cartons,s:2},
+      {v:r2(tt.kilos/1000),s:2},{v:r2(tt.lossK/1000),s:2},{v:Math.round(tt.pct*10)/1000,s:3},
+      {v:Math.round(o.lim*10)/1000,s:3},{v:over?t('rep.over'):t('rep.ok'),s:0}
+    ]);
+  });
+  var a=totalsOf(recs);
+  d.push([{v:t('xl.total'),s:4},{v:a.in,s:5},{v:a.out,s:5},{v:a.short,s:5},{v:a.sort,s:5},{v:a.cartons,s:5},
+          {v:r2(a.kilos/1000),s:5},{v:r2(a.lossK/1000),s:5},{v:Math.round(a.pct*10)/1000,s:6},{v:'',s:4},{v:'',s:4}]);
+  var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+    '<fonts count="2"><font><sz val="11"/><color theme="1"/><name val="Calibri"/><family val="2"/></font>'+
+    '<font><b/><sz val="11"/><color theme="1"/><name val="Calibri"/><family val="2"/></font></fonts>'+
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFE4EFE8"/><bgColor indexed="64"/></patternFill></fill></fills>'+
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'+
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+    '<cellXfs count="7">'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'+
+    '<xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'+
+    '<xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'+
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'+
+    '<xf numFmtId="2" fontId="1" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/>'+
+    '<xf numFmtId="10" fontId="1" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/>'+
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+    '<workbookPr/><sheets><sheet name="'+xe(t('rep.summary'))+'" sheetId="1" r:id="rId1"/></sheets></workbook>';
+  var wbRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'+
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+    '<Default Extension="xml" ContentType="application/xml"/>'+
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+
+    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'+
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+  return zipStore([
+    {name:'[Content_Types].xml',data:ct},
+    {name:'_rels/.rels',data:rels},
+    {name:'xl/workbook.xml',data:wb},
+    {name:'xl/_rels/workbook.xml.rels',data:wbRels},
+    {name:'xl/styles.xml',data:styles},
+    {name:'xl/worksheets/sheet1.xml',data:sheetXml(d,[28,9,9,9,9,11,14,14,12,8,10])}
+  ]);
 }
 /* ---------- view / navigation ---------- */
 function scrollToEl(id){
@@ -2684,7 +3194,7 @@ function tourArt(i){
 }
 function renderTour(){
   if(tourIdx===0){ goProducts() }
-  else if(tourIdx>=4){ goProducts(); scrollToEl('expCard') }
+  else if(tourIdx>=4){ goProducts(); setMainTab('exp') }
   else if(curProduct===null){ var names=productNames(); if(names.length) openProduct(names[0]) }
   $('tourArt').innerHTML=tourArt(tourIdx);
   $('tourStep').textContent=t('tour.step',{n:tourIdx+1,m:TOUR_STEPS});
@@ -2723,6 +3233,7 @@ $('list').addEventListener('click',function(e){
   else if(a==='dup') dupRow(id);
   else if(a==='edit') startEdit(id);
   else if(a==='del') askDelete(id);
+  else if(a==='cause') askCause(id);
 });
 $('sortSel').addEventListener('change',function(){ sortMode=this.value; renderList() });
 $('fSearch').addEventListener('input',function(){ filt.q=this.value; renderList(); renderCount() });
@@ -2739,7 +3250,23 @@ $('btnClearFilter').addEventListener('click',function(){
 });
 $('btnExport').addEventListener('click',exportChooser);
 $('btnSumXlsx').addEventListener('click',doSumXlsx);
+$('repXlsx').addEventListener('click',doRepXlsx);
+$('repPdf').addEventListener('click',doRepPdf);
+$('repDocx').addEventListener('click',doRepDocx);
+$('repPng').addEventListener('click',doRepPng);
+$('repShare').addEventListener('click',doRepShare);
+$('repByLoss').addEventListener('click',function(){ repWorst='loss'; $('repByLoss').className='chipbtn on'; $('repByPct').className='chipbtn'; renderReports() });
+$('repByPct').addEventListener('click',function(){ repWorst='pct'; $('repByPct').className='chipbtn on'; $('repByLoss').className='chipbtn'; renderReports() });
 $('btnOverOnly').addEventListener('click',function(){ overOnly=!overOnly; renderProducts() });
+function renderDispUnit(){ var el=$('dispVal'); if(el) el.textContent=uLabel(dispUnit()) }
+function stepDispUnit(dir){
+  var order=['g','kg','t'], i=order.indexOf(dispUnit());
+  i=(i+dir+order.length)%order.length;
+  lsSet('hasr_display_unit',order[i]);
+  renderDispUnit(); renderAll();
+}
+$('dispPrev').addEventListener('click',function(){ stepDispUnit(-1) });
+$('dispNext').addEventListener('click',function(){ stepDispUnit(1) });
 $('btnAutoBak').addEventListener('click',restoreAutoBackup);
 $('qSearch').addEventListener('input',renderSearch);
 $('qSearch').addEventListener('keydown',function(e){ if(e.key==='Escape'){ this.value=''; renderSearch() } });
@@ -2781,9 +3308,9 @@ $('prodList').addEventListener('click',function(e){
   openProduct(b.getAttribute('data-prod'));
 });
 $('btnProdLog').addEventListener('click',function(){ openLog() });
-$('btnProdExport').addEventListener('click',function(){ goProducts(); scrollToEl('expCard') });
-$('btnProdSettings').addEventListener('click',function(){ goProducts(); scrollToEl('setCard') });
-$('btnHelp2').addEventListener('click',function(){ openTour(0) });
+$('btnProdExport').addEventListener('click',function(){ goProducts(); setMainTab('exp') });
+$('btnProdSettings').addEventListener('click',function(){ goProducts(); setMainTab('set') });
+$('btnHelp2').addEventListener('click',openHelp);
 $('btnNewFile').addEventListener('click',startNewFile);
 $('btnUpdate2').addEventListener('click',updateApp);
 $('logClose').addEventListener('click',closeLog);
@@ -2793,7 +3320,9 @@ $('logModal').addEventListener('click',function(e){
   if(b){ revertEntry(b.getAttribute('data-rev')) }
 });
 $('btnUpdate').addEventListener('click',updateApp);
-$('btnHelp').addEventListener('click',function(){ openTour(0) });
+$('btnHelp').addEventListener('click',openHelp);
+$('helpClose').addEventListener('click',closeHelp);
+$('helpModal').addEventListener('click',function(e){ if(e.target===this) closeHelp() });
 $('tourNext').addEventListener('click',function(){ if(tourIdx>=TOUR_STEPS-1) closeTour(true); else { tourIdx++; renderTour() } });
 $('tourPrev').addEventListener('click',function(){ if(tourIdx>0){ tourIdx--; renderTour() } });
 $('tourSkip').addEventListener('click',function(){ closeTour(true) });
@@ -2802,6 +3331,106 @@ $('modal').addEventListener('click',function(e){ if(e.target===$('modal')) close
 document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeModal(); closeLog(); closeTour(false) } });
 window.addEventListener('pagehide',function(){ if(saveTimer) flushSave() });
 document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='hidden'&&saveTimer) flushSave() });
+
+/* ---------- one-screen tabs ---------- */
+var mainTab='prods', prodTab='rows';
+function setMainTab(name){
+  if(['prods','reports','exp','set'].indexOf(name)<0) name='prods';
+  mainTab=name;
+  var box=$('mainTabs');
+  if(box){
+    var tabs=box.querySelectorAll('.tab');
+    for(var i=0;i<tabs.length;i++) tabs[i].className='tab'+(tabs[i].getAttribute('data-mt')===name?' on':'');
+  }
+  ['prods','reports','exp','set'].forEach(function(k){
+    var el=$('mt-'+k); if(el) el.className='pane'+(k===name?' on':'');
+  });
+  var sc=$('mt-'+name); if(sc){ var b=sc.querySelector('.scroll'); if(b) b.scrollTop=0 }
+}
+function setProdTab(name){
+  if(['add','rows','filter'].indexOf(name)<0) name='rows';
+  prodTab=name;
+  var box=$('prodTabs');
+  if(box){
+    var tabs=box.querySelectorAll('.tab');
+    for(var i=0;i<tabs.length;i++) tabs[i].className='tab'+(tabs[i].getAttribute('data-pt')===name?' on':'');
+  }
+  ['add','rows','filter'].forEach(function(k){
+    var el=$('pt-'+k); if(el) el.className='pane'+(k===name?' on':'');
+  });
+  var sc=$('pt-'+name); if(sc){ var b=sc.querySelector('.scroll'); if(b) b.scrollTop=0 }
+}
+function wireTabs(){
+  var m=$('mainTabs');
+  if(m) m.addEventListener('click',function(e){
+    var b=e.target.closest('[data-mt]'); if(!b) return;
+    setMainTab(b.getAttribute('data-mt'));
+    if(mainTab==='prods') renderProducts();
+    if(mainTab==='reports') renderReports();
+  });
+  var pr=$('prodTabs');
+  if(pr) pr.addEventListener('click',function(e){
+    var b=e.target.closest('[data-pt]'); if(!b) return;
+    setProdTab(b.getAttribute('data-pt'));
+    if(prodTab==='rows') renderList();
+  });
+}
+
+/* ---------- in-site help page (the «؟» button) ---------- */
+var HELP={
+ ar:[
+  {h:'إيه ده بالظبط',p:['ده برنامج حساب الفاقد بتاعك، نسخة من ورقتك اللي على الورق — بس على الموبايل أو الكمبيوتر. كل سطر فيه: الصنف/العميل، BN، الوزن، والعدادات (دخول · خروج · عجز · فرز)، والكراتين والكيلو والفاقد بيتحسبوا لوحدهم.','البرنامج شغال أوفلاين تمامًا: مفيش سيرفر ومفيش إنترنت، وبياناتك متخزنة على الجهاز اللي بتشتغل عليه بس.']},
+  {h:'الشاشة كلها على قد الشاشة',p:['مفيش سكرول تحت وفوق. فوق فيه أربع تابات بتقلب بينهم: <b>الأصناف · التقارير · تصدير · إعدادات</b>. كل تاب بياخد الشاشة كلها، والقوايم الطويلة بتتحرك جواه بس.'],l:['الأصناف: قايمة أصنافك وملخص الأرقام فوق.','التقارير: تقارير الفاقد.','تصدير: تنزيل الملفات والاستيراد والسجل.','إعدادات: وحدة العرض، حد التحذير، النسخ الاحتياطي، ملف جديد.']},
+  {h:'تبدأ إزاي: صنف جديد',p:['من تاب <b>الأصناف</b>: اكتب اسم الصنف أو العميل في الخانة اللي تحت، ودوس <b>افتح صنف جديد</b>. هيظهر صنف جديد وتدخل على صفحته على طول.','لو الصنف موجود قبل كده، اضغط عليه من القايمة وهيفتح بنفس أرقامه.']},
+  {h:'تسجيل سطر (اللي انت بتدخله بإيدك)',p:['جوه صفحة الصنف، تاب <b>إضافة سطر</b>:'],l:['<b>BN</b>: رقم الدفعة.','<b>الوزن + الوحدة</b>: وزن الكرتونة (جم أو كجم أو طن).','<b>التاريخ والوقت</b>: بيتحطوا لوحدهم بالوقت الحالي، وتقدر تغيّرهم.','<b>الأعداد</b>: دخول، خروج، فرز.','دوس <b>إضافة سطر</b>.']},
+  {h:'العجز مش بتكتبه',p:['العجز بيتحسب لوحده: <b>الدخول − الخروج − الفرز</b>. لو حاولت تعدّله البرنامج مش هيسمح — عشان الأرقام تفضل مظبوطة.']},
+  {h:'لو نفس الصنف والـBN والوزن موجودين',p:['مش بيتعمل سطر جديد. الأعداد بتتضاف على السطر القديم، والسطر بيتهزّ لك عشان تشوفه، وبيتسجل في السجل إن ده حصل.']},
+  {h:'العدّادات: أسرع طريقة',p:['فوق كل عدّاد فيه زرارين: <b>+</b> و <b>−</b>. ولو عايز رقم كبير، دوس على الرقم نفسه واكتبه على طول — أسرع من ما تدوس + عشرين مرة.']},
+  {h:'تاب السطور',p:['كل سطور الصنف في تاب <b>السطور</b>: كل سطر بأرقامه وكراتينه وكيلوه وفاقده ونسبته. فوق السطور فيه ترتيب (الأحدث، الأقدم، أكبر فاقد، أعلى نسبة، رقم السطر).','على كل سطر فيه أزرار: <b>تعديل</b> (يرجع السطر للفورم)، <b>نسخ السطر</b> (سطر جديد بنفس البيانات)، <b>حذف</b> (مع تراجع).']},
+  {h:'تاب فلترة',p:['تقدر تشوف سطور فترة معينة أو صنف معين أو BN معين: من تاريخ/وقت، إلى تاريخ/وقت، وصنف و BN. وتحتها الإجمالي المطابق للفلتر.','الفلتر بيأثر على اللي بتشوفه، لكن التصدير الكامل بيطلع كل السطور.']},
+  {h:'التصدير — زي ورقتك بالظبط',p:['من تاب <b>تصدير</b>: دوس <b>تنزيل الملف</b> واختار الصيغة: إكسل، PDF، وورد، صورة PNG، CSV، أو نسخة احتياطية JSON.','ترتيب الأعمدة في كل ملف: <b>الصنف/العميل · دخول · خروج · عجز · فرز · كراتين · BN</b> — نفس ورقتك — وبعدهم أعمدة الحساب: الوزن، الكيلو، الفاقد، النسبة، التاريخ، الوقت، ورقم السطر آخر حاجة.','ملف الإكسل فيه شيت تاني فيه ملخص كل صنف.']},
+  {h:'المشاركة على واتساب',p:['زرار <b>مشاركة الملف</b> بيبعت الملف على واتساب أو أي تطبيق تختاره من موبايلك.']},
+  {h:'الاستيراد',p:['لو عندك ملف إكسل قديم أو CSV أو نسخة JSON، استوردها وهتدخل على نفس الأرقام. البرنامج بيعرف ترتيب ورقتك وترتيب البرنامج، وبياخد الأعداد والوزن والتاريخ صح.','الاستيراد بيتسجل في السجل، وتقدر ترجعه.']},
+  {h:'السجل والتراجع',p:['كل حركة (إضافة · تعديل · دمج · نسخ · حذف · استيراد) بتتسجل بتاريخها ووقتها، وكل يوم لوحده.','جنب كل حركة زرار <b>تراجع</b> بيرجّع الحالة زي ما كانت قبلها بالظبط — حتى لو حذفت صنف كامل.']},
+  {h:'النسخ الاحتياطي',p:['البرنامج بياخد نسخة لوحده كل يوم (آخر ٧ نسخ محفوظة على الجهاز). من <b>إعدادات</b> تقدر ترجّع آخر نسخة بضغطة.','ده مش بديل عن ملف إكسل: نزّل ملف من وقت للتاني واحفظه بره الجهاز.']},
+  {h:'الإعدادات',p:['<b>وحدة العرض</b>: كيلو ← جرام ← طن بأسهم. بتغيّر طريقة عرض الكيلو والفاقد بس، مش طريقة إدخالك.','<b>حد تحذير الفاقد</b>: أي صنف نسبة فاقده تعدّي الرقم ده بيظهر بالأحمر في القايمة وفي الملخص.']},
+  {h:'ملف جديد',p:['من <b>إعدادات</b> ← <b>ملف جديد</b>: البرنامج بينزّل نسخة إكسل من الشيت الحالي الأول، وبعد ما الملف ينزل بيفضّي الشيت ويبدأ من جديد. لو التنزيل فشل، الشيت مابيتفضّاش — أمان.']},
+  {h:'حاجات تخصك',p:['<b>البيانات على الجهاز ده بس.</b> لو مسحت بيانات المتصفح أو غيّرت الموبايل، النسخة المحلية تروح. خد نسخة إكسل أو JSON كل فترة.','الشغل كله أوفلاين: مفيش حاجة بتطلع من جهازك.']}
+ ],
+ en:[
+  {h:'What this is',p:['Your loss worksheet, as an app: item/customer, BN, weight, and the counters (in · out · short · sorted). Cartons, kilos and loss are computed for you.','It runs fully offline. Nothing leaves this device, and the data lives only here.']},
+  {h:'One screen',p:['Nothing scrolls up and down. Four tabs at the top: <b>Products · Reports · Export · Settings</b>. Each takes the whole screen; long lists scroll inside their own area.']},
+  {h:'Start a product',p:['In <b>Products</b>: type the item/customer name at the bottom and tap <b>Open a new product</b>. Tap any existing product to open it.']},
+  {h:'Add a line',p:['Inside the product, tab <b>Add a line</b>: BN, weight + unit, date and time (filled for you), then in / out / sorted counts. Tap <b>Add a line</b>.']},
+  {h:'Short is computed',p:['Short = in − out − sorted. You never type it, and it cannot be edited, so the numbers stay right.']},
+  {h:'Same item, BN and weight',p:['The counts are added to the existing line instead of making a new one, the line flashes so you see it, and the merge is written to the log.']},
+  {h:'Counters',p:['Use <b>+</b> / <b>−</b>, or tap the number itself and type it — much faster than tapping twenty times.']},
+  {h:'Lines tab',p:['Every line with its numbers, cartons, kilos, loss and percentage. Sort by newest, oldest, biggest loss, highest percentage or line number. Each line has edit, copy and delete (with undo).']},
+  {h:'Filter tab',p:['Filter by date and time range, item and BN, and see the matching totals underneath. Filtering changes what you see; a full export still carries every line.']},
+  {h:'Export — your paper order',p:['In <b>Export</b>, tap <b>Download the file</b> and pick Excel, PDF, Word, PNG image, CSV or a JSON backup.','Column order in every file: <b>item · in · out · short · sorted · cartons · BN</b> — your worksheet — then weight, kilos, loss, %, date, time, and the line number last. The Excel file has a second sheet with the per-item summary.']},
+  {h:'Share and import',p:['<b>Share the file</b> sends it to WhatsApp or any app you pick. <b>Import</b> reads an old Excel sheet, CSV or a JSON backup; it understands both your paper order and the app order.']},
+  {h:'Log and undo',p:['Every action is recorded by day and time, with an <b>undo</b> next to it that puts things back exactly as they were, even a whole deleted product.']},
+  {h:'Backups',p:['An automatic backup is taken daily (the last 7 are kept on this device) and can be restored from <b>Settings</b>. It is not a substitute for an Excel file — download one now and then.']},
+  {h:'Settings',p:['<b>Display unit</b>: g ← kg ← t. It changes how kilos and loss are shown, not how you type. <b>Loss limit</b>: any item above it turns red in the list and the summary.']},
+  {h:'New file',p:['Settings → <b>New file</b> downloads an Excel copy of the current sheet first and only then clears it. If the download fails, nothing is cleared.']},
+  {h:'Yours to keep',p:['The data is on this device only. Clearing browser data or switching phones loses it — take an Excel or JSON copy regularly.']}
+ ]
+};
+function renderHelp(){
+  var box=$('helpList'); if(!box) return;
+  var list=HELP[LANG]||HELP.ar, h='';
+  for(var i=0;i<list.length;i++){
+    var sec=list[i];
+    h+='<div class="hsec"><h4>'+(i+1)+'. '+sec.h+'</h4>';
+    if(sec.p) for(var j=0;j<sec.p.length;j++) h+='<p>'+sec.p[j]+'</p>';
+    if(sec.l){ h+='<ol>'; for(var k=0;k<sec.l.length;k++) h+='<li>'+sec.l[k]+'</li>'; h+='</ol>' }
+    h+='</div>';
+  }
+  box.innerHTML=h;
+  try{ box.scrollTop=0 }catch(e){}
+}
+function openHelp(){ renderHelp(); $('helpModal').classList.add('on') }
+function closeHelp(){ $('helpModal').classList.remove('on') }
 
 /* ---------- boot ---------- */
 function boot(){
@@ -2826,8 +3455,9 @@ function boot(){
     loadLegacy();
     renderAll();
     var ll=$('lossLimit'); if(ll) ll.value=String(lossLimit());
-    renderAutoBak(); maybeAutoBackup();
+    renderAutoBak(); maybeAutoBackup(); renderDispUnit();
     setView('products');
+    wireTabs(); setMainTab('prods'); setProdTab(recs.length?'rows':'add'); renderReports();
     setStatus(recs.length?'status.saved':'status.ready');
     if(!lsGet('hasr_tour_done')) setTimeout(function(){ openTour(0) },700);
   });
