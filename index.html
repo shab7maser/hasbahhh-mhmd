@@ -321,7 +321,14 @@ h2{font-size:13.5px;margin:0 0 6px}
 .hsec p,.hsec li{font-size:12.5px;color:#3d5147;line-height:1.8;margin:0 0 5px}
 .hsec ol,.hsec ul{margin:0 0 4px;padding-inline-start:18px}
 .hsec b{color:var(--ink)}
-.stat .u{font-size:8.5px}
+.stat .u{font-size:8.5px;white-space:normal;line-height:1.15;overflow:visible;text-overflow:clip}
+.stat .v{overflow:visible;text-overflow:clip}
+/* toast: messages that must be seen wherever he is standing */
+.toast{position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(14px);max-width:min(92vw,520px);background:#14211b;color:#fff;border-radius:12px;padding:10px 14px;font-size:12.5px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:95;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.warn{background:#7a5200}
+.toast.ok{background:#0f6b43}
+@media(max-width:430px){.stats .stat{padding:5px 5px}.stat .v{font-size:14px}.stat .u{font-size:8px}.stat .k{font-size:9px}}
 .warn{margin-bottom:0;font-size:11.5px;padding:8px 10px}
 .ws{margin-bottom:6px;padding:8px 9px}
 .cbox .val{font-size:17px}
@@ -685,6 +692,8 @@ h2{font-size:13.5px;margin:0 0 6px}
 
 </div>
 
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
   <div class="sheet"><h3 id="mTitle"></h3><p id="mBody"></p><div class="btns" id="mBtns"></div></div>
@@ -1435,12 +1444,13 @@ function renderStats(){
   var tt=totalsOf(curProduct!==null?recs.filter(inProduct):recs);
   $('statIn').textContent=fmt(tt.in,0);
   $('statOut').textContent=fmt(tt.out,0);
-  $('statKilos').textContent=fmtDisp(tt.kilos);
+  /* the number goes in the big cell and the unit on its own line, so a long value never gets clipped */
+  $('statKilos').textContent=fmt(toDisp(tt.kilos),dispDec());
   $('statKilosAlt').textContent=tt.n?uLabel(dispUnit()):'';
   if(!tt.n){ $('statLoss').textContent='—'; $('statLossAlt').textContent=''; }
   else {
-    $('statLoss').textContent=fmtDisp(tt.lossK);
-    $('statLossAlt').textContent=fmt(tt.lossC,0)+' '+t('u.cartons')+' · '+fmt(tt.pct,1)+'%';
+    $('statLoss').textContent=fmt(toDisp(tt.lossK),dispDec());
+    $('statLossAlt').textContent=uLabel(dispUnit())+' · '+fmt(tt.lossC,0)+' '+t('u.cartons')+' · '+fmt(tt.pct,1)+'%';
   }
 }
 function fillSelect(sel,vals,cur){
@@ -1500,6 +1510,14 @@ function rmsg(text,cls){ var el=$('repMsg'); if(!el) return; el.className='msg '
 
 /* ---------- form ---------- */
 function msg(text,cls){ var el=$('formMsg'); if(!el) return; el.className='msg '+(cls||''); el.textContent=text||'' }
+var toastTimer=null;
+function toast(text,cls){
+  var el=$('toast'); if(!el) return;
+  el.className='toast on'+(cls?' '+cls:'');
+  el.textContent=text||'';
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(function(){ el.className='toast' },3600);
+}
 function updateQShort(){
   var el=$('qShortAuto'); if(!el) return;
   var v=iv($('qIn').value)-iv($('qOut').value)-iv($('qSort').value);
@@ -1591,12 +1609,37 @@ function cancelEdit(){
   $('formTitle').textContent=t('f.new'); $('btnAdd').textContent=t('f.add');
   $('btnCancelEdit').style.display='none'; msg('');
 }
+var BUMPWIN=25000;   /* rapid taps of + / − on the same counter fold into one log entry */
 function bump(id,k,d){
   var r=byId(id); if(!r) return;
-  var v=cnt(r,k)+d; if(v<0) v=0;
+  var old=cnt(r,k), v=old+d; if(v<0) v=0;
+  if(v===old) return;
+  var before=cloneRow(r);
   r.c[k]=v;
   if(r.added) delete r.added;
-  refreshCard(id); renderStats(); renderCount(); persist();
+  var last=log.length?log[log.length-1]:null, now=Date.now();
+  var merge=!!(last && last.type==='count' && last.d && last.d.row===id && last.d.k===k &&
+              (now-(Date.parse(last.at)||0))<BUMPWIN &&
+              ((last.d.n>last.d.o&&d>0)||(last.d.n<last.d.o&&d<0)));
+  if(merge){
+    last.d.n=v;
+    last.note=t('c.'+k)+' '+last.d.o+' → '+v;
+    last.at=new Date().toISOString();
+    if(last.s&&last.s.a&&last.s.a.length) last.s.a[0]=cloneRow(r);
+  } else {
+    logPush('count', r.item, r.bn, 0, t('c.'+k)+' '+old+' → '+v, {row:id,k:k,o:old,n:v}, {b:[before],a:[cloneRow(r)]});
+  }
+  syncSnapshots(r);
+  refreshCard(id); renderStats(); renderCount(); persist(); renderLogCount();
+}
+/* keep the newest earlier entry's "after" snapshot in step with a counter tap, so undoing
+   that entry is not refused as stale just because a + or − came after it */
+function syncSnapshots(r){
+  for(var i=log.length-1;i>=0;i--){
+    var e=log[i];
+    if(!e.s||!e.s.a||!e.s.a.length) continue;
+    for(var j=0;j<e.s.a.length;j++) if(e.s.a[j]&&e.s.a[j].id===r.id) e.s.a[j]=cloneRow(r);
+  }
 }
 function askDelete(id){
   var r=byId(id); if(!r) return;
@@ -2563,7 +2606,7 @@ function revertEntry(entryId){
   var a=e.s.a||[], b=e.s.b||[];
   for(var j=0;j<a.length;j++){
     var cur=byId(a[j].id);
-    if(!cur||rowSig(cur)!==rowSig(a[j])){ closeLog(); msg(t('msg.staleEntry'),'warn'); return }
+    if(!cur||rowSig(cur)!==rowSig(a[j])){ closeLog(); toast(t('msg.staleEntry'),'warn'); return }
   }
   var bIds={};
   b.forEach(function(r){ bIds[r.id]=1 });
@@ -2576,19 +2619,19 @@ function revertEntry(entryId){
     else { recs.push(restored) }
   });
   logPush('undo',(b[0]&&b[0].item)||e.item,(b[0]&&b[0].bn)||e.bn,0,'',null,{b:a,a:b});
-  persist(); renderAll(); closeLog(); msg(t('msg.undone'),'ok');
+  persist(); renderAll(); closeLog(); toast(t('msg.undone'),'ok');
 }
 function revertCount(entryId){
   var e=null;
   for(var i=0;i<log.length;i++) if(log[i].id===entryId){ e=log[i]; break }
   if(!e||!e.d) return;
   var r=byId(e.d.row);
-  if(!r){ closeLog(); msg(t('msg.countStale'),'warn'); return }
-  if(cnt(r,e.d.k)!==e.d.n){ closeLog(); msg(t('msg.countStale'),'warn'); return }
+  if(!r){ closeLog(); toast(t('msg.countStale'),'warn'); return }
+  if(cnt(r,e.d.k)!==e.d.n){ closeLog(); toast(t('msg.countStale'),'warn'); return }
   r.c[e.d.k]=e.d.o;
   if(r.added) delete r.added;
   logPush('undo',r.item,r.bn,0,t('c.'+e.d.k)+' '+e.d.n+' → '+e.d.o,{row:r.id,k:e.d.k,o:e.d.n,n:e.d.o});
-  persist(); renderAll(); closeLog(); msg(t('msg.countUndone'),'ok');
+  persist(); renderAll(); closeLog(); toast(t('msg.countUndone'),'ok');
 }
 function openLog(){ renderLog(); $('logModal').classList.add('on') }
 function closeLog(){ $('logModal').classList.remove('on') }
