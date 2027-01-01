@@ -5,10 +5,10 @@
 
 ١) اعمل ريبو جديد على GitHub باسم مثلاً: hasr-lost — واختار Public.
 ٢) ارفع الملفات اللي في الفولدر ده كلها في "روت" الريبو (Add file ← Upload files ← Commit changes).
-   الملفات: index.html · manifest.webmanifest · sw.js · icon-192.png · icon-512.png · README.txt
+   الملفات: index.html · manifest.webmanifest · sw.js · icon-192.png · icon-512.png · دليل حساب الفاقد.html · README.txt
 ٣) من الريبو: Settings ← Pages ← تحت "Build and deployment":
    Source = Deploy from a branch · Branch = main · Folder = / (root) ← Save.
-٤) استنى دقيقة، وبعدين افتح اللينك ده على الموبايل من Chrome:
+٤) استنى دقيقة، وبعدين افتح اللينك ده على الموبايل من Chrome (أو Safari):
    https://USERNAME.github.io/hasr-lost/
    (بدّل USERNAME باسمك على GitHub، و hasr-lost باسم الريبو لو غيّرته)
    ولما الصفحة تفتح: من قائمة Chrome (⋮) ← "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية".
