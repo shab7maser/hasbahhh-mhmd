@@ -23,6 +23,11 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Kufi A
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 2px}
 h1{font-size:22px;margin:0;letter-spacing:-.3px}
 .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+.hdrbtns{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.upd{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--brand);font-size:18px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+.upd:active{transform:scale(.93)}
+.upd.spin{animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff;flex-shrink:0}
 .lang button{border:none;background:none;padding:6px 11px;font-size:12.5px;font-weight:700;color:var(--muted);border-radius:0}
 .lang button.on{background:var(--brand);color:#fff}
@@ -128,9 +133,12 @@ html[dir="ltr"] .help{right:14px}
 <div class="wrap">
   <div class="hdr">
     <h1 data-i18n="app.title">حساب الفاقد</h1>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" id="langAr" class="on">AR</button>
-      <button type="button" id="langEn">EN</button>
+    <div class="hdrbtns">
+      <button type="button" class="upd" id="btnUpdate" aria-label="تحديث" data-i18n-aria="btn.update" data-i18n-title="btn.updateTitle">↻</button>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="langAr" class="on">AR</button>
+        <button type="button" id="langEn">EN</button>
+      </div>
     </div>
   </div>
   <p class="sub" data-i18n="app.sub">سطر لكل عميل/صنف و BN، والعدّادات بتزوّدها بضغطة — والكراتين والكيلو والفاقد بيتحسبوا لوحدهم.</p>
@@ -333,7 +341,7 @@ var STR={
   'msg.noValid':'مفيش صفوف صالحة في الملف.','msg.imported':'اتعمل استيراد {n} سطر.',
   'msg.zipUnsupported':'الملف مضغوط بطريقة مش مدعومة في المتصفح ده. افتحه في إكسل واحفظه من جديد، أو استخدم نسخة JSON.',
   'del.title':'حذف السطر؟','del.body':'سطر {item}{bn} هيتشال بكل عدّاداته. مفيش رجوع بعد الحذف.',
-  'status.ready':'جاهز','status.saving':'بيتحفظ…','status.saved':'محفوظ على الجهاز ✓','status.fallback':'محفوظ في ذاكرة المتصفح (وضع احتياطي)',
+  'status.ready':'جاهز','status.updating':'بيجيب أحدث نسخة…','btn.update':'تحديث البرنامج','btn.updateTitle':'تحديث لأحدث نسخة','upd.done':'أحدث نسخة اتظبطت','upd.offline':'مفيش نت دلوقتي — النسخة المحفوظة شغالة','upd.offlineTip':'مفيش نت دلوقتي. النسخة المحفوظة على الجهاز شغالة، وبياناتك سليمة.','status.saving':'بيتحفظ…','status.saved':'محفوظ على الجهاز ✓','status.fallback':'محفوظ في ذاكرة المتصفح (وضع احتياطي)',
   'exp.backup':'آخر نسخة احتياطية: {d}','exp.backupDays':' (من {n} يوم)','exp.backupToday':' (النهاردة)','exp.noBackup':'لسه ماخدتش نسخة احتياطية — خد واحدة دلوقتي.',
   'legacy.dl':'تنزيل بيانات النسخة القديمة (CSV)','legacy.text':'عندك {n} سجل من النسخة القديمة (نظام الأوزان) — محفوظين ومش ظاهرين في الجدول الجديد. نزّلهم CSV لو محتاجهم.',
   'xl.sheet1':'الورقة','xl.sheet2':'ملخص','xl.total':'الإجمالي',
@@ -378,7 +386,7 @@ var STR={
   'msg.noValid':'No usable rows found in the file.','msg.imported':'Imported {n} line(s).',
   'msg.zipUnsupported':'This file is compressed in a way this browser cannot unpack. Re-save it from Excel, or use a JSON backup.',
   'del.title':'Delete this line?','del.body':'{item}{bn} and all its counters will be removed. This cannot be undone.',
-  'status.ready':'Ready','status.saving':'Saving…','status.saved':'Saved on this device ✓','status.fallback':'Saved in browser storage (fallback)',
+  'status.ready':'Ready','status.updating':'Fetching the latest version…','btn.update':'Update app','btn.updateTitle':'Update to the latest version','upd.done':'Up to date','upd.offline':'Offline — using the saved copy','upd.offlineTip':'You are offline. The copy saved on this device is running and your data is intact.','status.saving':'Saving…','status.saved':'Saved on this device ✓','status.fallback':'Saved in browser storage (fallback)',
   'exp.backup':'Last backup: {d}','exp.backupDays':' ({n} days ago)','exp.backupToday':' (today)','exp.noBackup':'No backup yet — take one now.',
   'legacy.dl':'Download the old-version data (CSV)','legacy.text':'You have {n} record(s) from the previous version (weights system). They are kept but not shown in the new table — download them as CSV if you need them.',
   'xl.sheet1':'Sheet','xl.sheet2':'Summary','xl.total':'Total',
@@ -904,6 +912,42 @@ function doJson(){
   lsSet(BKEY,new Date().toISOString()); renderBackupLine();
   impMsg(t('msg.exported',{n:recs.length}),'ok');
 }
+/* ---------- update ---------- */
+function updateApp(){
+  var btn=$('btnUpdate');
+  if(btn){ btn.classList.add('spin'); btn.disabled=true }
+  setStatus('status.updating');
+  var finished=false;
+  function reloadNow(){
+    if(finished) return;
+    finished=true;
+    try{
+      var u=location.href.split('#')[0];
+      var sep=u.indexOf('?')>=0?'&':'?';
+      location.replace(u+sep+'u='+Date.now());
+    }catch(e){ location.reload() }
+  }
+  function activateWaiting(reg){
+    if(!reg) return;
+    if(reg.waiting){ try{ reg.waiting.postMessage({type:'SKIP_WAITING'}) }catch(e){} }
+  }
+  if(!('serviceWorker' in navigator) || !navigator.serviceWorker.getRegistration){
+    setTimeout(reloadNow,350); return;
+  }
+  var sw=navigator.serviceWorker;
+  try{ sw.addEventListener('controllerchange',function(){ if(!finished){ finished=true; location.reload() } }) }catch(e){}
+  sw.getRegistration().then(function(reg){
+    if(!reg){ setTimeout(reloadNow,350); return }
+    activateWaiting(reg);
+    var p;
+    try{ p=reg.update() }catch(e){ p=null }
+    Promise.resolve(p).catch(function(){}).then(function(){
+      activateWaiting(reg);
+      setTimeout(reloadNow,1800);
+    });
+  }).catch(function(){ setTimeout(reloadNow,350) });
+}
+
 /* ---------- import ---------- */
 function impMsg(text,cls){
   var el=$('impMsg'); if(!el) return;
@@ -1279,6 +1323,8 @@ function applyI18n(){
   for(var j=0;j<ph.length;j++) ph[j].setAttribute('placeholder',t(ph[j].getAttribute('data-i18n-ph')));
   var ar=document.querySelectorAll('[data-i18n-aria]');
   for(var k=0;k<ar.length;k++) ar[k].setAttribute('aria-label',t(ar[k].getAttribute('data-i18n-aria')));
+  var ti=document.querySelectorAll('[data-i18n-title]');
+  for(var m=0;m<ti.length;m++) ti[m].setAttribute('title',t(ti[m].getAttribute('data-i18n-title')));
   if(editing){ $('formTitle').textContent=t('f.edit'); $('btnAdd').textContent=t('btn.saveEdit'); $('btnCancelEdit').textContent=t('btn.cancelEdit') }
   syncWeightLabel();
 }
@@ -1357,6 +1403,7 @@ $('btnCsv').addEventListener('click',doCsv);
 $('btnJson').addEventListener('click',doJson);
 $('fileImport').addEventListener('change',function(){ var f=this.files&&this.files[0]; this.value=''; handleImportFile(f) });
 $('btnLegacy').addEventListener('click',downloadLegacy);
+$('btnUpdate').addEventListener('click',updateApp);
 $('btnHelp').addEventListener('click',function(){ openTour(0) });
 $('tourNext').addEventListener('click',function(){ if(tourIdx>=TOUR_STEPS-1) closeTour(true); else { tourIdx++; renderTour() } });
 $('tourPrev').addEventListener('click',function(){ if(tourIdx>0){ tourIdx--; renderTour() } });
