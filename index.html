@@ -29,9 +29,35 @@ h1{font-size:22px;margin:0;letter-spacing:-.3px}
 .tabn{font-size:10.5px;font-weight:700;opacity:.85}
 .page{display:none}
 .page.on{display:block}
+.qsearch{position:relative;margin:0 0 10px}
+.qsearch input{width:100%;height:42px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:0 12px;font:inherit;font-size:14px;color:var(--ink)}
+.qsearch input:focus{outline:none;border-color:var(--brand)}
+.qres{display:none;position:absolute;top:46px;right:0;left:0;z-index:60;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 22px rgba(16,40,28,.14);overflow:hidden}
+.qres.on{display:block}
+.qitem{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;border:none;border-bottom:1px solid #eef2ee;background:#fff;padding:10px 12px;font:inherit;font-size:13.5px;font-weight:700;color:var(--ink);text-align:right}
+.qitem:last-child{border-bottom:none}
+.qitem .qmeta{font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
+.qempty{padding:10px 12px;font-size:12.5px;color:var(--muted)}
+.sumrow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px}
+.chipbtn{border:1px solid #f2dcd9;background:#fdf2f1;color:var(--danger);border-radius:10px;padding:0 10px;font-size:12px;font-weight:800;white-space:nowrap}
+.chipbtn.on{background:var(--danger);color:#fff;border-color:var(--danger)}
+.sumgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:4px}
+.sumcell{border:1px solid var(--line);border-radius:11px;background:#fbfcfb;padding:8px 6px;text-align:center;min-width:0}
+.sumcell .k{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sumcell .v{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:2px}
+.sumcell .u{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.sumcell.loss{background:var(--dangerbg);border-color:#f2dcd9}
+.sumcell.loss .v{color:var(--danger)}
+.prodcard.over{border-color:#e9b6b1;background:#fdf4f3}
+.prodcard.over .pcname{color:#8f1d16}
+.prodcard .pcover{font-size:10px;font-weight:800;color:#fff;background:var(--danger);border-radius:999px;padding:1px 6px}
 .prodlist{display:grid;gap:8px}
 .prodcard{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:12px;background:#fbfcfb;padding:10px 11px;cursor:pointer;text-align:right;width:100%;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
 .prodcard:active{background:#eaf5ee}
+.prodcard .pmenu{flex-shrink:0;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#3d5147;font-size:18px;line-height:1;padding:0;font-weight:800}
+.prodcard .pmenu:active{background:#e4f2e9}
+.askinp{width:100%;margin-top:8px;height:44px;border-radius:10px;border:1.5px solid var(--brand);padding:0 10px;font:inherit;font-size:15px;font-weight:700;background:#fff;color:var(--ink)}
+.askbody{display:block;margin-top:4px;font-size:13px;color:var(--muted);line-height:1.5}
 .prodcard .pcarrow{color:var(--muted);font-size:17px;flex-shrink:0;line-height:1}
 .prodcard .pcmain{min-width:0;flex:1}
 .prodcard .pcname{display:block;font-size:14.5px;font-weight:800;line-height:1.25;word-break:break-word}
@@ -217,10 +243,31 @@ html[dir="ltr"] .help{right:14px}
     </div>
   </div>
 
+  <div class="qsearch">
+    <input type="search" id="qSearch" data-i18n-ph="search.ph" placeholder="ابحث بـ BN أو اسم الصنف" autocomplete="off">
+    <div class="qres" id="qRes"></div>
+  </div>
+
   <div class="undo" id="undoBar"><span id="undoText"></span><button type="button" id="btnUndo" data-i18n="undo.btn">تراجع</button></div>
 
   <!-- ============ الصفحة الرئيسية: الأصناف ============ -->
   <section class="page on" id="page-products">
+    <div class="card" id="sumCard">
+      <div class="toolbar" style="margin-bottom:6px">
+        <h2 style="margin:0" data-i18n="sum.title">ملخص كل الأصناف</h2>
+        <span class="count" id="sumCount"></span>
+      </div>
+      <div class="sumgrid">
+        <div class="sumcell"><div class="k" data-i18n="sum.cartons">إجمالي الكراتين</div><div class="v" id="sumCartons">0</div></div>
+        <div class="sumcell"><div class="k" data-i18n="sum.kilos">إجمالي الكيلو</div><div class="v" id="sumKilos">0</div></div>
+        <div class="sumcell loss"><div class="k" data-i18n="sum.loss">إجمالي الفاقد</div><div class="v" id="sumLoss">0</div><div class="u" id="sumLossAlt"></div></div>
+      </div>
+      <div class="sumrow">
+        <button type="button" class="btn ghost" id="btnSumXlsx" data-i18n="sum.export">تنزيل ملخص الأصناف (إكسل)</button>
+        <button type="button" class="chipbtn" id="btnOverOnly"></button>
+      </div>
+    </div>
+
     <div class="card">
       <div class="toolbar">
         <h2 style="margin:0" data-i18n="prod.title">الأصناف</h2>
@@ -271,6 +318,13 @@ html[dir="ltr"] .help{right:14px}
         <button class="btn ghost" id="btnUpdate2" data-i18n="set.update">تحديث البرنامج</button>
       </div>
       <p class="hint" style="margin:10px 0 0" data-i18n="set.langHint">اللغة بتتغير من AR / EN فوق.</p>
+      <div class="row" style="margin-top:12px">
+        <div>
+          <label for="lossLimit" data-i18n="set.lossLimit">حد تحذير الفاقد (%)</label>
+          <input type="number" id="lossLimit" inputmode="decimal" min="0" step="0.5" placeholder="5">
+          <p class="hint" style="margin:6px 0 0" data-i18n="set.lossHint">أي صنف نسبة فاقده تعدّي الرقم ده بيظهر بالأحمر في قايمة الأصناف.</p>
+        </div>
+      </div>
     </div>
 
     <div class="card">
@@ -279,6 +333,8 @@ html[dir="ltr"] .help{right:14px}
       <div class="status" id="backupLine2" style="color:#7a5200"></div>
       
       <p class="hint" id="setRowsCount" style="margin:4px 0 0"></p>
+      <div class="status" id="autoBakLine" style="color:#3d5147;margin-top:6px"></div>
+      <button type="button" class="btn ghost" id="btnAutoBak" data-i18n="bak.restore">رجّع آخر نسخة تلقائية</button>
     </div>
 
     <div class="card">
@@ -493,7 +549,7 @@ var STR={
   'f.new':'سطر جديد','f.edit':'تعديل السطر','f.item':'العميل / الصنف','f.itemPh':'بسلة سادة «البستان»',
   'f.bn':'BN','f.bnPh':'004','f.weight':'الوزن','f.weightUnit':'وحدة الوزن','f.date':'التاريخ','f.time':'الوقت','f.unit':'الوحدة','f.counts':'الأعداد (اختياري)',
   'f.options':'خيارات','f.options2':'خيارات: وحدة الوزن','f.add':'إضافة سطر',
-  'btn.edit':'تعديل','btn.dup':'نسخ السطر','c.editTip':'اكتب العدد على طول','c.add':'أضف','c.set':'صحّح','c.hint':'الحالي {n} — «أضف» بيجمع على العدد، «صحّح» بيستبدله','prod.title':'الأصناف','prod.hint':'دوس على أي صنف تفتح صفحته: سطوره وعدّاداته وإجمالياته، وتضيف وتعدّل جواها.','prod.newLabel':'صنف جديد','prod.newPh':'اسم الصنف / العميل','prod.newBtn':'افتح صنف جديد','prod.lines':'{n} سطر','prod.empty':'مفيش أصناف لسه — اكتب اسم الصنف تحت وافتحه، وبعد أول سطر هيظهر هنا.','prod.noName':'بدون اسم','prod.back':'رجوع للأصناف','prod.lossShort':'فاقد','prod.total':'إجمالي الصنف','prod.newEmpty':'اكتب اسم الصنف الأول.','prod.openTip':'افتح صفحة الصنف','prod.missing':'الصنف ده مش موجود في البيانات.','btn.saveEdit':'حفظ التعديل','btn.cancelEdit':'إلغاء التعديل','btn.delete':'حذف','btn.cancel':'إلغاء',
+  'btn.edit':'تعديل','btn.dup':'نسخ السطر','c.editTip':'اكتب العدد على طول','c.add':'أضف','c.set':'صحّح','c.hint':'الحالي {n} — «أضف» بيجمع على العدد، «صحّح» بيستبدله','prod.title':'الأصناف','prod.hint':'دوس على أي صنف تفتح صفحته: سطوره وعدّاداته وإجمالياته، وتضيف وتعدّل جواها.','prod.newLabel':'صنف جديد','prod.newPh':'اسم الصنف / العميل','prod.newBtn':'افتح صنف جديد','prod.lines':'{n} سطر','prod.empty':'مفيش أصناف لسه — اكتب اسم الصنف تحت وافتحه، وبعد أول سطر هيظهر هنا.','prod.noName':'بدون اسم','prod.back':'رجوع للأصناف','prod.lossShort':'فاقد','prod.total':'إجمالي الصنف','prod.newEmpty':'اكتب اسم الصنف الأول.','prod.openTip':'افتح صفحة الصنف','prod.missing':'الصنف ده مش موجود في البيانات.','prod.menu':'خيارات الصنف','prod.over':'فوق الحد','sum.title':'ملخص كل الأصناف','sum.cartons':'إجمالي الكراتين','sum.kilos':'إجمالي الكيلو','sum.loss':'إجمالي الفاقد','sum.export':'تنزيل ملخص الأصناف (إكسل)','sum.file':'ملخص الأصناف - {d}.xlsx','sum.count':'{n} صنف · {m} سطر','set.lossLimit':'حد تحذير الفاقد (%)','set.lossHint':'أي صنف نسبة فاقده تعدّي الرقم ده بيظهر بالأحمر في قايمة الأصناف.','sum.empty':'مفيش سطور لسه.','search.ph':'ابحث بـ BN أو اسم الصنف','search.none':'مفيش صنف بالاسم أو الـBN ده.','search.title':'نتايج البحث','bak.restore':'رجّع آخر نسخة تلقائية','bak.line':'نسخة تلقائية: آخر نسخة {d} · عندك {n} نسخة على الجهاز','bak.none':'مفيش نسخة تلقائية لسه — أول ما تشتغل هتتعمل لوحدها كل يوم.','bak.done':'رجعت نسخة {d} ({n} سطر) — النسخة اللي كانت اتسجلت في السجل.','bak.confirm':'هيترجع {n} سطر من نسخة {d} بدل البيانات الحالية؟','bak.title':'رجوع لنسخة تلقائية','bak.fail':'مش قادر أرجّع النسخة التلقائية.','over.chip':'فوق الحد: {n}','over.none':'مفيش صنف فوق الحد — كله تمام.','prod.rename':'تغيير الاسم','prod.renameTitle':'اسم الصنف الجديد','prod.renameBody':'الاسم هيتغيّر على كل سطور الصنف.','prod.delete':'حذف الصنف','prod.delTitle':'حذف الصنف؟','prod.delGo':'حذف','prod.delBody':'هيتشال الصنف «{n}» بسطوره ({c} سطر). تقدر ترجّعه من السجل في أي وقت.','prod.deleted':'اتحذف الصنف «{n}» — تقدر ترجّعه من السجل.','prod.renamed':'اتغيّر الاسم لـ «{n}».','log.rename':'تغيير اسم الصنف: {old} ← {new}','log.prodDel':'حذف الصنف بالكامل ({n} سطر)','btn.save':'حفظ','btn.saveEdit':'حفظ التعديل','btn.cancelEdit':'إلغاء التعديل','btn.delete':'حذف','btn.cancel':'إلغاء',
   'stat.in':'إجمالي الدخول','stat.out':'إجمالي الخروج','stat.kilos':'إجمالي الكيلو','stat.loss':'الفاقد',
   'u.cartons':'كرتونة','unit.g':'جم','unit.kg':'كجم','unit.t':'طن','unit.gram':'جرام',
   'c.in':'دخول','c.out':'خروج','c.short':'عجز','c.computed':'محسوب','f.shortAuto':'العجز بيتحسب لوحده: الدخول − الخروج − الفرز','c.sort':'فرز',
@@ -541,7 +597,7 @@ var STR={
   'f.new':'New line','f.edit':'Edit line','f.item':'Customer / item','f.itemPh':'Green peas “Al-Bustan”',
   'f.bn':'BN','f.bnPh':'004','f.weight':'Weight','f.weightUnit':'Weight unit','f.date':'Date','f.time':'Time','f.unit':'Unit','f.counts':'Counts (optional)',
   'f.options':'Options','f.options2':'Options: weight unit','f.add':'Add line',
-  'btn.edit':'Edit','btn.dup':'Copy line','c.editTip':'Type the count','c.add':'Add','c.set':'Set','c.hint':'Current {n} — “Add” sums, “Set” replaces','prod.title':'Products','prod.hint':'Tap a product to open its page: its lines, counters and totals — that is where you add and edit.','prod.newLabel':'New product','prod.newPh':'Product / customer name','prod.newBtn':'Open a new product','prod.lines':'{n} line(s)','prod.empty':'No products yet — type a product name below and open it; it appears here after the first line.','prod.noName':'No name','prod.back':'Back to products','prod.lossShort':'loss','prod.total':'Product total','prod.newEmpty':'Type the product name first.','prod.openTip':'Open the product page','prod.missing':'That product is not in the data.','btn.saveEdit':'Save changes','btn.cancelEdit':'Cancel edit','btn.delete':'Delete','btn.cancel':'Cancel',
+  'btn.edit':'Edit','btn.dup':'Copy line','c.editTip':'Type the count','c.add':'Add','c.set':'Set','c.hint':'Current {n} — “Add” sums, “Set” replaces','prod.title':'Products','prod.hint':'Tap a product to open its page: its lines, counters and totals — that is where you add and edit.','prod.newLabel':'New product','prod.newPh':'Product / customer name','prod.newBtn':'Open a new product','prod.lines':'{n} line(s)','prod.empty':'No products yet — type a product name below and open it; it appears here after the first line.','prod.noName':'No name','prod.back':'Back to products','prod.lossShort':'loss','prod.total':'Product total','prod.newEmpty':'Type the product name first.','prod.openTip':'Open the product page','prod.missing':'That product is not in the data.','prod.menu':'Product options','prod.over':'over limit','sum.title':'All products','sum.cartons':'Total cartons','sum.kilos':'Total kilos','sum.loss':'Total loss','sum.export':'Download the products summary (Excel)','sum.file':'products-summary-{d}.xlsx','sum.count':'{n} product(s) · {m} line(s)','set.lossLimit':'Loss warning limit (%)','set.lossHint':'Any product whose loss percentage goes above this number shows in red in the products list.','sum.empty':'No lines yet.','search.ph':'Search by BN or product name','search.none':'No product with that name or BN.','search.title':'Results','bak.restore':'Restore the latest automatic backup','bak.line':'Automatic backup: last one {d} · {n} kept on this device','bak.none':'No automatic backup yet — one is made every day by itself.','bak.done':'Restored the {d} backup ({n} line(s)) — the swap is in the log.','bak.confirm':'Restore {n} line(s) from the {d} backup over the current data?','bak.title':'Restore an automatic backup','bak.fail':'Could not restore the automatic backup.','over.chip':'Over limit: {n}','over.none':'No product is over the limit — all good.','prod.rename':'Rename','prod.renameTitle':'New product name','prod.renameBody':'The name changes on every line of this product.','prod.delete':'Delete product','prod.delTitle':'Delete this product?','prod.delGo':'Delete','prod.delBody':'“{n}” and its {c} line(s) will be removed. You can bring it back from the log at any time.','prod.deleted':'Product “{n}” deleted — you can restore it from the log.','prod.renamed':'Renamed to “{n}”.','log.rename':'Product renamed: {old} → {new}','log.prodDel':'Whole product deleted ({n} line(s))','btn.save':'Save','btn.saveEdit':'Save changes','btn.cancelEdit':'Cancel edit','btn.delete':'Delete','btn.cancel':'Cancel',
   'stat.in':'Total in','stat.out':'Total out','stat.kilos':'Total kilos','stat.loss':'Loss',
   'u.cartons':'cartons','unit.g':'g','unit.kg':'kg','unit.t':'t','unit.gram':'grams',
   'c.in':'In','c.out':'Out','c.short':'Short','c.computed':'auto','f.shortAuto':'Short is worked out for you: In − Out − Sorted','c.sort':'Sorted',
@@ -666,6 +722,7 @@ function persist(){
   saveTimer=setTimeout(flushSave,180);
 }
 function flushSave(){
+  try{ maybeAutoBackup() }catch(e){}
   if(saveTimer){ clearTimeout(saveTimer); saveTimer=null }
   var s=serialize(), okLs=lsSet(KEY,s);
   idbSet(s);
@@ -809,28 +866,235 @@ function goProducts(){
   var inp=$('inItem'); if(inp) inp.value='';
   setView('products'); renderAll();
 }
+function askInput(title,body,initial,onOk){
+  var m=$('modal'); if(!m) return;
+  $('mTitle').textContent=title||'';
+  $('mBody').innerHTML=(body?'<span class="askbody">'+esc(body)+'</span>':'')+'<input type="text" id="askInputField" class="askinp" autocomplete="off">';
+  var f=$('askInputField'); if(f) f.value=initial||'';
+  var box=$('mBtns'); box.innerHTML='';
+  function mk(label,cls,fn){ var b=document.createElement('button'); b.type='button'; b.className='btn '+(cls||'ghost'); b.textContent=label;
+    b.addEventListener('click',function(){ var v=f?String(f.value||'').trim():''; closeModal(); if(fn) fn(v) }); box.appendChild(b) }
+  mk(t('btn.save'),'primary',onOk);
+  mk(t('btn.cancel'),'ghost');
+  m.classList.add('on');
+  setTimeout(function(){ try{ if(f){ f.focus(); f.select() } }catch(e){} },60);
+}
+function productMenu(name){
+  ask(prodName(name), '', [
+    {label:t('prod.rename'), cls:'primary', fn:function(){
+      askInput(t('prod.renameTitle'), t('prod.renameBody'), name, function(v){ renameProduct(name,v) });
+    }},
+    {label:t('prod.delete'), cls:'ghost', danger:true, fn:function(){ confirmDeleteProduct(name) }},
+    {label:t('btn.cancel'), cls:'ghost'}
+  ]);
+}
+function renameProduct(oldName,newName){
+  newName=String(newName||'').trim();
+  if(!newName || newName===oldName) return;
+  var list=recs.filter(function(r){ return prodKey(r)===oldName });
+  if(!list.length){ pmsg(t('prod.missing'),'warn'); return }
+  var before=list.map(cloneRow);
+  list.forEach(function(r){ r.item=newName });
+  logPush('edit', newName, '', list.length, t('log.rename',{old:prodName(oldName),new:newName}), null, {b:before, a:list.map(cloneRow)});
+  if(curProduct===oldName) curProduct=newName;
+  persist(); renderAll();
+  pmsg(t('prod.renamed',{n:newName}),'ok');
+}
+function confirmDeleteProduct(name){
+  var list=recs.filter(function(r){ return prodKey(r)===name });
+  ask(t('prod.delTitle'), t('prod.delBody',{n:prodName(name),c:list.length}), [
+    {label:t('prod.delGo'), cls:'primary', danger:true, fn:function(){ deleteProduct(name) }},
+    {label:t('btn.cancel'), cls:'ghost'}
+  ]);
+}
+function deleteProduct(name){
+  var list=recs.filter(function(r){ return prodKey(r)===name });
+  if(!list.length){ pmsg(t('prod.missing'),'warn'); return }
+  var snap=list.map(cloneRow);
+  recs=recs.filter(function(r){ return prodKey(r)!==name });
+  logPush('del', prodName(name), '', list.length, t('log.prodDel',{n:list.length}), null, {b:snap, a:[]});
+  if(curProduct===name) curProduct=null;
+  setView('products');
+  persist(); renderAll();
+  pmsg(t('prod.deleted',{n:prodName(name)}),'ok');
+}
+function lossLimit(){ var v=parseFloat(lsGet('hasr_loss_limit')); return isFinite(v)&&v>=0?v:5 }
+var overOnly=false;
+function searchProducts(q){
+  q=String(q||'').trim().toLowerCase();
+  if(!q) return [];
+  var out=[];
+  productNames().forEach(function(n){
+    var list=productRows(n), hit=(n.toLowerCase().indexOf(q)>=0), hitBn=false;
+    list.forEach(function(r){ if(String(r.bn||'').toLowerCase().indexOf(q)>=0) hitBn=true });
+    if(hit||hitBn) out.push({n:n,rows:list.length,tt:totalsOf(list)});
+  });
+  return out;
+}
+function renderSearch(){
+  var box=$('qRes'), inp=$('qSearch'); if(!box||!inp) return;
+  var q=String(inp.value||'').trim();
+  if(!q){ box.className='qres'; box.innerHTML=''; return }
+  var res=searchProducts(q);
+  box.className='qres on';
+  if(!res.length){ box.innerHTML='<div class="qempty">'+esc(t('search.none'))+'</div>'; return }
+  box.innerHTML=res.slice(0,8).map(function(o){
+    return '<button type="button" class="qitem" data-qprod="'+esc(o.n)+'"><span>'+esc(prodName(o.n))+'</span>'+
+      '<span class="qmeta">'+esc(t('prod.lines',{n:o.rows}))+' · '+numSpan(fmtKg(o.tt.lossK))+'</span></button>';
+  }).join('');
+}
+var ABKEY='hasr_autobak_v1', ABDAY='hasr_autobak_day', ABMAX=7;
+function autoBackups(){ try{ var o=JSON.parse(lsGet(ABKEY)||'[]'); return Object.prototype.toString.call(o)==='[object Array]'?o:[] }catch(e){ return [] } }
+function dayStamp(){ var d=new Date(); return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()) }
+function maybeAutoBackup(){
+  if(!recs.length) return false;
+  var today=dayStamp();
+  if(lsGet(ABDAY)===today) return false;
+  var list=autoBackups();
+  list.push({day:today, at:new Date().toISOString(), rows:recs.map(cloneRow)});
+  while(list.length>ABMAX) list.shift();
+  var ok=true;
+  try{ lsSet(ABKEY, JSON.stringify(list)) }catch(e){
+    ok=false;
+    while(list.length>1){ list.shift(); try{ lsSet(ABKEY, JSON.stringify(list)); ok=true; break }catch(e2){} }
+  }
+  if(ok){ lsSet(ABDAY,today); renderAutoBak(); return true }
+  return false;
+}
+function renderAutoBak(){
+  var el=$('autoBakLine'); if(!el) return;
+  var list=autoBackups();
+  if(!list.length){ el.textContent=t('bak.none'); return }
+  var last=list[list.length-1];
+  el.textContent=t('bak.line',{d:last.day,n:list.length});
+}
+function restoreAutoBackup(){
+  var list=autoBackups();
+  if(!list.length){ pmsg(t('bak.none'),'warn'); return }
+  var last=list[list.length-1];
+  var rows=[]; (last.rows||[]).forEach(function(o){ var r=normalize(o); if(r) rows.push(r) });
+  if(!rows.length){ pmsg(t('bak.fail'),'err'); return }
+  ask(t('bak.title'), t('bak.confirm',{n:rows.length,d:last.day}), [
+    {label:t('bak.restore'), cls:'primary', fn:function(){
+      var before=recs.map(cloneRow);
+      recs=rows; ensureRn();
+      logPush('imp','', '', rows.length, t('bak.done',{d:last.day,n:rows.length}), null, {b:before,a:recs.map(cloneRow)});
+      persist(); renderAll(); pmsg(t('bak.done',{d:last.day,n:rows.length}),'ok');
+    }},
+    {label:t('btn.cancel'), cls:'ghost'}
+  ]);
+}
+function renderSummary(){
+  var c=$('sumCartons'), k=$('sumKilos'), l=$('sumLoss'), a=$('sumLossAlt'), n=$('sumCount');
+  var tt=totalsOf(recs), prods=productNames().length;
+  if(c) c.textContent=fmt(tt.cartons,0);
+  if(k) k.textContent=fmtKg(tt.kilos);
+  if(l) l.textContent=tt.n?fmtKg(tt.lossK):'—';
+  if(a) a.textContent=tt.n?(fmt(tt.lossC,0)+' '+t('u.cartons')+' · '+fmt(tt.pct,1)+pctSign()):'';
+  if(n) n.textContent=tt.n?t('sum.count',{n:prods,m:tt.n}):'';
+  var chip=$('btnOverOnly');
+  if(chip){
+    var over=0, lim=lossLimit();
+    productNames().forEach(function(nm){ var t2=totalsOf(productRows(nm)); if(t2.inKilos>0 && t2.pct>lim) over++ });
+    chip.textContent=t('over.chip',{n:over});
+    chip.className='chipbtn'+(overOnly?' on':'');
+    chip.style.display=prods?'':'none';
+  }
+}
+function summarySheetBytes(){
+  var names=productNames(), lim=lossLimit(), d=[];
+  var dh=[t('xl.h.item'),t('xl.h.bn'),t('xl.h.count'),t('xl.h.in'),t('xl.h.out'),t('xl.h.short'),t('xl.h.sort'),
+          t('xl.h.cartons'),t('xl.h.kilos')+' ('+uLabel('kg')+')',t('xl.h.loss')+' ('+uLabel('kg')+')',t('xl.h.pct')];
+  d.push(dh.map(function(h){ return {v:h,s:1} }));
+  names.forEach(function(n){
+    var list=productRows(n), tt=totalsOf(list), bns={};
+    list.forEach(function(r){ if(r.bn) bns[r.bn]=1 });
+    var over=(tt.inKilos>0 && tt.pct>lim);
+    d.push([
+      {v:prodName(n),s:0},{v:Object.keys(bns).join(' · '),s:0},{v:tt.n,s:2},
+      {v:tt.in,s:2},{v:tt.out,s:2},{v:tt.short,s:2},{v:tt.sort,s:2},
+      {v:tt.cartons,s:2},{v:r2(tt.kilos/1000),s:2},{v:r2(tt.lossK/1000),s:2},{v:Math.round(tt.pct*10)/1000,s:over?6:3}
+    ]);
+  });
+  var all=totalsOf(recs);
+  d.push([{v:t('xl.total'),s:4},{v:'',s:4},{v:all.n,s:5},{v:all.in,s:5},{v:all.out,s:5},{v:all.short,s:5},{v:all.sort,s:5},
+          {v:all.cartons,s:5},{v:r2(all.kilos/1000),s:5},{v:r2(all.lossK/1000),s:5},{v:Math.round(all.pct*10)/1000,s:6}]);
+  var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
+    '<fonts count="2"><font><sz val="11"/><color theme="1"/><name val="Calibri"/><family val="2"/></font>'+
+    '<font><b/><sz val="11"/><color theme="1"/><name val="Calibri"/><family val="2"/></font></fonts>'+
+    '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+
+    '<fill><patternFill patternType="solid"><fgColor rgb="FFE4EFE8"/><bgColor indexed="64"/></patternFill></fill></fills>'+
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'+
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'+
+    '<cellXfs count="7">'+
+    '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'+
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'+
+    '<xf numFmtId="2" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'+
+    '<xf numFmtId="10" fontId="0" fillId="0" borderId="0" xfId="0" applyNumberFormat="1"/>'+
+    '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>'+
+    '<xf numFmtId="2" fontId="1" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/>'+
+    '<xf numFmtId="10" fontId="1" fillId="2" borderId="0" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1"/>'+
+    '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+  var wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+    '<workbookPr/><sheets><sheet name="'+xe(t('xl.sheet2'))+'" sheetId="1" r:id="rId1"/></sheets></workbook>';
+  var wbRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'+
+    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>';
+  var rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  var ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+    '<Default Extension="xml" ContentType="application/xml"/>'+
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+
+    '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'+
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+  return zipStore([
+    {name:'[Content_Types].xml',data:ct},
+    {name:'_rels/.rels',data:rels},
+    {name:'xl/workbook.xml',data:wb},
+    {name:'xl/_rels/workbook.xml.rels',data:wbRels},
+    {name:'xl/styles.xml',data:styles},
+    {name:'xl/worksheets/sheet1.xml',data:sheetXml(d,[26,14,11,10,10,10,10,11,14,14,12])}
+  ]);
+}
+function doSumXlsx(){
+  if(!recs.length){ pmsg(t('sum.empty'),'warn'); return }
+  var bytes=summarySheetBytes();
+  download(t('sum.file',{d:stamp()}), new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  pmsg(t('msg.exported',{n:productNames().length}),'ok');
+}
 function renderProducts(){
   var box=$('prodList'); if(!box) return;
   var names=productNames(), cntEl=$('prodCount');
   if(cntEl) cntEl.textContent=names.length?String(names.length):'';
   if(!names.length){ box.innerHTML='<div class="empty">'+esc(t('prod.empty'))+'</div>'; return }
+  var lim0=lossLimit();
   var rows=names.map(function(n){
     var list=productRows(n), tt=totalsOf(list), bns={}, last='';
     list.forEach(function(r){ if(r.bn) bns[r.bn]=1; var d=dt(r); if(d>last) last=d });
     return {n:n,cnt:list.length,tt:tt,bns:Object.keys(bns),last:last};
   });
+  if(overOnly) rows=rows.filter(function(o){ return o.tt.inKilos>0 && o.tt.pct>lim0 });
   rows.sort(function(a,b){ return String(b.last).localeCompare(String(a.last)) });
+  if(!rows.length){ box.innerHTML='<div class="empty">'+esc(overOnly?t('over.none'):t('prod.empty'))+'</div>'; return }
   var h='';
   rows.forEach(function(o){
-    h+='<button type="button" class="prodcard" data-prod="'+esc(o.n)+'" title="'+esc(t('prod.openTip'))+'">';
+    var over=(o.tt.inKilos>0 && o.tt.pct>lossLimit());
+    h+='<div class="prodcard'+(over?' over':'')+'" data-prod="'+esc(o.n)+'" title="'+esc(t('prod.openTip'))+'">';
     h+='<span class="pcarrow">‹</span>';
     h+='<span class="pcmain"><span class="pcname">'+esc(prodName(o.n))+'</span><span class="pcmeta">';
     if(o.bns.length) h+='<span class="tag bn">BN '+esc(o.bns.join(' · '))+'</span>';
     h+='<span class="tag">'+esc(t('prod.lines',{n:o.cnt}))+'</span>';
     h+='<span class="tag">'+esc(t('c.in'))+' '+numSpan(fmt(o.tt.in,0))+' · '+esc(t('c.out'))+' '+numSpan(fmt(o.tt.out,0))+'</span>';
     h+='</span></span>';
-    h+='<span class="pcnum"><b>'+numSpan(fmtKg(o.tt.lossK))+'</b><span>'+esc(t('prod.lossShort'))+' · '+numSpan(fmt(o.tt.pct,1)+'%')+'</span></span>';
-    h+='</button>';
+    h+='<span class="pcnum"><b>'+numSpan(fmtKg(o.tt.lossK))+'</b><span>'+esc(t('prod.lossShort'))+' · '+numSpan(fmt(o.tt.pct,1)+pctSign())+'</span>'+(over?'<span class="pcover">'+esc(t('prod.over'))+'</span>':'')+'</span>';
+    h+='<button type="button" class="pmenu" data-prodmenu="'+esc(o.n)+'" aria-label="'+esc(t('prod.menu'))+'" title="'+esc(t('prod.menu'))+'">⋯</button>';
+    h+='</div>';
   });
   box.innerHTML=h;
 }
@@ -993,7 +1257,7 @@ function renderCountHint(){
 function renderAll(){
   renderCountHint();
   renderStats(); renderList(); renderPickers(); renderCount(); renderBackupLine(); renderLogCount(); renderTabCount();
-  renderProducts(); renderProductHead();
+  renderProducts(); renderProductHead(); renderSummary();
 }
 
 /* ---------- form ---------- */
@@ -2474,6 +2738,27 @@ $('btnClearFilter').addEventListener('click',function(){
   renderPickers(); renderList(); renderCount();
 });
 $('btnExport').addEventListener('click',exportChooser);
+$('btnSumXlsx').addEventListener('click',doSumXlsx);
+$('btnOverOnly').addEventListener('click',function(){ overOnly=!overOnly; renderProducts() });
+$('btnAutoBak').addEventListener('click',restoreAutoBackup);
+$('qSearch').addEventListener('input',renderSearch);
+$('qSearch').addEventListener('keydown',function(e){ if(e.key==='Escape'){ this.value=''; renderSearch() } });
+$('qRes').addEventListener('click',function(e){
+  var b=e.target.closest('[data-qprod]'); if(!b) return;
+  var n=b.getAttribute('data-qprod');
+  $('qSearch').value=''; renderSearch();
+  openProduct(n);
+});
+document.addEventListener('click',function(e){
+  if(!e.target.closest('.qsearch')){ var box=$('qRes'); if(box&&box.className.indexOf('on')>=0){ box.className='qres'; box.innerHTML='' } }
+});
+$('lossLimit').addEventListener('change',function(){
+  var v=parseFloat(this.value);
+  if(!isFinite(v)||v<0) v=5;
+  this.value=String(v);
+  lsSet('hasr_loss_limit',String(v));
+  renderProducts();
+});
 $('fileImport').addEventListener('change',function(){ var f=this.files&&this.files[0]; this.value=''; handleImportFile(f) });
 $('btnLegacy').addEventListener('click',downloadLegacy);
 $('btnUndo').addEventListener('click',function(){ if(lastEdit) undoEdit(); else if(lastMerge) undoMerge(); else undoDelete() });
@@ -2490,6 +2775,8 @@ $('btnNewProduct').addEventListener('click',function(){
 });
 $('newItem').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); $('btnNewProduct').click() } });
 $('prodList').addEventListener('click',function(e){
+  var m=e.target.closest('[data-prodmenu]');
+  if(m){ e.stopPropagation(); productMenu(m.getAttribute('data-prodmenu')); return }
   var b=e.target.closest('[data-prod]'); if(!b) return;
   openProduct(b.getAttribute('data-prod'));
 });
@@ -2538,6 +2825,8 @@ function boot(){
     syncWeightLabel();
     loadLegacy();
     renderAll();
+    var ll=$('lossLimit'); if(ll) ll.value=String(lossLimit());
+    renderAutoBak(); maybeAutoBackup();
     setView('products');
     setStatus(recs.length?'status.saved':'status.ready');
     if(!lsGet('hasr_tour_done')) setTimeout(function(){ openTour(0) },700);
