@@ -2,65 +2,143 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>دليل حساب الفاقد — Loss Calculator guide</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دليل حساب الفاقد</title>
+<meta name="theme-color" content="#0f6b46">
 <style>
-:root{--ink:#14211b;--muted:#5f6f66;--line:#e3e8e3;--brand:#0f6b46;--bg:#f4f6f2}
+:root{--bg:#f4f6f2;--card:#fff;--ink:#14211b;--muted:#5f6f66;--line:#e3e8e3;--brand:#0f6b46;--warnbg:#fff7e6;--warnink:#7a5200;--danger:#b3261e}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Kufi Arabic",Tahoma,sans-serif;line-height:1.65}
-.page{max-width:820px;margin:0 auto;padding:28px 20px 60px}
-h1{font-size:26px;margin:0 0 4px}
-.lead{color:var(--muted);font-size:14px;margin:0 0 22px}
-ol.steps{list-style:none;padding:0;margin:0;counter-reset:s}
-ol.steps li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 18px;margin-bottom:12px;display:flex;gap:14px;align-items:flex-start}
-ol.steps li .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px}
-ol.steps h2{font-size:16px;margin:0 0 4px}
-ol.steps p{margin:0;font-size:13.5px;color:var(--muted)}
-.tip{background:#fff7e6;border:1px solid #f0e0b8;color:#7a5200;border-radius:14px;padding:12px 14px;font-size:13px;margin:18px 0}
-.en{direction:ltr;text-align:left;border-top:1px dashed var(--line);margin-top:30px;padding-top:22px}
-.en ol.steps li .n{order:-1}
-h2.sec{font-size:18px;margin:26px 0 12px}
-.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:26px}
-@media print{body{background:#fff}.page{padding:0}ol.steps li{break-inside:avoid}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Kufi Arabic",Tahoma,sans-serif;line-height:1.75;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:23px;margin:6px 0 4px;letter-spacing:-.3px}
+.sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+h2{font-size:17px;margin:22px 0 8px;padding-right:10px;border-right:4px solid var(--brand);line-height:1.4}
+h3{font-size:14.5px;margin:16px 0 6px}
+p,li{font-size:14.5px}
+ul,ol{padding-right:20px;margin:8px 0}
+li{margin-bottom:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0}
+.num{direction:ltr;unicode-bidi:isolate;display:inline-block;font-variant-numeric:tabular-nums}
+table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;margin:8px 0}
+.tw table{min-width:620px;margin:0}
+.swipe{font-size:12px;color:var(--muted);margin:2px 0 0}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0}
+.kv>div{background:#f6f9f6;border:1px solid var(--line);border-radius:10px;padding:7px 9px;display:flex;justify-content:space-between;gap:6px;font-size:13px}
+.kv span{color:var(--muted)}
+.kv b{font-variant-numeric:tabular-nums}
+.kv>div.hi{background:#eef7f1;border-color:#cfe6d8}
+.kv>div.loss{grid-column:1 / -1;background:#fff6f5;border-color:#f2dcd9}
+.kv>div.loss b{color:var(--danger)}
+.kv>div.wide{grid-column:1 / -1}
+th,td{border:1px solid var(--line);padding:7px 6px;text-align:center}
+th{background:#eef7f1;color:#14603f;font-weight:700;font-size:12.5px}
+td.name{text-align:right;font-weight:600}
+tr.total td{background:#f6f9f6;font-weight:800}
+.tip{background:var(--warnbg);border:1px solid #f0e0b8;color:var(--warnink);border-radius:14px;padding:11px 13px;font-size:13.5px;margin:12px 0}
+.tip b{display:block;margin-bottom:3px}
+.ok{background:#eef7f1;border:1px solid #cfe6d8;color:#14603f;border-radius:14px;padding:11px 13px;font-size:13.5px;margin:12px 0}
+.big{font-size:15px;font-weight:800;color:var(--brand)}
+.formula{background:#f6f9f6;border:1px dashed #cfe0d4;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px;text-align:center}
+.q{font-weight:700;margin:14px 0 2px;font-size:14px}
+.a{color:var(--muted);font-size:13.5px;margin:0}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+a{color:var(--brand)}
 </style>
 </head>
 <body>
-<div class="page">
+<div class="wrap">
   <h1>دليل حساب الفاقد</h1>
-  <p class="lead">حساب الفاقد — Loss Calculator · ٥ خطوات تشغّل بيهم البرنامج من أول مرة.</p>
+  <p class="sub">شرح مختصر لبرنامج «حساب الفاقد» — بنفس ترتيب ورقة الشغل: العميل/الصنف، BN، الوزن، والعدّادات.</p>
 
-  <ol class="steps">
-    <li><span class="n">١</span><div><h2>افتح البرنامج واكتب وزن الداخل</h2><p>أول خانة اسمها «الداخل» — وزن اللي داخل على الخط. مثال: ٩٠٠ جم.</p></div></li>
-    <li><span class="n">٢</span><div><h2>اكتب وزن الطالع واضغط «إضافة»</h2><p>تاني خانة: اللي طلع بعد التصنيع. اضغط «إضافة» — وتقدر تسجّل كذا مرة على مدار اليوم، كل مرة بسطر.</p></div></li>
-    <li><span class="n">٣</span><div><h2>شوف الفاقد والنسبة</h2><p>الفاقد ونسبته بيتحسبوا لوحدهم مع كل سطر، والإجماليات فوق بتتجمع على كل السجلات اللي مسجلها.</p></div></li>
-    <li><span class="n">٤</span><div><h2>صدّر إكسل</h2><p>زرار «تنزيل إكسل» بيطلع ملف فيه شيت تفصيلي بكل قراءة وشيت ملخص لكل تشغيلة — يفتح على الموبايل واللاب وأي جهاز.</p></div></li>
-    <li><span class="n">٥</span><div><h2>خد نسخة احتياطية</h2><p>زرار «نسخة احتياطية» بيحفظ ملف JSON تنقله لجهاز تاني بزرار «استيراد نسخة JSON». اعملها كل فترة.</p></div></li>
-  </ol>
-
-  <div class="tip">البيانات بتتحفظ على جهازك بس. لو مسحت بيانات المتصفح أو غيّرت الجهاز، النسخة المحلية تروح — عشان كده خد نسخة احتياطية أو ملف إكسل كل فترة. البرنامج بيشتغل أوفلاين تمامًا.</div>
-
-  <h2 class="sec">حاجات صغيرة تفيدك</h2>
-  <ol class="steps">
-    <li><span class="n">·</span><div><h2>الوحدة</h2><p>افتح «خيارات» جوه خانة التسجيل وغيّر الوحدة (جم / كجم / طن) للداخل والطالع — والوحدة الحالية ظاهرة جنب اسم الخانة على طول.</p></div></li>
-    <li><span class="n">·</span><div><h2>أكتر من وزن خارج لنفس الداخل</h2><p>تحت أي سطر اضغط «+ إضافة قراءة تانية للتشغيلة» وسجّل كل وزن خارج بوقته، والتراكمي بيتحسب مع كل قراءة.</p></div></li>
-    <li><span class="n">·</span><div><h2>الاستيراد</h2><p>«استيراد من إكسل / CSV» بيقرا الملف اللي البرنامج نفسه بيصدّره (أو ملف بنفس الأعمدة)، و«استيراد نسخة JSON» بيرجّع نسخة احتياطية. قبل ما يحفظ بيسألك: دمج ولا استبدال.</p></div></li>
-    <li><span class="n">·</span><div><h2>اللغة والشرح</h2><p>زرار AR/EN فوق بيغيّر لغة البرنامج كلها. وزرار «؟» تحت بيفتح الشرح ده في أي وقت.</p></div></li>
-  </ol>
-
-  <div class="en">
-    <h1>Loss Calculator — quick guide</h1>
-    <p class="lead">Five steps to get going.</p>
-    <ol class="steps">
-      <li><span class="n">1</span><div><h2>Enter the input weight</h2><p>First field, “Input”: the weight going into the line (e.g. 900 g).</p></div></li>
-      <li><span class="n">2</span><div><h2>Enter the output weight and tap Add</h2><p>Second field, “Output”: what came out. Log as many times a day as you need — one line each.</p></div></li>
-      <li><span class="n">3</span><div><h2>Read the loss and the %</h2><p>Loss and loss % are worked out for every line, and the totals above add up all your records.</p></div></li>
-      <li><span class="n">4</span><div><h2>Export to Excel</h2><p>One click gives a detailed sheet (every reading) and a summary sheet (per run).</p></div></li>
-      <li><span class="n">5</span><div><h2>Take a backup</h2><p>The backup button saves a JSON file you can move to another device with “Import JSON backup”.</p></div></li>
-    </ol>
-    <div class="tip">Data lives on this device only. Clearing browser data or switching devices loses the local copy — take a backup or an Excel file now and then. The app works fully offline.</div>
+  <h2>الفكرة في سطرين</h2>
+  <div class="card">
+    <p>كل <b>سطر</b> في البرنامج = سطر في ورقة الشغل: عميل/صنف + رقم BN + وزن الوحدة.</p>
+    <p>وبدل ما تكتب الأرقام، بتضغط <b>+</b> على العدّاد كل ما تحط كرتونة: <b>دخول</b>، <b>خروج</b>، <b>عجز</b>، <b>فرز</b>.</p>
+    <p>والبرنامج بيحسب لوحده: <b>الكراتين</b> = مجموع العدّادات، و<b>الكيلو</b> = الكراتين × الوزن، و<b>الفاقد</b> = (الدخول − الخروج).</p>
   </div>
 
-  <p class="foot">حساب الفاقد — Loss Calculator · الملف ده صفحة واحدة تقدر تطبعها أو تحوّلها PDF.</p>
+  <h2>المعادلات</h2>
+  <div class="card">
+    <div class="formula">الكراتين = الدخول + الخروج + العجز + الفرز</div>
+    <div class="formula">الكيلو = الكراتين × وزن الوحدة</div>
+    <div class="formula">الفاقد (كراتين) = الدخول − الخروج</div>
+    <div class="formula">الفاقد (كيلو) = الفاقد بالكراتين × وزن الوحدة</div>
+    <div class="formula">نسبة الفاقد % = (الفاقد كيلو ÷ كيلو الدخول) × ١٠٠</div>
+    <p class="a" style="margin-top:8px">لو الخروج أكبر من الدخول، الفاقد يطلع بالسالب (يعني زيادة في الخروج) — وده يظهر بالأحمر عشان تلاحظه.</p>
+  </div>
+
+  <h2>خطوة بخطوة</h2>
+  <div class="card">
+    <ol>
+      <li><b>اكتب العميل/الصنف</b> — كتابة حرة، والبرنامج بيقترح الأسماء اللي كتبتها قبل كده.</li>
+      <li><b>اكتب BN</b> — نص حر، فالأصفار في الأول بتتحفظ زي ما هي (004 مش 4).</li>
+      <li><b>اكتب وزن الوحدة</b> — اللي بتستخدمه غالبًا بيتفضل محفوظ، فتكتبه أول مرة بس. لو الوزن مختلف لسطر معين، غيّره في الخانة أو من «تعديل».</li>
+      <li><b>راجع التاريخ والوقت</b> — بيتسجلوا لوحدهم (تاريخ ووقت الجهاز)، وتقدر تغيّرهم من نفس الخانتين قبل الإضافة، أو بعدها من ✎.</li>
+      <li><b>دوس «إضافة سطر»</b> — السطر يظهر تحت بعدّاداته الأربعة على صفر.</li>
+      <li><b>اضغط + و− </b> — كل ضغطة بتزوّد أو تنقّص واحد، وتحت كل عدّاد بتشوف الكيلو بتاعه.</li>
+      <li><b>اقرا النتيجة</b> — تحت السطر: الكراتين، الكيلو، والفاقد (كراتين · كيلو · نسبة). وفوق الصفحة الإجماليات.</li>
+    </ol>
+    <p class="a">التاريخ افتراضيًا النهاردة، وتقدر تغيّره من «خيارات» لو بتسجل يوم تاني.</p>
+  </div>
+
+  <h2>مثال محسوب (BN 004)</h2>
+  <div class="card">
+    <p style="margin-top:0">الوزن <span class="num">50</span> جم — دخول <span class="num">80</span>، خروج <span class="num">30</span>، عجز <span class="num">20</span>، فرز <span class="num">10</span>.</p>
+    <div class="kv">
+      <div class="wide"><span>العميل/الصنف</span><b>بسلة سادة «البستان»</b></div>
+      <div><span>BN</span><b class="num">004</b></div>
+      <div><span>الوزن</span><b class="num">50 جم</b></div>
+      <div><span>الدخول</span><b class="num">80</b></div>
+      <div><span>الخروج</span><b class="num">30</b></div>
+      <div><span>العجز</span><b class="num">20</b></div>
+      <div><span>الفرز</span><b class="num">10</b></div>
+      <div class="hi"><span>الكراتين</span><b class="num">140</b></div>
+      <div class="hi"><span>الكيلو</span><b class="num">7 كجم</b></div>
+      <div class="loss"><span>الفاقد</span><b><span class="num">50</span> كرتونة · <span class="num">2.5</span> كجم · <span class="num">62.5%</span></b></div>
+    </div>
+    <div class="formula" style="text-align:right">الكراتين: <span class="num">80 + 30 + 20 + 10 = 140</span></div>
+    <div class="formula" style="text-align:right">الكيلو: <span class="num">140 × 50 = 7000</span> جم = <span class="num">7</span> كجم</div>
+    <div class="formula" style="text-align:right">الفاقد: <span class="num">80 − 30 = 50</span> كرتونة = <span class="num">2500</span> جم = <span class="num">2.5</span> كجم</div>
+    <div class="formula" style="text-align:right">النسبة: <span class="num">2.5 ÷ 4 = 62.5%</span> (كيلو الفاقد ÷ كيلو الدخول = <span class="num">80 × 50 = 4000</span> جم = <span class="num">4</span> كجم)</div>
+  </div>
+
+  <h2>الإجماليات</h2>
+  <div class="card">
+    <p style="margin-top:0">أربع خانات فوق: <b>إجمالي الدخول</b> و<b>إجمالي الخروج</b> (بالكراتين)، و<b>إجمالي الكيلو</b>، و<b>الفاقد</b> (كيلو + كراتين + نسبة).</p>
+    <p style="margin-bottom:0">الإجماليات والنسبة محسوبة على <b>كل</b> السطور، والفلترة والبحث بيأثروا على العرض بس.</p>
+  </div>
+
+  <h2>الإكسل والنسخ الاحتياطي</h2>
+  <div class="card">
+    <ul style="margin-top:0">
+      <li><b>تنزيل إكسل</b> — ملف واحد فيه شيتين: «الورقة» بنفس ترتيب أعمدة الورق (العميل/الصنف، BN، الوزن، الدخول، الخروج، العجز، الفرز، الكراتين، الكيلو، الفاقد، النسبة، التاريخ، الوقت) + صف الإجمالي، وشيت «ملخص» مجموع لكل عميل/صنف.</li>
+      <li><b>تنزيل CSV</b> — نفس الأعمدة، بيفتح في أي برنامج.</li>
+      <li><b>نسخة احتياطية</b> — ملف JSON فيه كل السطور؛ بترجّعه بـ «استيراد نسخة JSON» على أي جهاز.</li>
+      <li><b>استيراد من إكسل / CSV</b> — بيقرا الملف ويوريك عدد السطور، وبعدين تختار تضيفهم للبيانات الحالية أو تستبدل كل حاجة.</li>
+    </ul>
+  </div>
+
+  <div class="tip"><b>مهم: البيانات على الجهاز ده بس</b>
+  مفيش سيرفر ومفيش حساب — كل حاجة متخزنة جوه المتصفح. لو مسحت بيانات المتصفح أو غيّرت الموبايل، النسخة المحلية تروح. خد «نسخة احتياطية» أو «إكسل» كل فترة، والبرنامج بيقولك آخر مرة خدت نسخة إمتى.</div>
+
+  <h2>أسئلة بتتكرر</h2>
+  <div class="card">
+    <p class="q">الرقم اللي طالع مش زي الورقة؟</p>
+    <p class="a">راجع العدّادات الأربعة: الكراتين = مجموعهم، فلو عدّاد واحد ناقص أو زيادة بمقدار ١، الكراتين والكيلو يتغيروا. اضغط − مرة و+ مرة لو أخطأت، أو استخدم «تعديل» لتغيير الوزن/الاسم.</p>
+    <p class="q">الوزن مش 50 جم دايمًا</p>
+    <p class="a">اكتب الوزن اللي انت عايزه في خانة الوزن قبل الإضافة، أو اضغط ✎ على السطر وغيّره. البرنامج بيفتكر آخر وزن استخدمته.</p>
+    <p class="q">أقدر أعدّل التاريخ والوقت بعد ما أضفت السطر؟</p>
+    <p class="a">آه — اضغط ✎ على السطر، وغيّر التاريخ أو الوقت (ساعة ودقيقة) زي ما تحب. التغيير بيخص السطر ده لوحده ومش بيأثر على أي سطر تاني.</p>
+    <p class="q">عايز أشوف سطور عميل معين أو BN معين</p>
+    <p class="a">افتح «فلترة وبحث» واكتب في البحث أو اختار من القوائم. وفيه فلتر «من/إلى تاريخ» مع «من/إلى وقت» لو عايز تشوف شيفت معين. الإجماليات بتفضل على الكل.</p>
+    <p class="q">عايز أعرف البرنامج بيشتغل أوفلاين؟</p>
+    <p class="a">آه — بعد أول فتحة، الملفات بتتحفظ على الجهاز، وبيشتغل بدون نت. ولو ثبّتته على الشاشة الرئيسية بيفتح كتطبيق.</p>
+    <p class="q">عايز أرجّع بيانات من نسخة قديمة</p>
+    <p class="a">استورد نسخة JSON. ولو عندك بيانات من نسخة البرنامج القديمة (نظام الأوزان)، هتلاقي في «التصدير والاستيراد» زرار لتنزيلها CSV — محفوظة ومش بتتمسح.</p>
+  </div>
+
+  <p class="foot">حساب الفاقد — بيشتغل أوفلاين، وبياناتك على جهازك.</p>
 </div>
 </body>
 </html>

@@ -13,22 +13,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="حساب الفاقد">
-<meta name="description" content="حساب الفاقد في خط الإنتاج: وزن داخل مرة واحدة، وقراءات وزن خارج متعددة، والفاقد ونسبته تراكميًا.">
+<meta name="description" content="ورقة عمل الفاقد: العميل/الصنف، BN، الوزن، وعدّادات الدخول والخروج والعجز والفرز، والكراتين والكيلو والفاقد.">
 <style>
-:root{
-  --bg:#f4f6f2; --card:#fff; --ink:#14211b; --muted:#5f6f66; --line:#e3e8e3;
-  --brand:#0f6b46; --brand2:#128a59; --warnbg:#fff7e6; --warnink:#7a5200;
-  --danger:#b3261e; --dangerbg:#fff6f5; --r:16px;
-}
+:root{--bg:#f4f6f2;--card:#fff;--ink:#14211b;--muted:#5f6f66;--line:#e3e8e3;--brand:#0f6b46;--warnbg:#fff7e6;--warnink:#7a5200;--danger:#b3261e;--dangerbg:#fff6f5;--r:16px}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;overflow-x:hidden;max-width:100%}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Kufi Arabic",Tahoma,sans-serif;
-  background:var(--bg); color:var(--ink); line-height:1.5; -webkit-text-size-adjust:100%;
-  -webkit-tap-highlight-color:transparent;
-  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
-}
-.wrap{max-width:760px;margin:0 auto;padding:12px 14px 48px}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Kufi Arabic",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.wrap{max-width:820px;margin:0 auto;padding:12px 14px 48px}
 .hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 2px}
 h1{font-size:22px;margin:0;letter-spacing:-.3px}
 .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
@@ -40,7 +31,7 @@ h2{font-size:15px;margin:0 0 10px;font-weight:700}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;min-width:0}
 .stat .k{font-size:12px;color:var(--muted);margin-bottom:2px}
-.stat .v{font-size:21px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .v{font-size:20px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stat .u{font-size:11px;color:var(--muted);font-weight:400}
 .stat.brand{background:linear-gradient(160deg,#0f6b46,#13915e);border-color:#0f6b46;color:#fff}
 .stat.brand .k,.stat.brand .u{color:#cdeade}
@@ -51,12 +42,10 @@ h2{font-size:15px;margin:0 0 10px;font-weight:700}
 .warn b{display:block;margin-bottom:3px}
 .row{display:grid;gap:10px}
 .row.two{grid-template-columns:1fr 1fr}
+.row.three{grid-template-columns:1fr 1fr 1fr}
 label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
-input,select{
-  width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;
-  background:#fbfcfb;color:inherit;appearance:none;-webkit-appearance:none
-}
-input[type=date],input[type=time]{min-height:46px}
+input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:#fbfcfb;color:inherit;appearance:none;-webkit-appearance:none}
+input[type=date]{min-height:46px}
 select{background-image:linear-gradient(45deg,transparent 50%,#6b7a71 50%),linear-gradient(135deg,#6b7a71 50%,transparent 50%);background-size:5px 5px,5px 5px;background-repeat:no-repeat}
 html[dir="rtl"] select{background-position:calc(0% + 12px) 21px,calc(0% + 17px) 21px;padding-left:28px}
 html[dir="ltr"] select{background-position:calc(100% - 17px) 21px,calc(100% - 12px) 21px;padding-right:28px}
@@ -68,11 +57,6 @@ button{font:inherit;cursor:pointer;border-radius:12px}
 .btn.ghost{background:#fff;border-color:var(--line);font-weight:600;font-size:14.5px;padding:12px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label.btn{cursor:pointer;text-align:center;justify-content:center}
-label.btn:active{background:#f2f5f2}
-.impmsg{font-size:12.5px;margin-top:8px;display:none;border-radius:10px;padding:8px 10px}
-.impmsg.err{display:block;background:var(--dangerbg);border:1px solid #f2dcd9;color:var(--danger)}
-.impmsg.ok{display:block;background:#eef7f1;border:1px solid #cfe6d8;color:#14603f}
-.wrow{display:grid;grid-template-columns:1fr 96px;gap:8px}
 .msg{font-size:13px;margin-top:8px;display:none}
 .msg.err{display:block;color:var(--danger)}
 .msg.ok{display:block;color:var(--brand)}
@@ -84,70 +68,32 @@ label.btn:active{background:#f2f5f2}
 .foot{font-size:11.5px;color:var(--muted);text-align:center;margin-top:6px;line-height:1.7}
 .status{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:2px}
 .dot{width:7px;height:7px;border-radius:50%;background:#39a06a;display:inline-block}
-.run{border:1px solid var(--line);border-radius:16px;padding:11px 11px 9px;margin-bottom:10px;background:#fff}
-.rtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.rmeta{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;min-width:0}
-.rmeta .date{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
-.rmeta .prod{font-size:13.5px;font-weight:700;word-break:break-word}
+.impmsg{font-size:12.5px;margin-top:8px;display:none;border-radius:10px;padding:8px 10px}
+.impmsg.err{display:block;background:var(--dangerbg);border:1px solid #f2dcd9;color:var(--danger)}
+.impmsg.ok{display:block;background:#eef7f1;border:1px solid #cfe6d8;color:#14603f}
+/* worksheet row */
+.ws{border:1px solid var(--line);border-radius:16px;padding:11px;margin-bottom:10px;background:#fff}
+.wtop{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.witem{font-size:15px;font-weight:800;word-break:break-word;line-height:1.3}
+.wmeta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;align-items:center}
+.tag{background:#eef2ee;border:1px solid #e2e9e3;border-radius:999px;padding:2px 9px;font-size:11.5px;color:#3d5147}
+.tag.bn{background:#f2f7f3;color:#20503a;font-weight:700;font-variant-numeric:tabular-nums}
 .acts{display:flex;gap:6px;flex-shrink:0}
 .iconbtn{background:#f4f7f4;border:1px solid var(--line);width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:15px;color:#3d5147}
 .iconbtn.del{background:#fdf2f1;border-color:#f2dcd9;color:var(--danger)}
-.rin{margin-top:7px;font-size:12.5px;color:var(--muted)}
-.rin b{color:var(--ink);font-size:14.5px;font-variant-numeric:tabular-nums}
-.rtot{display:flex;gap:9px;flex-wrap:wrap;margin-top:3px;font-size:12.5px;color:var(--muted)}
-.rtot b{color:var(--ink);font-size:13.5px;font-variant-numeric:tabular-nums}
-.rtot .pct b{color:var(--danger)}
-.bar{height:6px;border-radius:99px;background:#eef2ee;margin-top:8px;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#e0644f,#b3261e);border-radius:99px;max-width:100%}
-.rhdr,.rd{display:grid;grid-template-columns:58px 1fr 1.15fr 50px 24px;gap:4px;align-items:center}
-.rhdr{font-size:10.5px;color:var(--muted);margin-top:10px;padding-bottom:3px;border-bottom:1px solid #eef2ee}
-.rhdr span:nth-child(n+2){text-align:center}
-.rd{font-size:12px;padding:5px 0;border-bottom:1px dashed #f0f3f0;font-variant-numeric:tabular-nums;cursor:pointer}
-.rd>span:nth-child(n+2){text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.rd .dt{display:flex;flex-direction:column;line-height:1.15}
-.rd .dt .d{font-size:9.5px;color:#9aa8a0}
-.rd .dt .t{font-size:11.5px;color:var(--muted)}
-.rd .w{font-weight:700;font-size:12.5px}
-.rd .c{color:#3d5147}
-.rd .p{color:var(--danger);font-weight:700}
-.rd .x{background:none;border:none;color:#b9c6be;font-size:16px;line-height:1;padding:0;width:24px;height:24px}
-.rd .x:active{color:var(--danger)}
-.radd{display:grid;grid-template-columns:1fr 74px 44px;gap:5px;margin-top:9px}
-.radd .row2{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.radd input,.radd select{padding:8px 5px;font-size:14px;border-radius:10px;text-align:center;min-height:38px;background:#fbfcfb}
-.radd button{background:var(--brand);color:#fff;border:none;border-radius:10px;font-size:20px;font-weight:700;line-height:1}
-.apv{font-size:12px;color:#20503a;background:#f2f7f3;border:1px dashed #cfe0d4;border-radius:10px;padding:6px 9px;margin-top:6px;min-height:31px}
-.apv b{font-variant-numeric:tabular-nums}
-.apv.bad{background:#fdf2f1;border-color:#f2dcd9;color:var(--danger)}
-.run.editing{border-color:#8fc4ab;box-shadow:0 0 0 2px #e3f1ea}
-.run.editing .aadd{background:#0b5537}
-.linkbtn{background:none;border:none;color:var(--brand);font-size:12.5px;text-decoration:underline;padding:3px 0;margin-top:2px}
-.modal{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(9,24,17,.45);display:none;align-items:flex-end;justify-content:center;padding:14px;z-index:60}
-.modal.on{display:flex}
-.sheet{background:#fff;border-radius:18px;padding:16px;width:100%;max-width:520px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
-.sheet h3{margin:0 0 6px;font-size:16px}
-.sheet p{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
-.sheet .btns{display:grid;gap:8px}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-
-/* quick add */
-.quick{padding:14px}
-.qrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.qrow input{font-size:22px;font-weight:700;padding:14px 12px;text-align:center;font-variant-numeric:tabular-nums}
-.qrow label{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px}
-.qprev{font-size:13.5px;color:#20503a;background:#f2f7f3;border:1px dashed #cfe0d4;border-radius:12px;padding:9px 11px;margin-top:10px;min-height:38px;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
-.qprev b{font-size:16px;font-variant-numeric:tabular-nums}
-.qprev.bad{background:#fdf2f1;border-color:#f2dcd9;color:var(--danger)}
-.qmore{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
-.qmore summary{cursor:pointer;font-size:13px;color:var(--muted);font-weight:600;list-style:none}
-.qmore summary::-webkit-details-marker{display:none}
-.qmore summary:before{content:'▸ ';color:#9bb3a5}
-.qmore[open] summary:before{content:'▾ '}
-/* help button */
-.help{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;
-  background:var(--brand);color:#fff;border:none;font-size:20px;font-weight:800;box-shadow:0 4px 14px rgba(15,107,70,.35);z-index:40}
-html[dir="rtl"] .help{left:14px}
-html[dir="ltr"] .help{right:14px}
+.cnt{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.cbox{border:1px solid var(--line);border-radius:12px;padding:6px 3px 5px;text-align:center;background:#fbfcfb;min-width:0}
+.cbox .lbl{font-size:10.5px;color:var(--muted);margin-bottom:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbox .val{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15}
+.cbox .kg{font-size:10.5px;color:#5f6f66;font-variant-numeric:tabular-nums;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbtn{display:flex;gap:4px;margin-top:5px}
+.cbtn button{flex:1;height:42px;border-radius:10px;border:1px solid var(--line);background:#fff;font-size:20px;font-weight:800;line-height:1;color:var(--brand);padding:0}
+.cbtn button.minus{color:var(--danger);border-color:#f2dcd9;background:#fdf2f1}
+.cbtn button:active{transform:scale(.95)}
+.rowtot{display:flex;gap:10px;flex-wrap:wrap;margin-top:9px;font-size:12.5px;color:var(--muted);align-items:baseline}
+.rowtot b{color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.rowtot .loss b{color:var(--danger)}
+.wrowline{display:flex;gap:8px;align-items:center;margin-top:7px;font-size:12px;color:var(--muted);flex-wrap:wrap}
 /* tour */
 .tour{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(9,24,17,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:70}
 .tour.on{display:flex}
@@ -158,14 +104,25 @@ html[dir="ltr"] .help{right:14px}
 .tourcard p{margin:0 0 14px;font-size:13.5px;color:var(--muted);line-height:1.6}
 .tourbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tourclose{background:none;border:none;color:var(--muted);font-size:12.5px;margin-top:10px;text-decoration:underline}
-/* card link button */
+.help{position:fixed;bottom:calc(14px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;background:var(--brand);color:#fff;border:none;font-size:20px;font-weight:800;box-shadow:0 4px 14px rgba(15,107,70,.35);z-index:40}
+html[dir="rtl"] .help{left:14px}
+html[dir="ltr"] .help{right:14px}
+.modal{position:fixed;top:0;right:0;bottom:0;left:0;background:rgba(9,24,17,.45);display:none;align-items:flex-end;justify-content:center;padding:14px;z-index:60}
+.modal.on{display:flex}
+.sheet{background:#fff;border-radius:18px;padding:16px;width:100%;max-width:520px;box-shadow:0 12px 40px rgba(0,0,0,.2)}
+.sheet h3{margin:0 0 6px;font-size:16px}
+.sheet p{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+.sheet .btns{display:grid;gap:8px}
+.qmore{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+.qmore summary{cursor:pointer;font-size:13px;color:var(--muted);font-weight:600;list-style:none}
+.qmore summary::-webkit-details-marker{display:none}
+.qmore summary:before{content:'▸ ';color:#9bb3a5}
+.qmore[open] summary:before{content:'▾ '}
 .linkbtn{background:none;border:none;color:var(--brand);font-size:12.5px;text-decoration:underline;padding:6px 0 0}
-.runform{display:none}
-.runform.on{display:block}
-.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
-.chip{background:#eef2ee;border:1px solid #e2e9e3;border-radius:999px;padding:2px 9px;font-size:11.5px;color:#3d5147}
-.chip.b{background:#f2f7f3;color:#20503a}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(min-width:620px){.cbtn button{height:46px}.cbox .val{font-size:24px}}
 </style>
+<script></script>
 </head>
 <body>
 <div class="wrap">
@@ -176,73 +133,51 @@ html[dir="ltr"] .help{right:14px}
       <button type="button" id="langEn">EN</button>
     </div>
   </div>
-  <p class="sub" data-i18n="app.sub">اكتب الداخل والطالع، واضغط إضافة. البرنامج يحسب الفاقد ونسبته ويحفظ كل حاجة على جهازك.</p>
+  <p class="sub" data-i18n="app.sub">سطر لكل عميل/صنف و BN، والعدّادات بتزوّدها بضغطة — والكراتين والكيلو والفاقد بيتحسبوا لوحدهم.</p>
 
-  <div class="card quick">
-    <h2 id="formTitle" data-i18n="q.title">سجّل وزن</h2>
-    <div class="qrow">
+  <div class="card">
+    <h2 id="formTitle" data-i18n="f.new">سطر جديد</h2>
+    <div class="row">
       <div>
-        <label for="qIn" id="lblQIn" data-i18n="q.in">الداخل</label>
-        <input type="number" id="qIn" inputmode="decimal" min="0" step="any" placeholder="900" autocomplete="off">
-      </div>
-      <div>
-        <label for="qOut" id="lblQOut" data-i18n="q.out">الطالع</label>
-        <input type="number" id="qOut" inputmode="decimal" min="0" step="any" placeholder="450" autocomplete="off">
+        <label for="inItem" data-i18n="f.item">العميل / الصنف</label>
+        <input type="text" id="inItem" list="itemList" data-i18n-ph="f.itemPh" placeholder="بسلة سادة «البستان»" autocomplete="off">
+        <datalist id="itemList"></datalist>
       </div>
     </div>
-    <div class="qprev" id="qPrev">—</div>
     <div class="row two" style="margin-top:10px">
       <div>
-        <label for="inProduct" data-i18n="f.product">المنتج</label>
-        <input type="text" id="inProduct" list="productList" data-i18n-ph="f.productPh" placeholder="فراولة، مانجا…" autocomplete="off">
-        <datalist id="productList"></datalist>
+        <label for="inBn" data-i18n="f.bn">BN</label>
+        <input type="text" id="inBn" list="bnList" data-i18n-ph="f.bnPh" placeholder="004" autocomplete="off">
+        <datalist id="bnList"></datalist>
       </div>
       <div>
-        <label for="inCustomer" data-i18n="f.customer">العميل</label>
-        <input type="text" id="inCustomer" list="customerList" data-i18n-ph="f.customerPh" placeholder="اسم العميل" autocomplete="off">
-        <datalist id="customerList"></datalist>
+        <label for="inWeight" id="lblWeight" data-i18n="f.weight">الوزن</label>
+        <input type="number" id="inWeight" inputmode="decimal" min="0" step="any" placeholder="50" autocomplete="off">
       </div>
     </div>
-    <div class="row two" style="margin-top:8px">
+    <div class="row two" style="margin-top:10px">
       <div>
-        <label for="inBatch" data-i18n="f.batch">رقم الباتش</label>
-        <input type="text" id="inBatch" list="batchList" data-i18n-ph="f.batchPh" placeholder="Batch" autocomplete="off">
-        <datalist id="batchList"></datalist>
+        <label for="inDate" data-i18n="f.date">التاريخ</label>
+        <input type="date" id="inDate">
       </div>
       <div>
-        <label for="inLot" data-i18n="f.lot">رقم اللوت</label>
-        <input type="text" id="inLot" list="lotList" data-i18n-ph="f.lotPh" placeholder="Lot" autocomplete="off">
-        <datalist id="lotList"></datalist>
+        <label for="inTime" data-i18n="f.time">الوقت</label>
+        <input type="time" id="inTime">
       </div>
     </div>
     <div class="msg" id="formMsg"></div>
     <div style="margin-top:10px;display:grid;gap:8px">
-      <button class="btn primary" id="btnQuick" data-i18n="q.add">إضافة</button>
+      <button class="btn primary" id="btnAdd" data-i18n="f.add">إضافة سطر</button>
       <button class="btn ghost" id="btnCancelEdit" data-i18n="btn.cancelEdit" style="display:none">إلغاء التعديل</button>
     </div>
     <details class="qmore" id="qMore">
-      <summary data-i18n="q.options">خيارات: التاريخ والوحدة</summary>
-      <div class="row two" style="margin-top:10px">
-        <div>
-          <label for="inDate" data-i18n="f.date">التاريخ</label>
-          <input type="date" id="inDate" placeholder="2027-01-01">
-        </div>
-        <div>
-          <label for="inU" data-i18n="q.unitIn">وحدة الداخل</label>
-          <select id="inU">
-            <option value="g" data-i18n="unit.g">جم</option>
-            <option value="kg" data-i18n="unit.kg">كجم</option>
-            <option value="t" data-i18n="unit.t">طن</option>
-          </select>
-        </div>
-      </div>
+      <summary data-i18n="f.options2">خيارات: وحدة الوزن</summary>
       <div class="row" style="margin-top:10px">
         <div>
-          <label for="outU" data-i18n="q.unitOut">وحدة الطالع</label>
-          <select id="outU">
+          <label for="inUnit" data-i18n="f.weightUnit">وحدة الوزن</label>
+          <select id="inUnit">
             <option value="g" data-i18n="unit.g">جم</option>
             <option value="kg" data-i18n="unit.kg">كجم</option>
-            <option value="t" data-i18n="unit.t">طن</option>
           </select>
         </div>
       </div>
@@ -251,31 +186,30 @@ html[dir="ltr"] .help{right:14px}
 
   <div class="stats">
     <div class="stat brand">
-      <div class="k" data-i18n="stat.in">إجمالي الداخل</div>
+      <div class="k" data-i18n="stat.in">إجمالي الدخول</div>
       <div class="v" id="statIn">0</div>
-      <div class="u" id="statInAlt" data-i18n="unit.gram">جرام</div>
+      <div class="u" data-i18n="u.cartons">كرتونة</div>
     </div>
     <div class="stat">
-      <div class="k" data-i18n="stat.out">إجمالي الطالع</div>
+      <div class="k" data-i18n="stat.out">إجمالي الخروج</div>
       <div class="v" id="statOut">0</div>
-      <div class="u" id="statOutAlt" data-i18n="unit.gram">جرام</div>
+      <div class="u" data-i18n="u.cartons">كرتونة</div>
+    </div>
+    <div class="stat">
+      <div class="k" data-i18n="stat.kilos">إجمالي الكيلو</div>
+      <div class="v" id="statKilos">0</div>
+      <div class="u" id="statKilosAlt" data-i18n="unit.gram">جرام</div>
     </div>
     <div class="stat loss">
-      <div class="k" data-i18n="stat.loss">إجمالي الفاقد</div>
+      <div class="k" data-i18n="stat.loss">الفاقد</div>
       <div class="v" id="statLoss">0</div>
-      <div class="u" id="statLossAlt" data-i18n="unit.gram">جرام</div>
-    </div>
-    <div class="stat">
-      <div class="k" data-i18n="stat.pct">نسبة الفاقد</div>
-      <div class="v" id="statPct">0%</div>
-      <div class="u" data-i18n="stat.pct.sub">من إجمالي الداخل</div>
+      <div class="u" id="statLossAlt">—</div>
     </div>
   </div>
-  <p class="sub" id="openNote" style="margin:-4px 0 12px;display:none"></p>
 
   <div class="warn">
     <span aria-hidden="true">⚠️</span>
-    <span><b data-i18n="warn.title">البيانات محفوظة على الجهاز ده بس</b><span data-i18n="warn.body">لو مسحت بيانات المتصفح، أو استخدمت وضع التصفح الخاص، أو غيّرت الجهاز، النسخة المحلية تروح. خد «نسخة احتياطية» أو ملف إكسل كل فترة.</span></span>
+    <span><b data-i18n="warn.title">البيانات محفوظة على الجهاز ده بس</b><span data-i18n="warn.body">لو مسحت بيانات المتصفح، أو غيّرت الجهاز، النسخة المحلية تروح. خد نسخة احتياطية أو ملف إكسل كل فترة.</span></span>
   </div>
 
   <div class="card">
@@ -283,39 +217,21 @@ html[dir="ltr"] .help{right:14px}
       <summary><span data-i18n="filter.title">فلترة وبحث</span> <span id="filterBadge" style="color:var(--brand);font-weight:700"></span></summary>
       <div class="row" style="margin-top:10px">
         <div>
-          <label for="fSearch" data-i18n="filter.search">بحث (منتج، عميل، باتش، لوت)</label>
-          <input type="search" id="fSearch" data-i18n-ph="filter.searchPh" placeholder="اكتب أي حاجة…" autocomplete="off">
+          <label for="fSearch" data-i18n="filter.search">بحث</label>
+          <input type="search" id="fSearch" data-i18n-ph="filter.searchPh" placeholder="صنف، عميل، BN…" autocomplete="off">
         </div>
       </div>
       <div class="row two" style="margin-top:8px">
-        <div>
-          <label for="fFrom" data-i18n="filter.from">من تاريخ</label>
-          <input type="date" id="fFrom" placeholder="2027-01-01">
-        </div>
-        <div>
-          <label for="fTo" data-i18n="filter.to">إلى تاريخ</label>
-          <input type="date" id="fTo" placeholder="2027-01-01">
-        </div>
+        <div><label for="fFrom" data-i18n="filter.from">من تاريخ</label><input type="date" id="fFrom"></div>
+        <div><label for="fFromT" data-i18n="filter.fromTime">من وقت</label><input type="time" id="fFromT"></div>
       </div>
       <div class="row two" style="margin-top:8px">
-        <div>
-          <label for="fProduct" data-i18n="f.product">المنتج</label>
-          <select id="fProduct"><option value="" data-i18n="filter.all">الكل</option></select>
-        </div>
-        <div>
-          <label for="fCustomer" data-i18n="f.customer">العميل</label>
-          <select id="fCustomer"><option value="" data-i18n="filter.all">الكل</option></select>
-        </div>
+        <div><label for="fTo" data-i18n="filter.to">إلى تاريخ</label><input type="date" id="fTo"></div>
+        <div><label for="fToT" data-i18n="filter.toTime">إلى وقت</label><input type="time" id="fToT"></div>
       </div>
       <div class="row two" style="margin-top:8px">
-        <div>
-          <label for="fBatch" data-i18n="f.batch">رقم الباتش</label>
-          <select id="fBatch"><option value="" data-i18n="filter.all">الكل</option></select>
-        </div>
-        <div>
-          <label for="fLot" data-i18n="f.lot">رقم اللوت</label>
-          <select id="fLot"><option value="" data-i18n="filter.all">الكل</option></select>
-        </div>
+        <div><label for="fItem" data-i18n="f.item">العميل / الصنف</label><select id="fItem"><option value="" data-i18n="filter.all">الكل</option></select></div>
+        <div><label for="fBn" data-i18n="f.bn">BN</label><select id="fBn"><option value="" data-i18n="filter.all">الكل</option></select></div>
       </div>
       <button class="btn ghost" id="btnClearFilter" data-i18n="filter.clear" style="margin-top:10px">مسح الفلتر</button>
     </details>
@@ -323,7 +239,7 @@ html[dir="ltr"] .help{right:14px}
 
   <div class="card">
     <div class="toolbar">
-      <h2 style="margin:0"><span data-i18n="list.title">السجلات</span> <span class="count" id="listCount"></span></h2>
+      <h2 style="margin:0"><span data-i18n="list.title">السطور</span> <span class="count" id="listCount"></span></h2>
       <select id="sortSel" style="width:auto;font-size:13.5px;padding:8px 28px 8px 10px;border-radius:10px">
         <option value="date_desc" data-i18n="sort.new">الأحدث أولًا</option>
         <option value="date_asc" data-i18n="sort.old">الأقدم أولًا</option>
@@ -336,7 +252,7 @@ html[dir="ltr"] .help{right:14px}
 
   <div class="card">
     <h2 data-i18n="exp.title">التصدير والاستيراد</h2>
-    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px" data-i18n="exp.note">الإكسل فيه شيت تفصيلي بكل قراءة وشيت ملخص لكل تشغيلة. والاستيراد بيقبل ملف إكسل أو CSV أو نسخة JSON.</p>
+    <p style="font-size:12.5px;color:var(--muted);margin:0 0 10px" data-i18n="exp.note">الإكسل بنفس ترتيب أعمدة الورقة + شيت ملخص. والاستيراد بيقبل إكسل أو CSV أو نسخة JSON.</p>
     <div class="grid2">
       <button class="btn primary" id="btnXlsx" data-i18n="exp.xlsx">تنزيل إكسل</button>
       <button class="btn ghost" id="btnCsv" data-i18n="exp.csv">تنزيل CSV</button>
@@ -346,6 +262,10 @@ html[dir="ltr"] .help{right:14px}
     </div>
     <input type="file" id="fileImport" class="sr" accept=".xlsx,.csv,.json,application/json,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
     <div class="impmsg" id="impMsg"></div>
+    <div id="legacyBox" style="display:none;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px">
+      <p style="font-size:12.5px;color:var(--muted);margin:0 0 8px" id="legacyText"></p>
+      <button class="btn ghost" id="btnLegacy" data-i18n="legacy.dl">تنزيل بيانات النسخة القديمة (CSV)</button>
+    </div>
     <div class="status" style="margin-top:10px"><span class="dot"></span><span id="storeStatus" data-i18n="status.ready">جاهز</span></div>
     <div class="status" id="backupLine" style="color:#7a5200"></div>
   </div>
@@ -356,11 +276,7 @@ html[dir="ltr"] .help{right:14px}
 <button class="help" id="btnHelp" aria-label="?" data-i18n-aria="tour.help">?</button>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true">
-  <div class="sheet">
-    <h3 id="mTitle"></h3>
-    <p id="mBody"></p>
-    <div class="btns" id="mBtns"></div>
-  </div>
+  <div class="sheet"><h3 id="mTitle"></h3><p id="mBody"></p><div class="btns" id="mBtns"></div></div>
 </div>
 
 <div class="tour" id="tour" role="dialog" aria-modal="true">
@@ -369,709 +285,475 @@ html[dir="ltr"] .help{right:14px}
     <div class="tourstep" id="tourStep"></div>
     <h3 id="tourTitle"></h3>
     <p id="tourBody"></p>
-    <div class="tourbtns">
-      <button class="btn ghost" id="tourPrev"></button>
-      <button class="btn primary" id="tourNext"></button>
-    </div>
+    <div class="tourbtns"><button class="btn ghost" id="tourPrev"></button><button class="btn primary" id="tourNext"></button></div>
     <button class="tourclose" id="tourSkip"></button>
   </div>
 </div>
 <script>
 (function(){
 'use strict';
-var KEY='hasr_runs_v2', OLDKEY='hasr_lost_v1', DBNAME='hasr_db', STORE='kv', BKEY='hasr_last_backup', LKEY='hasr_lang';
-var runs=[], editingRun=null, editingRead=null, sortMode='date_desc', focusRun=null, LANG='ar';
-var filt={from:'',to:'',product:'',customer:'',batch:'',lot:'',q:''};
+var KEY='hasr_sheet_v3', OLDKEYS=['hasr_runs_v2','hasr_lost_v1'], DBNAME='hasr_db', STORE='kv', BKEY='hasr_last_backup', LKEY='hasr_lang', LEGKEY='hasr_legacy_v2';
+var recs=[], editing=null, sortMode='date_desc', focusId=null, LANG='ar';
+var filt={from:'',to:'',item:'',bn:'',q:''};
 function $(id){return document.getElementById(id)}
 function uid(){return 'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
 function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
 function numSpan(t){ return '<span class="num">'+t+'</span>' }
+function extend(o){ for(var i=1;i<arguments.length;i++){ var s=arguments[i]; for(var k in s) if(Object.prototype.hasOwnProperty.call(s,k)) o[k]=s[k] } return o }
 
 /* ===== i18n ===== */
 var STR={
  ar:{
   'app.title':'حساب الفاقد',
-  'app.sub':'اكتب الداخل والطالع، واضغط إضافة. البرنامج يحسب الفاقد ونسبته ويحفظ كل حاجة على جهازك.',
+  'app.sub':'سطر لكل عميل/صنف و BN، والعدّادات بتزوّدها بضغطة — والكراتين والكيلو والفاقد بيتحسبوا لوحدهم.',
   'warn.title':'البيانات محفوظة على الجهاز ده بس',
-  'warn.body':'لو مسحت بيانات المتصفح، أو استخدمت وضع التصفح الخاص، أو غيّرت الجهاز، النسخة المحلية تروح. خد «نسخة احتياطية» أو ملف إكسل كل فترة.',
-  'stat.in':'إجمالي الداخل','stat.out':'إجمالي الطالع','stat.loss':'إجمالي الفاقد','stat.pct':'نسبة الفاقد','stat.pct.sub':'من إجمالي الداخل',
-  'unit.g':'جم','unit.kg':'كجم','unit.t':'طن','unit.gram':'جرام',
-  'q.title':'سجّل وزن','q.in':'الداخل','q.out':'الطالع','q.add':'إضافة',
-  'q.options':'خيارات: التاريخ والوحدة','q.unitIn':'وحدة الداخل','q.unitOut':'وحدة الطالع',
-  'q.previewEmpty':'اكتب الوزن الداخل والطالع','q.preview':'الفاقد <b>{l}</b> · النسبة <b>{p}%</b>',
-  'q.bad':'الطالع أكبر من الداخل — راجع الأرقام','q.added':'اتضافت وحُفظت.',
-  'q.addRead':'+ إضافة قراءة تانية للتشغيلة','q.hideRead':'إخفاء إضافة القراءة',
-  'q.editMulti':'التشغيلة دي فيها أكتر من قراءة — بتعدّل الداخل والتاريخ والمنتج بس.',
-  'tour.help':'شرح البرنامج','tour.next':'التالي','tour.prev':'السابق','tour.skip':'تخطي الشرح','tour.done':'يلا نبدأ',
-  'tour.step':'خطوة {n} من {m}',
-  'tour.1.t':'١) اكتب وزن الداخل','tour.1.b':'أول خانة: وزن اللي داخل على الخط (مثال ٩٠٠ جم).',
-  'tour.2.t':'٢) اكتب وزن الطالع','tour.2.b':'تاني خانة: اللي طلع بعد التصنيع. اضغط «إضافة» — وتقدر تسجّل كذا مرة على مدار اليوم.',
-  'tour.3.t':'٣) شوف الفاقد والنسبة','tour.3.b':'الفاقد والنسبة بيتحسبوا لوحدهم مع كل سطر، والإجماليات فوق بتتجمع على كل السجلات.',
-  'tour.4.t':'٤) صدّر إكسل','tour.4.b':'زرار «تنزيل إكسل» بيطلع ملف فيه شيت تفصيلي وشيت ملخص يفتح على أي جهاز.',
-  'tour.5.t':'٥) خد نسخة احتياطية','tour.5.b':'زرار «نسخة احتياطية» بيحفظ ملف JSON تنقله لجهاز تاني بـ«استيراد». اعملها كل فترة — البيانات على الجهاز بس.',
-  'form.new':'تشغيلة جديدة','form.edit':'تعديل التشغيلة',
-  'f.date':'التاريخ','f.product':'المنتج','f.optional':'(اختياري)','f.productPh':'فراولة، مانجا…',
-  'f.customer':'العميل','f.customerPh':'اسم العميل','f.batch':'رقم الباتش','f.batchPh':'Batch','f.lot':'رقم اللوت','f.lotPh':'Lot',
-  'filter.search':'بحث','filter.searchPh':'منتج، عميل، باتش، لوت…',
-  'f.inWeight':'الوزن الداخل','f.inUnit':'وحدة الوزن الداخل',
-  'btn.start':'بدء التشغيلة','btn.saveEdit':'حفظ التعديل','btn.cancelEdit':'إلغاء التعديل',
-  'filter.title':'فلترة','filter.from':'من تاريخ','filter.to':'إلى تاريخ','filter.all':'الكل','filter.clear':'مسح الفلتر',
-  'list.title':'السجلات','sort.new':'الأحدث أولًا','sort.old':'الأقدم أولًا','sort.loss':'أكبر فاقد','sort.pct':'أعلى نسبة فاقد',
-  'list.empty':'لسه مفيش تشغيلات. ابدأ بأول تشغيلة من فوق.',
-  'list.noMatch':'مفيش تشغيلات مطابقة للفلتر.',
-  'list.more':'بيتم عرض أول {n} تشغيلة من {m}. ضيّق الفلتر بالتاريخ عشان تشوف الباقي — الإجماليات والتصدير شاملين الكل.',
+  'warn.body':'لو مسحت بيانات المتصفح، أو غيّرت الجهاز، النسخة المحلية تروح. خد نسخة احتياطية أو ملف إكسل كل فترة.',
+  'f.new':'سطر جديد','f.edit':'تعديل السطر','f.item':'العميل / الصنف','f.itemPh':'بسلة سادة «البستان»',
+  'f.bn':'BN','f.bnPh':'004','f.weight':'الوزن','f.weightUnit':'وحدة الوزن','f.date':'التاريخ','f.time':'الوقت',
+  'f.options':'خيارات','f.options2':'خيارات: وحدة الوزن','f.add':'إضافة سطر',
+  'btn.edit':'تعديل','btn.saveEdit':'حفظ التعديل','btn.cancelEdit':'إلغاء التعديل','btn.delete':'حذف','btn.cancel':'إلغاء',
+  'stat.in':'إجمالي الدخول','stat.out':'إجمالي الخروج','stat.kilos':'إجمالي الكيلو','stat.loss':'الفاقد',
+  'u.cartons':'كرتونة','unit.g':'جم','unit.kg':'كجم','unit.t':'طن','unit.gram':'جرام',
+  'c.in':'دخول','c.out':'خروج','c.short':'عجز','c.sort':'فرز',
+  'row.cartons':'كراتين','row.kilos':'كيلو','row.loss':'الفاقد',
+  'row.losstxt':'{c} كرتونة = {k}','row.pct':'{p}%',
+  'list.title':'السطور','sort.new':'الأحدث أولًا','sort.old':'الأقدم أولًا','sort.loss':'أكبر فاقد','sort.pct':'أعلى نسبة فاقد',
+  'list.empty':'لسه مفيش سطور. ابدأ بسطر جديد من فوق.','list.noMatch':'مفيش سطور مطابقة للفلتر.',
+  'list.more':'بيتم عرض أول {n} سطر من {m}. ضيّق الفلتر عشان تشوف الباقي — الإجماليات والتصدير شاملين الكل.',
   'list.count':'({n} من {m})','list.countOnly':'({n})',
-  'open.note':'فيه {n} {rw} لسه بدون قراءات — مش محسوبة في الإجماليات.',
-  'run.in':'داخل','run.out':'الخارج','run.loss':'الفاقد',
-  'run.noReads':'لسه مفيش قراءات — سجّل أول وزن خارج من تحت.',
-  'run.alt':'{o} خارج · {l} فاقد',
-  'th.when':'التاريخ / الوقت','th.out':'الخارج','th.cum':'التراكمي (جم)','th.pct':'النسبة',
-  'read.weightPh':'الوزن الخارج','read.unit':'وحدة الوزن الخارج','read.date':'تاريخ القراءة','read.time':'وقت القراءة',
-  'read.add':'إضافة قراءة','read.save':'حفظ التعديل','read.tip':'اضغط لتعديل القراءة',
-  'pv.empty':'الوزن الخارج بالوحدة اللي تختارها','pv.edit':'تعديل قراءة — اكتب الوزن',
-  'pv.result':'هيطلع: الخارج <b>{o} جم</b> · الفاقد <b>{l} جم</b> · النسبة <b>{p}%</b>',
-  'pv.bad':'الخارج أكبر من الداخل — راجع الأرقام ({o} جم مقابل {i} جم)',
-  'exp.title':'التصدير والاستيراد',
-  'exp.note':'الإكسل فيه شيت تفصيلي بكل قراءة وشيت ملخص لكل تشغيلة. والاستيراد بيقبل ملف إكسل أو CSV أو نسخة JSON.',
-  'exp.xlsx':'تنزيل إكسل','exp.csv':'تنزيل CSV','exp.json':'نسخة احتياطية','exp.import':'استيراد نسخة',
+  'filter.title':'فلترة وبحث','filter.search':'بحث','filter.searchPh':'صنف، عميل، BN…','filter.from':'من تاريخ','filter.to':'إلى تاريخ','filter.fromTime':'من وقت','filter.toTime':'إلى وقت','filter.all':'الكل','filter.clear':'مسح الفلتر',
+  'exp.title':'التصدير والاستيراد','exp.note':'الإكسل بنفس ترتيب أعمدة الورقة + شيت ملخص. والاستيراد بيقبل إكسل أو CSV أو نسخة JSON.',
+  'exp.xlsx':'تنزيل إكسل','exp.csv':'تنزيل CSV','exp.json':'نسخة احتياطية',
   'imp.json':'استيراد نسخة JSON','imp.xlsx':'استيراد من إكسل / CSV','imp.reading':'بيقرا الملف…',
-  'exp.backup':'آخر نسخة احتياطية: {d}','exp.backupDays':' (من {n} يوم)','exp.backupToday':' (النهاردة)',
-  'exp.noBackup':'لسه ماخدتش نسخة احتياطية — خد واحدة دلوقتي.',
-  'status.ready':'جاهز','status.saving':'بيتحفظ…','status.saved':'محفوظ على الجهاز ✓','status.fallback':'محفوظ في ذاكرة المتصفح (وضع احتياطي)',
-  'foot':'بياناتك مش بتطلع من جهازك ومفيش أي سيرفر. الشغل بيشتغل أوفلاين تمامًا.',
-  'msg.badDate':'اختار تاريخ صحيح.','msg.inRequired':'اكتب الوزن الداخل (أكبر من صفر).',
-  'msg.inLtReadings':'الخارج المسجّل ({o} جم) أكبر من الوزن الداخل الجديد — عدّل القراءات الأول.',
-  'msg.runUpdated':'اتعدّلت التشغيلة وحُفظت.','msg.runStarted':'اتبدأت التشغيلة — سجّل أول وزن خارج من الكارت.',
-  'msg.readBad':'اكتب وزن خارج صحيح (صفر أو أكثر).','msg.outGtIn':'الخارج أكبر من الداخل — راجع الأرقام.',
-  'msg.readUpdated':'اتعدّلت القراءة.','msg.readAdded':'اتسجلت القراءة.',
-  'msg.nothingToExport':'مفيش تشغيلات للتصدير بالفلتر الحالي.','msg.noData':'مفيش بيانات تتحفظ.',
-  'msg.badFile':'الملف مش مقروء أو مش من البرنامج. جرّب ملف إكسل/CSV اللي البرنامج بيصدّره، أو نسخة JSON.',
-  'msg.noValid':'مفيش صفوف صالحة في الملف.','msg.imported':'اتعمل استيراد {n} {rw} و {r} {dw}.',
-  'msg.zipUnsupported':'الملف مضغوط بطريقة مش مدعومة في المتصفح ده. افتحه في إكسل واحفظه من جديد، أو استخدم نسخة JSON.',
-  'del.run.title':'حذف التشغيلة؟','del.run.body':'هتتشال {date}{product} مع {n} قراءة خارج. مفيش رجوع بعد الحذف.',
-  'del.read.title':'حذف القراءة؟','del.read.body':'قراءة {w} ({when}) هتتشال، والتراكمي هيتحسب من جديد.',
-  'btn.delete':'حذف','btn.cancel':'إلغاء',
-  'imp.title':'لقيت {n} {rw} و {r} {dw}','imp.body':'تحب تضيفهم للبيانات الحالية، ولا تستبدل كل اللي عندك؟',
+  'imp.title':'لقيت {n} سطر','imp.body':'تحب تضيفهم للبيانات الحالية، ولا تستبدل كل اللي عندك؟',
   'imp.merge':'إضافة للبيانات الحالية','imp.replace':'استبدال كل البيانات',
-  'xl.detailed':'تفصيلي','xl.summary':'ملخص','xl.total':'الإجمالي','xl.noReads':'بدون قراءات — مش محسوبة في الإجمالي',
-  'xl.h.date':'التاريخ','xl.h.product':'المنتج','xl.h.customer':'العميل','xl.h.batch':'رقم الباتش','xl.h.lot':'رقم اللوت','xl.h.in':'الوزن الداخل','xl.h.inUnit':'وحدة الداخل',
-  'xl.h.when':'تاريخ ووقت القراءة','xl.h.out':'الوزن الخارج','xl.h.outUnit':'وحدة الخارج',
-  'xl.h.cum':'الخارج التراكمي (جم)','xl.h.cumLoss':'الفاقد التراكمي (جم)','xl.h.pct':'النسبة %',
-  'xl.h.totalOut':'إجمالي الخارج (جم)','xl.h.loss':'الفاقد (جم)','xl.h.count':'عدد القراءات','xl.h.note':'ملاحظة',
-  'file.xlsx':'حساب الفاقد - {d}.xlsx','file.csv':'حساب الفاقد - {d}.csv','file.json':'نسخة احتياطية - حساب الفاقد - {d}.json'
+  'msg.badDate':'اختار تاريخ صحيح.','msg.itemReq':'اكتب اسم العميل / الصنف.','msg.weightReq':'اكتب وزن الوحدة (أكبر من صفر).',
+  'msg.exported':'اتنزّل ملف فيه {n} سطر.','msg.added':'اتضاف وحُفظ.','msg.updated':'اتعدّل وحُفظ.','msg.nothingToExport':'مفيش سطور للتصدير بالفلتر الحالي.',
+  'msg.noData':'مفيش بيانات تتحفظ.','msg.badFile':'الملف مش مقروء أو مش من البرنامج. جرّب ملف إكسل/CSV اللي البرنامج بيصدّره، أو نسخة JSON.',
+  'msg.noValid':'مفيش صفوف صالحة في الملف.','msg.imported':'اتعمل استيراد {n} سطر.',
+  'msg.zipUnsupported':'الملف مضغوط بطريقة مش مدعومة في المتصفح ده. افتحه في إكسل واحفظه من جديد، أو استخدم نسخة JSON.',
+  'del.title':'حذف السطر؟','del.body':'سطر {item}{bn} هيتشال بكل عدّاداته. مفيش رجوع بعد الحذف.',
+  'status.ready':'جاهز','status.saving':'بيتحفظ…','status.saved':'محفوظ على الجهاز ✓','status.fallback':'محفوظ في ذاكرة المتصفح (وضع احتياطي)',
+  'exp.backup':'آخر نسخة احتياطية: {d}','exp.backupDays':' (من {n} يوم)','exp.backupToday':' (النهاردة)','exp.noBackup':'لسه ماخدتش نسخة احتياطية — خد واحدة دلوقتي.',
+  'legacy.dl':'تنزيل بيانات النسخة القديمة (CSV)','legacy.text':'عندك {n} سجل من النسخة القديمة (نظام الأوزان) — محفوظين ومش ظاهرين في الجدول الجديد. نزّلهم CSV لو محتاجهم.',
+  'xl.sheet1':'الورقة','xl.sheet2':'ملخص','xl.total':'الإجمالي',
+  'xl.h.item':'العميل / الصنف','xl.h.bn':'BN','xl.h.weight':'الوزن','xl.h.in':'الدخول','xl.h.out':'الخروج','xl.h.short':'العجز','xl.h.sort':'الفرز',
+  'xl.h.cartons':'الكراتين','xl.h.kilos':'الكيلو','xl.h.loss':'الفاقد','xl.h.pct':'نسبة الفاقد %','xl.h.date':'التاريخ','xl.h.time':'الوقت','xl.h.count':'عدد السطور',
+  'file.xlsx':'حساب الفاقد - {d}.xlsx','file.csv':'حساب الفاقد - {d}.csv','file.json':'نسخة احتياطية - حساب الفاقد - {d}.json','file.legacy':'بيانات النسخة القديمة - {d}.csv',
+  'foot':'بياناتك مش بتطلع من جهازك ومفيش أي سيرفر. الشغل بيشتغل أوفلاين تمامًا.',
+  'tour.help':'شرح البرنامج','tour.next':'التالي','tour.prev':'السابق','tour.skip':'تخطي الشرح','tour.done':'يلا نبدأ','tour.step':'خطوة {n} من {m}',
+  'tour.1.t':'١) اكتب العميل / الصنف و BN','tour.1.b':'زي الورقة: سطر واحد لكل عميل/صنف ورقم BN.',
+  'tour.2.t':'٢) اكتب وزن الوحدة','tour.2.b':'الوزن الثابت للكرتونة (مثال ٥٠ جم) — بيتكتب مرة واحدة وبيتحسب منه الكيلو. والتاريخ والوقت بيتسجلوا لوحدهم وتقدر تغيّرهم.',
+  'tour.3.t':'٣) زوّد العدّادات','tour.3.b':'دخول / خروج / عجز / فرز — كل ضغطة على + أو − بتزوّد أو تنقّص، وكل عدّاد بيورّي الكيلو بتاعه.',
+  'tour.4.t':'٤) شوف الكراتين والكيلو والفاقد','tour.4.b':'الكراتين = مجموع العدّادات، والكيلو = الكراتين × الوزن، والفاقد = (الدخول − الخروج).',
+  'tour.5.t':'٥) صدّر إكسل وخد نسخة','tour.5.b':'الإكسل بنفس ترتيب أعمدة الورقة، والنسخة الاحتياطية بتنقل بياناتك لجهاز تاني.'
  },
  en:{
   'app.title':'Loss Calculator',
-  'app.sub':'Type the input and the output, tap Add. The app works out the loss and its percentage and keeps everything on your device.',
+  'app.sub':'One line per item/customer and BN. Tap the counters as you go — cartons, kilos and loss are worked out for you.',
   'warn.title':'Data is saved on this device only',
-  'warn.body':'If you clear browser data, use private mode, or switch devices, the local copy is gone. Take a JSON backup or an Excel file now and then.',
-  'stat.in':'Total input','stat.out':'Total output','stat.loss':'Total loss','stat.pct':'Loss %','stat.pct.sub':'of total input',
-  'unit.g':'g','unit.kg':'kg','unit.t':'t','unit.gram':'grams',
-  'q.title':'Add a weight','q.in':'Input','q.out':'Output','q.add':'Add',
-  'q.options':'Options: date and unit','q.unitIn':'Input unit','q.unitOut':'Output unit',
-  'q.previewEmpty':'Type the input and the output weight','q.preview':'Loss <b>{l}</b> · <b>{p}%</b>',
-  'q.bad':'Output is more than input — check the numbers','q.added':'Added and saved.',
-  'q.addRead':'+ Add another reading to this run','q.hideRead':'Hide the reading form',
-  'q.editMulti':'This run has more than one reading — you can edit the input, date and product only.',
-  'tour.help':'How this app works','tour.next':'Next','tour.prev':'Back','tour.skip':'Skip','tour.done':'Let\'s start',
-  'tour.step':'Step {n} of {m}',
-  'tour.1.t':'1) Enter the input weight','tour.1.b':'First field: the weight going into the line (e.g. 900 g).',
-  'tour.2.t':'2) Enter the output weight','tour.2.b':'Second field: what came out. Tap Add — you can log as many times a day as you need.',
-  'tour.3.t':'3) See the loss and the %','tour.3.b':'Loss and loss % are worked out for every line, and the totals above add up all records.',
-  'tour.4.t':'4) Export to Excel','tour.4.b':'The Excel button gives you a detailed sheet and a summary sheet that open anywhere.',
-  'tour.5.t':'5) Take a backup','tour.5.b':'The backup button saves a JSON file you can move to another device with Import. Do it now and then — data lives on this device only.',
-  'form.new':'New run','form.edit':'Edit run',
-  'f.date':'Date','f.product':'Product','f.optional':'(optional)','f.productPh':'strawberry, mango…',
-  'f.customer':'Customer','f.customerPh':'Customer name','f.batch':'Batch no.','f.batchPh':'Batch','f.lot':'Lot no.','f.lotPh':'Lot',
-  'filter.search':'Search','filter.searchPh':'product, customer, batch, lot…',
-  'f.inWeight':'Input weight','f.inUnit':'Input weight unit',
-  'btn.start':'Start run','btn.saveEdit':'Save changes','btn.cancelEdit':'Cancel edit',
-  'filter.title':'Filter','filter.from':'From date','filter.to':'To date','filter.all':'All','filter.clear':'Clear filter',
-  'list.title':'Records','sort.new':'Newest first','sort.old':'Oldest first','sort.loss':'Largest loss','sort.pct':'Highest loss %',
-  'list.empty':'No runs yet. Start the first one above.',
-  'list.noMatch':'No runs match the filter.',
-  'list.more':'Showing the first {n} of {m} runs. Narrow the date filter to see the rest — totals and export cover everything.',
+  'warn.body':'If you clear browser data or switch devices, the local copy is gone. Take a backup or an Excel file now and then.',
+  'f.new':'New line','f.edit':'Edit line','f.item':'Customer / item','f.itemPh':'Green peas “Al-Bustan”',
+  'f.bn':'BN','f.bnPh':'004','f.weight':'Weight','f.weightUnit':'Weight unit','f.date':'Date','f.time':'Time',
+  'f.options':'Options','f.options2':'Options: weight unit','f.add':'Add line',
+  'btn.edit':'Edit','btn.saveEdit':'Save changes','btn.cancelEdit':'Cancel edit','btn.delete':'Delete','btn.cancel':'Cancel',
+  'stat.in':'Total in','stat.out':'Total out','stat.kilos':'Total kilos','stat.loss':'Loss',
+  'u.cartons':'cartons','unit.g':'g','unit.kg':'kg','unit.t':'t','unit.gram':'grams',
+  'c.in':'In','c.out':'Out','c.short':'Short','c.sort':'Sorted',
+  'row.cartons':'Cartons','row.kilos':'Kilos','row.loss':'Loss',
+  'row.losstxt':'{c} cartons = {k}','row.pct':'{p}%',
+  'list.title':'Lines','sort.new':'Newest first','sort.old':'Oldest first','sort.loss':'Largest loss','sort.pct':'Highest loss %',
+  'list.empty':'No lines yet. Add the first one above.','list.noMatch':'No lines match the filter.',
+  'list.more':'Showing the first {n} of {m} lines. Narrow the filter to see the rest — totals and export cover everything.',
   'list.count':'({n} of {m})','list.countOnly':'({n})',
-  'open.note':'{n} {rw} with no readings — excluded from the totals.',
-  'run.in':'In','run.out':'Out','run.loss':'Loss',
-  'run.noReads':'No readings yet — log the first output weight below.',
-  'run.alt':'{o} out · {l} loss',
-  'th.when':'Date / time','th.out':'Out','th.cum':'Cumulative (g)','th.pct':'%',
-  'read.weightPh':'Output weight','read.unit':'Output weight unit','read.date':'Reading date','read.time':'Reading time',
-  'read.add':'Add reading','read.save':'Save','read.tip':'Tap to edit this reading',
-  'pv.empty':'Output weight in the unit you pick','pv.edit':'Editing a reading — enter the weight',
-  'pv.result':'Will be: output <b>{o} g</b> · loss <b>{l} g</b> · <b>{p}%</b>',
-  'pv.bad':'Output is more than input — check the numbers ({o} g vs {i} g)',
-  'exp.title':'Export & import',
-  'exp.note':'The Excel file has a detailed sheet with every reading and a summary sheet per run. Import accepts an Excel/CSV file or a JSON backup.',
-  'exp.xlsx':'Download Excel','exp.csv':'Download CSV','exp.json':'Backup','exp.import':'Restore backup',
+  'filter.title':'Filter & search','filter.search':'Search','filter.searchPh':'item, customer, BN…','filter.from':'From date','filter.to':'To date','filter.fromTime':'From time','filter.toTime':'To time','filter.all':'All','filter.clear':'Clear filter',
+  'exp.title':'Export & import','exp.note':'Excel follows the paper’s column order, plus a summary sheet. Import accepts Excel, CSV or a JSON backup.',
+  'exp.xlsx':'Download Excel','exp.csv':'Download CSV','exp.json':'Backup',
   'imp.json':'Import JSON backup','imp.xlsx':'Import from Excel / CSV','imp.reading':'Reading the file…',
-  'exp.backup':'Last backup: {d}','exp.backupDays':' ({n} days ago)','exp.backupToday':' (today)',
-  'exp.noBackup':'No backup yet — take one now.',
-  'status.ready':'Ready','status.saving':'Saving…','status.saved':'Saved on this device ✓','status.fallback':'Saved in browser storage (fallback)',
-  'foot':'Your data never leaves your device and there is no server. Everything works fully offline.',
-  'msg.badDate':'Pick a valid date.','msg.inRequired':'Enter the input weight (greater than zero).',
-  'msg.inLtReadings':'Recorded output ({o} g) is more than the new input weight — adjust the readings first.',
-  'msg.runUpdated':'Run updated and saved.','msg.runStarted':'Run started — log the first output weight in its card.',
-  'msg.readBad':'Enter a valid output weight (zero or more).','msg.outGtIn':'Output is more than input — check the numbers.',
-  'msg.readUpdated':'Reading updated.','msg.readAdded':'Reading saved.',
-  'msg.nothingToExport':'No runs to export with the current filter.','msg.noData':'Nothing to back up.',
-  'msg.badFile':'This file could not be read, or it is not from this app. Try an Excel/CSV file this app exported, or a JSON backup.',
-  'msg.noValid':'No usable rows found in the file.','msg.imported':'Imported {n} {rw} and {r} {dw}.',
-  'msg.zipUnsupported':'This file is compressed in a way this browser cannot unpack. Re-save it from Excel, or use a JSON backup.',
-  'del.run.title':'Delete this run?','del.run.body':'{date}{product} and its {n} output reading(s) will be removed. This cannot be undone.',
-  'del.read.title':'Delete this reading?','del.read.body':'The reading {w} ({when}) will be removed and the cumulative totals recalculated.',
-  'btn.delete':'Delete','btn.cancel':'Cancel',
-  'imp.title':'Found {n} {rw} and {r} {dw}','imp.body':'Add them to your current data, or replace everything?',
+  'imp.title':'Found {n} line(s)','imp.body':'Add them to your current data, or replace everything?',
   'imp.merge':'Add to current data','imp.replace':'Replace all data',
-  'xl.detailed':'Detailed','xl.summary':'Summary','xl.total':'Total','xl.noReads':'No readings — excluded from totals',
-  'xl.h.date':'Date','xl.h.product':'Product','xl.h.customer':'Customer','xl.h.batch':'Batch no.','xl.h.lot':'Lot no.','xl.h.in':'Input weight','xl.h.inUnit':'Input unit',
-  'xl.h.when':'Reading date & time','xl.h.out':'Output weight','xl.h.outUnit':'Output unit',
-  'xl.h.cum':'Cumulative output (g)','xl.h.cumLoss':'Cumulative loss (g)','xl.h.pct':'Loss %',
-  'xl.h.totalOut':'Total output (g)','xl.h.loss':'Loss (g)','xl.h.count':'Readings','xl.h.note':'Note',
-  'file.xlsx':'loss-calculator-{d}.xlsx','file.csv':'loss-calculator-{d}.csv','file.json':'backup-loss-calculator-{d}.json'
+  'msg.badDate':'Pick a valid date.','msg.itemReq':'Enter the customer / item name.','msg.weightReq':'Enter the unit weight (greater than zero).',
+  'msg.exported':'Downloaded a file with {n} line(s).','msg.added':'Added and saved.','msg.updated':'Updated and saved.','msg.nothingToExport':'No lines to export with the current filter.',
+  'msg.noData':'Nothing to back up.','msg.badFile':'This file could not be read, or it is not from this app. Try an Excel/CSV file this app exported, or a JSON backup.',
+  'msg.noValid':'No usable rows found in the file.','msg.imported':'Imported {n} line(s).',
+  'msg.zipUnsupported':'This file is compressed in a way this browser cannot unpack. Re-save it from Excel, or use a JSON backup.',
+  'del.title':'Delete this line?','del.body':'{item}{bn} and all its counters will be removed. This cannot be undone.',
+  'status.ready':'Ready','status.saving':'Saving…','status.saved':'Saved on this device ✓','status.fallback':'Saved in browser storage (fallback)',
+  'exp.backup':'Last backup: {d}','exp.backupDays':' ({n} days ago)','exp.backupToday':' (today)','exp.noBackup':'No backup yet — take one now.',
+  'legacy.dl':'Download the old-version data (CSV)','legacy.text':'You have {n} record(s) from the previous version (weights system). They are kept but not shown in the new table — download them as CSV if you need them.',
+  'xl.sheet1':'Sheet','xl.sheet2':'Summary','xl.total':'Total',
+  'xl.h.item':'Customer / item','xl.h.bn':'BN','xl.h.weight':'Weight','xl.h.in':'In','xl.h.out':'Out','xl.h.short':'Short','xl.h.sort':'Sorted',
+  'xl.h.cartons':'Cartons','xl.h.kilos':'Kilos','xl.h.loss':'Loss','xl.h.pct':'Loss %','xl.h.date':'Date','xl.h.time':'Time','xl.h.count':'Lines',
+  'file.xlsx':'loss-calculator-{d}.xlsx','file.csv':'loss-calculator-{d}.csv','file.json':'backup-loss-calculator-{d}.json','file.legacy':'old-data-{d}.csv',
+  'foot':'Your data never leaves your device and there is no server. Everything works fully offline.',
+  'tour.help':'How this app works','tour.next':'Next','tour.prev':'Back','tour.skip':'Skip','tour.done':'Let\'s start','tour.step':'Step {n} of {m}',
+  'tour.1.t':'1) Enter the customer / item and BN','tour.1.b':'Like the paper: one line per item/customer and BN number.',
+  'tour.2.t':'2) Enter the unit weight','tour.2.b':'The fixed weight of one carton (e.g. 50 g) — entered once, and every kilo is worked out from it. Date and time fill in on their own and you can change them.',
+  'tour.3.t':'3) Tap the counters','tour.3.b':'In / Out / Short / Sorted — each tap of + or − adds or removes one, and every counter shows its own kilos.',
+  'tour.4.t':'4) See cartons, kilos and loss','tour.4.b':'Cartons = the four counters added up. Kilos = cartons × weight. Loss = (In − Out).',
+  'tour.5.t':'5) Export and back up','tour.5.b':'Excel follows the paper’s column order, and the backup file moves your data to another device.'
  }
 };
 function t(k,vars){ var d=STR[LANG]||STR.ar; var s=(d[k]!=null?d[k]:(STR.ar[k]!=null?STR.ar[k]:k));
   if(vars) s=String(s).replace(/\{(\w+)\}/g,function(_,n){ return vars[n]==null?'':vars[n] });
   return s }
 
-function wRun(n){ if(LANG==='en') return n===1?'run':'runs'; if(n===1) return 'تشغيلة'; if(n===2) return 'تشغيلتين'; if(n>=3&&n<=10) return 'تشغيلات'; return 'تشغيلة' }
-function wRead(n){ if(LANG==='en') return n===1?'reading':'readings'; if(n===1) return 'قراءة'; if(n===2) return 'قراءتين'; if(n>=3&&n<=10) return 'قراءات'; return 'قراءة' }
-
 /* ===== calc-core:start ===== */
-var UNITS={g:{f:1,d:0},kg:{f:1000,d:2},t:{f:1000000,d:3}};
-var ULBL={g:'جم',kg:'كجم',t:'طن'};
-function uLabel(u){ return (typeof t==='function') ? t('unit.'+(UNITS[u]?u:'g')) : (ULBL[u]||ULBL.g) }
+var UNITS={g:{f:1,d:0},kg:{f:1000,d:2}};
+function uLabel(u){ if(u==='t') return t('unit.t'); return (typeof t==='function') ? t('unit.'+(UNITS[u]?u:'g')) : ({g:'جم',kg:'كجم'})[u] }
 function num(v){ if(v===null||v===undefined||v==='') return NaN; var n=parseFloat(String(v).replace(',','.')); return isFinite(n)?n:NaN }
 function fmt(n,d){ if(!isFinite(n)) return '—'; d=(d==null?1:d); return n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:d}) }
 function toG(v,u){ var f=UNITS[u]?UNITS[u].f:1; return Math.round((v*f)*1e6)/1e6 }
-function fmtW(v,u){ var k=UNITS[u]?UNITS[u]:UNITS.g; return fmt(v,k.d)+' '+uLabel(u) }
-function altG(g){ var a=Math.abs(g); if(a>=1000000) return '≈ '+fmt(g/1000000,3)+' '+uLabel('t'); if(a>=1000) return '≈ '+fmt(g/1000,2)+' '+uLabel('kg'); return '' }
-function runInG(r){ return toG(+r.inWeight||0, r.inUnit) }
-function runOutG(r){ return (r.readings||[]).reduce(function(a,x){ return a+toG(+x.weight||0, x.unit) },0) }
-function runLossG(r){ return runInG(r)-runOutG(r) }
-function runPct(r){ var i=runInG(r); return i>0 ? (i-runOutG(r))/i*100 : 0 }
-function sortReadings(list){ return (list||[]).slice().sort(function(a,b){
-  var da=a.date||'', db=b.date||''; if(da<db) return -1; if(da>db) return 1;
-  var ta=a.time||'', tb=b.time||''; if(ta<tb) return -1; if(ta>tb) return 1;
-  return (a.createdAt||0)-(b.createdAt||0) })}
-function cumList(r){ var out=0, inG=runInG(r); return sortReadings(r.readings).map(function(x){
-  out+=toG(+x.weight||0,x.unit);
-  return {id:x.id,date:x.date,time:x.time,weight:+x.weight,unit:x.unit,outG:out,lossG:inG-out,pct:inG>0?(inG-out)/inG*100:0};
-})}
-function totalsOf(list){ var ti=0,to=0,n=0,open=0; (list||[]).forEach(function(r){
-  if(!r.readings||!r.readings.length){ open++; return }
-  ti+=runInG(r); to+=runOutG(r); n++ });
-  return {in:ti,out:to,loss:ti-to,pct:ti>0?(ti-to)/ti*100:0,count:n,open:open};
-}
-/* ===== calc-core:end ===== */
-
-function todayStr(){ var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2) }
-function nowTime(){ var d=new Date(); return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2) }
-function isDate(s){ if(!/^\d{4}-\d{2}-\d{2}$/.test(s||'')) return false; var d=new Date(s+'T00:00:00'); return !isNaN(d.getTime()) && d.getFullYear()===+s.slice(0,4) && (d.getMonth()+1)===+s.slice(5,7) && d.getDate()===+s.slice(8,10) }
-function normDate(v){
-  var s=String(v==null?'':v).trim();
-  if(!s) return '';
-  if(/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-  var m=/^(\d{4})[\/\.](\d{1,2})[\/\.](\d{1,2})$/.exec(s);
-  if(m) return m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2);
-  if(/^\d{8}$/.test(s)) return s.slice(0,4)+'-'+s.slice(4,6)+'-'+s.slice(6,8);
-  return s;
-}
+function cnt(r,k){ var c=(r&&r.c)||{}; var v=+c[k]; return isFinite(v)?v:0 }
+function unitG(r){ return toG(+r.weight||0, r.unit) }
+function cartons(r){ return cnt(r,'in')+cnt(r,'out')+cnt(r,'short')+cnt(r,'sort') }
+function kilosG(r){ return cartons(r)*unitG(r) }
+function inKilosG(r){ return cnt(r,'in')*unitG(r) }
+function lossCartons(r){ return cnt(r,'in')-cnt(r,'out') }
+function lossG(r){ return lossCartons(r)*unitG(r) }
+function lossPct(r){ var i=cnt(r,'in'); return i>0 ? lossCartons(r)/i*100 : 0 }
+function pad2(n){ return (n<10?'0':'')+n }
 function normTime(v){
-  var s=String(v==null?'':v).trim();
+  if(v===null||v===undefined) return '';
+  var s=String(v).trim();
   if(!s) return '';
-  var m=/^(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(s);
-  if(m) return ('0'+m[1]).slice(-2)+':'+m[2];
-  if(/^\d{4}$/.test(s)) return s.slice(0,2)+':'+s.slice(2);
-  return s;
+  if(/^\d*\.\d+$/.test(s)){ var f=parseFloat(s); if(f>=0&&f<1){ var mins=Math.round(f*1440)%1440; return pad2(Math.floor(mins/60))+':'+pad2(mins%60) } return '' }
+  var ap=/^(\d{1,2})(?:[:.](\d{2}))?\s*(am|pm|ص|م)$/i.exec(s);
+  if(ap){ var h2=+ap[1], mi2=ap[2]?+ap[2]:0, k=ap[3].toLowerCase();
+    if(k==='pm'||k==='م'){ if(h2<12) h2+=12 } else if(h2===12){ h2=0 }
+    if(h2>=0&&h2<24&&mi2>=0&&mi2<60) return pad2(h2)+':'+pad2(mi2); return '' }
+  var m=/^(\d{1,2})[:.](\d{2})(?::\d{2})?$/.exec(s);
+  if(m){ var h=+m[1], mi=+m[2]; if(h>=0&&h<24&&mi>=0&&mi<60) return pad2(h)+':'+pad2(mi) }
+  return '';
 }
-function validTime(s){ return /^\d{2}:\d{2}$/.test(s||'') ? s : '' }
-function normRun(r){
-  if(!r||typeof r!=='object') return null;
-  var inW=num(r.inWeight); if(!isFinite(inW)||inW<=0) return null;
-  var u=UNITS[r.inUnit]?r.inUnit:'g';
-  var rd=isDate(r.date)?r.date:todayStr();
-  var reads=(Array.isArray(r.readings)?r.readings:[]).map(function(x){
-    if(!x||typeof x!=='object') return null;
-    var w=num(x.weight); if(!isFinite(w)||w<0) return null;
-    return {id:String(x.id||uid()), date:isDate(x.date)?x.date:rd, time:validTime(x.time), weight:w,
-            unit:UNITS[x.unit]?x.unit:u, createdAt:+x.createdAt||Date.now()};
-  }).filter(Boolean);
-  return {id:String(r.id||uid()), date:rd, product:String(r.product==null?'':r.product).trim(),
-          customer:String(r.customer==null?'':r.customer).trim(),
-          batch:String(r.batch==null?'':r.batch).trim(),
-          lot:String(r.lot==null?'':r.lot).trim(),
-          inWeight:inW, inUnit:u, readings:reads, createdAt:+r.createdAt||Date.now()};
+function dt(r){ var d=String((r&&r.date)||''), tm=normTime(r&&r.time); return d+' '+(tm||'00:00') }
+function totalsOf(list){ var o={in:0,out:0,short:0,sort:0,cartons:0,kilos:0,inKilos:0,lossC:0,lossK:0,n:0};
+  (list||[]).forEach(function(r){ o.in+=cnt(r,'in'); o.out+=cnt(r,'out'); o.short+=cnt(r,'short'); o.sort+=cnt(r,'sort');
+    o.cartons+=cartons(r); o.kilos+=kilosG(r); o.inKilos+=inKilosG(r); o.lossC+=lossCartons(r); o.lossK+=lossG(r); o.n++ });
+  o.pct = o.inKilos>0 ? o.lossK/o.inKilos*100 : 0;
+  return o }
+function fmtKg(g){ var a=Math.abs(g);
+  if(a>=1000000) return fmt(g/1000000,3)+' '+uLabel('t');
+  if(a>=1000) return fmt(g/1000,2)+' '+uLabel('kg');
+  return fmt(g,1)+' '+uLabel('g') }
+/* ===== calc-core:end ===== */
+/* ---------- storage ---------- */
+var storeMode='ls', saveTimer=null;
+function lsGet(k){ try{ return localStorage.getItem(k) }catch(e){ return null } }
+function lsSet(k,v){ try{ localStorage.setItem(k,v); return true }catch(e){ return false } }
+function idbOpen(cb){
+  if(!window.indexedDB) return cb(null);
+  try{
+    var r=indexedDB.open(DBNAME,1);
+    r.onupgradeneeded=function(){ try{ r.result.createObjectStore(STORE) }catch(e){} };
+    r.onsuccess=function(){ cb(r.result) };
+    r.onerror=function(){ cb(null) };
+    r.onblocked=function(){ cb(null) };
+  }catch(e){ cb(null) }
 }
-function migrateV1(rows){
-  return (rows||[]).map(function(r){
-    if(!r||typeof r!=='object') return null;
-    var a=num(r.weightIn), b=num(r.weightOut);
-    if(!isFinite(a)||!isFinite(b)||a<=0||b<0) return null;
-    var d=isDate(r.date)?r.date:todayStr();
-    return normRun({id:r.id, date:d, product:r.product, inWeight:a, inUnit:'g', createdAt:r.createdAt,
-      readings:[{id:uid(), date:d, time:'', weight:b, unit:'g', createdAt:r.createdAt}]});
-  }).filter(Boolean);
+function idbGet(cb){
+  idbOpen(function(db){
+    if(!db) return cb(null);
+    try{
+      var rq=db.transaction(STORE,'readonly').objectStore(STORE).get(KEY);
+      rq.onsuccess=function(){ cb(rq.result||null) };
+      rq.onerror=function(){ cb(null) };
+    }catch(e){ cb(null) }
+  })
+}
+function idbSet(v){
+  idbOpen(function(db){
+    if(!db) return;
+    try{ db.transaction(STORE,'readwrite').objectStore(STORE).put(v,KEY) }catch(e){}
+  })
+}
+function setStatus(k){ var el=$('storeStatus'); if(el) el.textContent=t(k) }
+function persist(){
+  if(saveTimer) clearTimeout(saveTimer);
+  setStatus('status.saving');
+  saveTimer=setTimeout(function(){
+    var s=serialize(), okLs=lsSet(KEY,s);
+    idbSet(s);
+    setStatus(okLs?'status.saved':'status.fallback');
+  },180);
+}
+function serialize(){ return JSON.stringify({v:3,lang:LANG,rows:recs,savedAt:new Date().toISOString()}) }
+
+/* ---------- data helpers ---------- */
+function today(){ var d=new Date(), m=d.getMonth()+1, dd=d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd }
+function nowTime(){ var d=new Date(), h=d.getHours(), mi=d.getMinutes(); return (h<10?'0':'')+h+':'+(mi<10?'0':'')+mi }
+function isDate(s){ return /^\d{4}-\d{2}-\d{2}$/.test(String(s||'')) }
+function iv(v){ var n=parseFloat(String(v==null?'':v).replace(/[^\d.\-]/g,'')); return isFinite(n)&&n>0?Math.round(n):0 }
+function byId(id){ for(var i=0;i<recs.length;i++) if(recs[i].id===id) return recs[i]; return null }
+function normalize(o){
+  if(!o||typeof o!=='object') return null;
+  var item=String(o.item!=null?o.item:(o.product||'')).trim();
+  var bn=String(o.bn!=null?o.bn:(o.batch||'')).trim();
+  var w=num(o.weight); if(!isFinite(w)||w<0) w=0;
+  var c=o.c||{};
+  var r={id:o.id||uid(), date:isDate(o.date)?o.date:today(), time:normTime(o.time!=null?o.time:(o.at||'')), item:item, bn:bn, weight:w,
+         unit:(o.unit==='kg'?'kg':'g'),
+         c:{in:iv(c['in']!=null?c['in']:o['in']), out:iv(c.out!=null?c.out:o.out),
+            short:iv(c.short!=null?c.short:o.short), sort:iv(c.sort!=null?c.sort:o.sort)},
+         created:o.created||Date.now()};
+  if(!r.item && !r.bn && !r.weight && !cartons(r)) return null;
+  return r;
+}
+function parseData(raw){
+  try{
+    var o=typeof raw==='string'?JSON.parse(raw):raw;
+    if(!o) return null;
+    var arr=o.rows||(Object.prototype.toString.call(o)==='[object Array]'?o:null);
+    if(!arr) return null;
+    var out=[]; for(var i=0;i<arr.length;i++){ var r=normalize(arr[i]); if(r) out.push(r) }
+    return out;
+  }catch(e){ return null }
 }
 
-/* ---------- storage ---------- */
-var idbOK=false, dbp=null;
-function db(){ if(dbp) return dbp; dbp=new Promise(function(res,rej){
-  if(!window.indexedDB) return rej(new Error('no-idb'));
-  var req=indexedDB.open(DBNAME,1);
-  req.onupgradeneeded=function(){ var d=req.result; if(!d.objectStoreNames.contains(STORE)) d.createObjectStore(STORE) };
-  req.onsuccess=function(){ idbOK=true; res(req.result) };
-  req.onerror=function(){ rej(req.error||new Error('idb-open')) };
-  req.onblocked=function(){ rej(new Error('idb-blocked')) };
-}); return dbp }
-function idbGet(k){ return db().then(function(d){ return new Promise(function(res,rej){
-  var tr=d.transaction(STORE,'readonly').objectStore(STORE).get(k);
-  tr.onsuccess=function(){ res(tr.result||null) }; tr.onerror=function(){ rej(tr.error) };
-})})}
-function idbPut(k,data){ return db().then(function(d){ return new Promise(function(res,rej){
-  var tr=d.transaction(STORE,'readwrite').objectStore(STORE).put(data,k);
-  tr.onsuccess=function(){ res(true) }; tr.onerror=function(){ rej(tr.error) };
-})})}
-function lsGet(k){ try{ var raw=localStorage.getItem(k); if(!raw) return null; return JSON.parse(raw) }catch(e){ return null } }
-function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} }
-function setStatus(txt){ var el=$('storeStatus'); if(el) el.textContent=txt }
-function persist(){
-  if(JSON.stringify(runs).length<1500000) lsSet(KEY,runs);
-  setStatus(t('status.saving'));
-  idbPut('runs',runs).then(function(){ setStatus(t('status.saved')) })
-    .catch(function(){ setStatus(t('status.fallback')) });
+/* ---------- filtering ---------- */
+function visible(){
+  var q=String(filt.q||'').trim().toLowerCase();
+  var fromKey=filt.from?filt.from+' '+(normTime(filt.fromT)||'00:00'):'';
+  var toKey=filt.to?filt.to+' '+(normTime(filt.toT)||'23:59'):'';
+  return recs.filter(function(r){
+    if(fromKey && dt(r)<fromKey) return false;
+    if(toKey && dt(r)>toKey) return false;
+    if(filt.item && r.item!==filt.item) return false;
+    if(filt.bn && r.bn!==filt.bn) return false;
+    if(q){ var hay=(r.item+' '+r.bn).toLowerCase(); if(hay.indexOf(q)<0) return false }
+    return true;
+  });
+}
+function filterOn(){ return !!(filt.from||filt.to||filt.fromT||filt.toT||filt.item||filt.bn||String(filt.q||'').trim()) }
+function sortList(list){
+  var a=list.slice();
+  a.sort(function(x,y){
+    if(sortMode==='loss_desc') return lossG(y)-lossG(x) || dt(y).localeCompare(dt(x));
+    if(sortMode==='pct_desc') return lossPct(y)-lossPct(x) || lossG(y)-lossG(x);
+    var c=dt(x).localeCompare(dt(y));
+    if(c===0) c=(x.created||0)-(y.created||0);
+    return sortMode==='date_asc'?c:-c;
+  });
+  return a;
+}
+
+/* ---------- render ---------- */
+var COUNTERS=[['in','c.in'],['out','c.out'],['short','c.short'],['sort','c.sort']];
+var LIMIT=60;
+function weightTxt(r){ var w=+r.weight||0; return fmt(w,2)+' '+uLabel(r.unit) }
+function lossTxt(r){
+  if(!cnt(r,'in') && !lossCartons(r)) return '<span style="color:var(--muted)">—</span>';
+  var p=lossPct(r);
+  return numSpan(lossCartons(r))+' '+t('u.cartons')+' · '+numSpan(fmtKg(lossG(r)))+' · '+numSpan(fmt(p,1)+'%');
+}
+function cardHTML(r){
+  var ug=unitG(r), h='<div class="ws" data-id="'+r.id+'">';
+  h+='<div class="wtop"><div style="min-width:0;flex:1">';
+  h+='<div class="witem">'+(r.item?esc(r.item):'<span style="color:var(--muted)">—</span>')+'</div>';
+  h+='<div class="wmeta"><span class="tag bn">BN '+esc(r.bn||'—')+'</span><span class="tag">'+numSpan(weightTxt(r))+'</span>';
+  h+='<span class="tag">'+numSpan(esc(r.time?r.date+' · '+r.time:r.date))+'</span></div></div>';
+  h+='<div class="acts"><button class="iconbtn" data-act="edit" aria-label="'+esc(t('btn.edit'))+'" title="'+esc(t('btn.edit'))+'">✎</button>';
+  h+='<button class="iconbtn del" data-act="del" aria-label="'+esc(t('btn.delete'))+'" title="'+esc(t('btn.delete'))+'">🗑</button></div></div>';
+  h+='<div class="cnt">';
+  for(var i=0;i<COUNTERS.length;i++){
+    var k=COUNTERS[i][0], v=cnt(r,k);
+    h+='<div class="cbox"><div class="lbl">'+esc(t(COUNTERS[i][1]))+'</div><div class="val">'+numSpan(v)+'</div>';
+    h+='<div class="kg">'+numSpan(fmtKg(v*ug))+'</div>';
+    h+='<div class="cbtn"><button type="button" data-act="inc" data-k="'+k+'" aria-label="+">+</button>';
+    h+='<button type="button" class="minus" data-act="dec" data-k="'+k+'" aria-label="−">−</button></div></div>';
+  }
+  h+='</div>';
+  h+='<div class="rowtot"><span>'+esc(t('row.cartons'))+' <b>'+numSpan(cartons(r))+'</b></span>';
+  h+='<span>'+esc(t('row.kilos'))+' <b>'+numSpan(fmtKg(kilosG(r)))+'</b></span>';
+  h+='<span class="loss">'+esc(t('row.loss'))+' <b>'+lossTxt(r)+'</b></span></div>';
+  h+='</div>';
+  return h;
+}
+function renderList(){
+  var list=sortList(visible()), box=$('list');
+  if(!recs.length){ box.innerHTML='<div class="empty">'+esc(t('list.empty'))+'</div>'; return }
+  if(!list.length){ box.innerHTML='<div class="empty">'+esc(t('list.noMatch'))+'</div>'; return }
+  var shown=list.slice(0,LIMIT), h='';
+  for(var i=0;i<shown.length;i++) h+=cardHTML(shown[i]);
+  if(list.length>shown.length) h+='<div class="more">'+esc(t('list.more',{n:shown.length,m:list.length}))+'</div>';
+  box.innerHTML=h;
+}
+function refreshCard(id){
+  var el=$('list').querySelector('[data-id="'+id+'"]'), r=byId(id);
+  if(!el||!r) return renderList();
+  el.outerHTML=cardHTML(r);
+}
+function renderStats(){
+  var tt=totalsOf(recs);
+  $('statIn').textContent=fmt(tt.in,0);
+  $('statOut').textContent=fmt(tt.out,0);
+  $('statKilos').textContent=fmtKg(tt.kilos);
+  $('statKilosAlt').textContent=tt.n?fmt(tt.kilos,0)+' '+uLabel('g'):'';
+  if(!tt.n){ $('statLoss').textContent='—'; $('statLossAlt').textContent=''; }
+  else {
+    $('statLoss').textContent=fmtKg(tt.lossK);
+    $('statLossAlt').textContent=fmt(tt.lossC,0)+' '+t('u.cartons')+' · '+fmt(tt.pct,1)+'%';
+  }
+}
+function fillSelect(sel,vals,cur){
+  var h='<option value="">'+esc(t('filter.all'))+'</option>';
+  vals.forEach(function(v){ h+='<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(v)+'</option>' });
+  sel.innerHTML=h;
+}
+function uniq(key){
+  var seen={}, out=[];
+  recs.forEach(function(r){ var v=r[key]; if(v && !seen[v]){ seen[v]=1; out.push(v) } });
+  out.sort(function(a,b){ return String(a).localeCompare(String(b),'ar') });
+  return out;
+}
+function renderPickers(){
+  var items=uniq('item'), bns=uniq('bn');
+  fillSelect($('fItem'),items,filt.item);
+  fillSelect($('fBn'),bns,filt.bn);
+  $('itemList').innerHTML=items.map(function(v){ return '<option value="'+esc(v)+'"></option>' }).join('');
+  $('bnList').innerHTML=bns.map(function(v){ return '<option value="'+esc(v)+'"></option>' }).join('');
+}
+function renderCount(){
+  var n=visible().length, el=$('listCount');
+  el.textContent = filterOn() ? t('list.count',{n:n,m:recs.length}) : (recs.length?t('list.countOnly',{n:recs.length}):'');
+  $('filterBadge').textContent = filterOn() ? '• '+t('list.count',{n:n,m:recs.length}) : '';
 }
 function renderBackupLine(){
-  var el=$('backupLine'); if(!el) return;
-  var v=null; try{ v=localStorage.getItem(BKEY) }catch(e){}
-  if(!v){ el.textContent=runs.length?t('exp.noBackup'):''; return }
-  var days=Math.floor((Date.now()-new Date(v).getTime())/86400000);
-  el.innerHTML=t('exp.backup',{d:numSpan(v.slice(0,10))})+(days>=1?t('exp.backupDays',{n:days}):t('exp.backupToday'));
+  var el=$('backupLine'), last=lsGet(BKEY);
+  if(!last){ el.textContent=t('exp.noBackup'); return }
+  var d=new Date(last), now=new Date(), days=Math.floor((now-d)/86400000);
+  var ds=d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();
+  el.textContent=t('exp.backup',{d:ds}) + (days<=0?t('exp.backupToday'):t('exp.backupDays',{n:days}));
 }
-function stampBackup(){ try{ localStorage.setItem(BKEY,new Date().toISOString()) }catch(e){} renderBackupLine() }
-function loadAll(){
-  return idbGet('runs').then(function(v){
-    if(Array.isArray(v)&&v.length) return {runs:v};
-    return idbGet('rows').then(function(old){
-      if(Array.isArray(old)&&old.length) return {rows:old};
-      var lsv=lsGet(KEY); if(Array.isArray(lsv)&&lsv.length) return {runs:lsv};
-      var lso=lsGet(OLDKEY); if(Array.isArray(lso)&&lso.length) return {rows:lso};
-      return {runs:[]};
-    });
-  }).catch(function(){
-    var lsv=lsGet(KEY); if(Array.isArray(lsv)) return {runs:lsv};
-    var lso=lsGet(OLDKEY); if(Array.isArray(lso)) return {rows:lso};
-    return {runs:[]};
-  });
+function renderAll(){
+  renderStats(); renderList(); renderPickers(); renderCount(); renderBackupLine();
 }
 
-/* ---------- view ---------- */
-function uniq(key){ var set={},out=[]; runs.forEach(function(r){ var v=r[key]||''; if(v&&!set[v]){set[v]=1;out.push(v)} }); return out.sort() }
-function products(){ return uniq('product') }
-function inRange(d){ if(filt.from&&d<filt.from) return false; if(filt.to&&d>filt.to) return false; return true }
-function matches(r){
-  if(filt.product && r.product!==filt.product) return false;
-  if(filt.customer && r.customer!==filt.customer) return false;
-  if(filt.batch && r.batch!==filt.batch) return false;
-  if(filt.lot && r.lot!==filt.lot) return false;
-  if(filt.q){
-    var hay=[r.date,r.product,r.customer,r.batch,r.lot].join(' ').toLowerCase();
-    if(hay.indexOf(String(filt.q).toLowerCase())<0) return false;
-  }
-  if(!filt.from && !filt.to) return true;
-  if(inRange(r.date)) return true;
-  return (r.readings||[]).some(function(x){ return inRange(x.date||r.date) });
-}
-function visible(){
-  var list=runs.filter(matches);
-  list.sort(function(a,b){
-    if(sortMode==='date_asc') return a.date<b.date?-1:a.date>b.date?1:a.createdAt-b.createdAt;
-    if(sortMode==='loss_desc') return runLossG(b)-runLossG(a);
-    if(sortMode==='pct_desc') return runPct(b)-runPct(a);
-    return a.date>b.date?-1:a.date<b.date?1:b.createdAt-a.createdAt;
-  });
-  return list;
-}
-var ICON_EDIT='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.6 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
-var ICON_DEL='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg>';
-
-function renderStats(list){
-  var t2=totalsOf(list);
-  $('statIn').textContent=fmt(t2.in,1);
-  $('statInAlt').textContent=altG(t2.in)||t('unit.gram');
-  $('statOut').textContent=fmt(t2.out,1);
-  $('statOutAlt').textContent=altG(t2.out)||t('unit.gram');
-  $('statLoss').textContent=fmt(t2.loss,1);
-  $('statLossAlt').textContent=altG(t2.loss)||t('unit.gram');
-  $('statPct').innerHTML=numSpan((t2.in>0?fmt(t2.pct,2):'0')+'%');
-  var note=$('openNote');
-  if(t2.open>0){ note.style.display='block'; note.textContent=t('open.note',{n:t2.open,rw:wRun(t2.open)}) } else note.style.display='none';
-}
-function shortDate(d,runDate){ if(!d) return ''; return d===runDate ? d.slice(5) : d.slice(5) }
-function chips(r){
-  var out='';
-  if(r.customer) out+='<span class="chip">'+esc(r.customer)+'</span>';
-  if(r.batch) out+='<span class="chip b">'+esc(t('f.batch'))+': '+esc(r.batch)+'</span>';
-  if(r.lot) out+='<span class="chip b">'+esc(t('f.lot'))+': '+esc(r.lot)+'</span>';
-  return out?'<div class="chips">'+out+'</div>':'';
-}
-function runCard(r){
-  var inG=runInG(r), has=(r.readings||[]).length>0, cum=cumList(r);
-  var outG=runOutG(r), lossG=inG-outG, pct=inG>0?lossG/inG*100:0;
-  var multi=cum.length>1;
-  var rows=multi?cum.map(function(c){
-    return '<div class="rd" data-run="'+esc(r.id)+'" data-read="'+esc(c.id)+'" title="'+esc(t('read.tip'))+'">'+
-      '<span class="dt"><span class="d">'+esc(shortDate(c.date,r.date))+'</span><span class="t">'+esc(c.time||'—')+'</span></span>'+
-      '<span class="w">'+fmtW(c.weight,c.unit)+'</span>'+
-      '<span class="c">'+fmt(c.outG,1)+'</span>'+
-      '<span class="p">'+numSpan(fmt(c.pct,2)+'%')+'</span>'+
-      '<button class="x" data-act="delread" aria-label="'+esc(t('btn.delete'))+'">×</button>'+
-    '</div>';
-  }).join(''):'';
-  var totals = has
-    ? '<div class="rtot"><span>'+t('run.out')+' <b>'+fmt(outG,1)+' '+uLabel('g')+'</b></span>'+
-      '<span>'+t('run.loss')+' <b>'+fmt(lossG,1)+' '+uLabel('g')+'</b></span>'+
-      '<span class="pct"><b>'+numSpan(fmt(pct,2)+'%')+'</b></span></div>'+
-      (altG(outG)?'<div class="rtot" style="margin-top:0;font-size:11.5px"><span>'+t('run.alt',{o:altG(outG).replace('≈ ',''),l:altG(lossG).replace('≈ ','')})+'</span></div>':'')+
-      '<div class="bar"><i style="width:'+Math.max(0,Math.min(100,pct))+'%"></i></div>'
-    : '<div class="rtot" style="color:#8a6a3a">'+t('run.noReads')+'</div>';
-  var head = multi ? '<div class="rhdr"><span>'+t('th.when')+'</span><span>'+t('th.out')+'</span><span>'+t('th.cum')+'</span><span>'+t('th.pct')+'</span><span></span></div>' : '';
-  var editRead = editingRead && editingRead.runId===r.id;
-  var defDate = (r.date < todayStr()) ? r.date : todayStr();
-  var when = (!multi && cum.length===1) ? '<span class="date">'+esc(cum[0].time||'')+'</span>' : '';
-  return '<div class="run'+(editRead?' editing':'')+'" data-id="'+esc(r.id)+'">'+
-    '<div class="rtop"><div class="rmeta"><span class="date">'+esc(r.date)+'</span>'+
-      (r.product?'<span class="prod">'+esc(r.product)+'</span>':'')+when+'</div>'+
-      '<div class="acts"><button class="iconbtn" data-act="editrun" aria-label="'+esc(t('form.edit'))+'">'+ICON_EDIT+'</button>'+
-      '<button class="iconbtn del" data-act="delrun" aria-label="'+esc(t('btn.delete'))+'">'+ICON_DEL+'</button></div></div>'+
-    chips(r)+
-    '<div class="rin">'+t('run.in')+' <b>'+fmtW(r.inWeight,r.inUnit)+'</b></div>'+
-    totals+head+rows+
-    '<div class="runform'+(editRead?' on':'')+'" data-run="'+esc(r.id)+'">'+
-      '<div class="radd" data-run="'+esc(r.id)+'">'+
-        '<input type="number" class="aw" inputmode="decimal" step="any" min="0" placeholder="'+esc(t('read.weightPh'))+'" aria-label="'+esc(t('read.weightPh'))+'">'+
-        '<select class="au" aria-label="'+esc(t('read.unit'))+'">'+
-          '<option value="g"'+(r.inUnit==='g'?' selected':'')+'>'+uLabel('g')+'</option>'+
-          '<option value="kg"'+(r.inUnit==='kg'?' selected':'')+'>'+uLabel('kg')+'</option>'+
-          '<option value="t"'+(r.inUnit==='t'?' selected':'')+'>'+uLabel('t')+'</option></select>'+
-        '<button class="aadd" data-act="addread" aria-label="'+esc(editRead?t('read.save'):t('read.add'))+'">'+(editRead?'✓':'+')+'</button>'+
-        '<div class="row2">'+
-          '<input type="date" class="adate" placeholder="2027-01-01" aria-label="'+esc(t('read.date'))+'" value="'+defDate+'">'+
-          '<input type="time" class="atime" aria-label="'+esc(t('read.time'))+'" value="'+nowTime()+'">'+
-        '</div>'+
-      '</div>'+
-      '<div class="apv" data-run="'+esc(r.id)+'"></div>'+
-      (editRead?'<button class="linkbtn" data-act="canceledit">'+esc(t('btn.cancelEdit'))+'</button>':'')+
-    '</div>'+
-    '<button class="linkbtn" data-act="toggleread">'+esc(t('q.addRead'))+'</button>'+
-  '</div>';
-}
-function renderList(list){
-  var box=$('list');
-  $('listCount').textContent = list.length ? (list.length!==runs.length ? t('list.count',{n:list.length,m:runs.length}) : t('list.countOnly',{n:list.length})) : '';
-  if(!list.length){
-    box.innerHTML='<div class="empty">'+(runs.length?t('list.noMatch'):t('list.empty'))+'</div>';
-    return;
-  }
-  var MAXVIEW=100, shown=list.slice(0,MAXVIEW);
-  box.innerHTML=shown.map(runCard).join('');
-  if(list.length>MAXVIEW) box.innerHTML+='<div class="more">'+t('list.more',{n:MAXVIEW,m:list.length})+'</div>';
-  shown.forEach(function(r){ fillCardForm(r) });
-  if(focusRun){ var c=box.querySelector('.run[data-id="'+focusRun+'"] .aw'); if(c) c.focus(); focusRun=null }
-  if(editingRead){ var ed=box.querySelector('.run[data-id="'+editingRead.runId+'"] .aw'); if(ed) ed.focus() }
-}
-function fillCardForm(r){
-  if(!editingRead || editingRead.runId!==r.id){ updatePreview(r.id); return }
-  var card=document.querySelector('.run[data-id="'+r.id+'"]'); if(!card) return;
-  var rd=(r.readings||[]).filter(function(x){return x.id===editingRead.readId})[0]; if(!rd) return;
-  card.querySelector('.adate').value=rd.date||r.date;
-  card.querySelector('.atime').value=rd.time||nowTime();
-  card.querySelector('.aw').value=rd.weight;
-  card.querySelector('.au').value=rd.unit;
-  updatePreview(r.id);
-}
-function fillSelect(id,key,cur){
-  var sel=$(id); if(!sel) return;
-  var vals=uniq(key);
-  sel.innerHTML='<option value="">'+esc(t('filter.all'))+'</option>'+vals.map(function(v){
-    return '<option value="'+esc(v)+'"'+(v===cur?' selected':'')+'>'+esc(v)+'</option>' }).join('');
-}
-function fillDatalist(id,key){
-  var el=$(id); if(!el) return;
-  el.innerHTML=uniq(key).map(function(v){ return '<option value="'+esc(v)+'"></option>' }).join('');
-}
-function renderProducts(){
-  fillSelect('fProduct','product',filt.product);
-  fillSelect('fCustomer','customer',filt.customer);
-  fillSelect('fBatch','batch',filt.batch);
-  fillSelect('fLot','lot',filt.lot);
-  fillDatalist('productList','product');
-  fillDatalist('customerList','customer');
-  fillDatalist('batchList','batch');
-  fillDatalist('lotList','lot');
-  var badge=$('filterBadge');
-  if(badge){
-    var n=0; ['from','to','product','customer','batch','lot','q'].forEach(function(k){ if(filt[k]) n++ });
-    badge.textContent=n?('· '+n):'';
-    if(n) $('filterBox').open=true;
-  }
-}
-function renderAll(){ var list=visible(); renderProducts(); renderStats(list); renderList(list); renderBackupLine() }
-function updatePreview(runId){
-  var card=document.querySelector('.run[data-id="'+runId+'"]'); if(!card) return;
-  var box=card.querySelector('.apv'); if(!box) return;
-  var r=runs.filter(function(x){return x.id===runId})[0]; if(!r) return;
-  var w=num(card.querySelector('.aw').value), u=card.querySelector('.au').value;
-  var isEd=!!(editingRead && editingRead.runId===runId);
-  if(!isFinite(w)||w<0){ box.className='apv'; box.textContent=isEd?t('pv.edit'):t('pv.empty'); return }
-  var base=(r.readings||[]).filter(function(x){ return !(isEd&&editingRead.readId===x.id) });
-  var outG=base.reduce(function(a,x){ return a+toG(+x.weight||0,x.unit) },0)+toG(w,u);
-  var inG=runInG(r), lossG=inG-outG, pct=inG>0?lossG/inG*100:0;
-  if(outG>inG){ box.className='apv bad'; box.textContent=t('pv.bad',{o:fmt(outG,1),i:fmt(inG,1)}); return }
-  box.className='apv';
-  box.innerHTML=t('pv.result',{o:fmt(outG,1),l:fmt(lossG,1),p:numSpan(fmt(pct,2))});
-}
-
-function extend(o){ for(var i=1;i<arguments.length;i++){ var src=arguments[i]; for(var k in src) if(Object.prototype.hasOwnProperty.call(src,k)) o[k]=src[k] } return o }
-
-/* ---------- i18n apply ---------- */
-function applyI18n(){
-  var html=document.documentElement;
-  html.lang=(LANG==='ar'?'ar':'en');
-  html.dir=(LANG==='ar'?'rtl':'ltr');
-  document.title=t('app.title');
-  var els=document.querySelectorAll('[data-i18n]');
-  for(var i=0;i<els.length;i++) els[i].textContent=t(els[i].getAttribute('data-i18n'));
-  var phs=document.querySelectorAll('[data-i18n-ph]');
-  for(var j=0;j<phs.length;j++) phs[j].setAttribute('placeholder',t(phs[j].getAttribute('data-i18n-ph')));
-  var ars=document.querySelectorAll('[data-i18n-aria]');
-  for(var k=0;k<ars.length;k++) ars[k].setAttribute('aria-label',t(ars[k].getAttribute('data-i18n-aria')));
-  $('langAr').className=(LANG==='ar'?'on':'');
-  $('langEn').className=(LANG==='en'?'on':'');
-  $('formTitle').textContent=t(editingRun?'form.edit':'q.title');
-  $('btnQuick').textContent=t(editingRun?'btn.saveEdit':'q.add');
-  syncUnitLabels();
-  $('tourPrev').textContent=t('tour.prev');
-  $('tourNext').textContent=(tourIdx>=TOUR_STEPS-1)?t('tour.done'):t('tour.next');
-  $('tourSkip').textContent=t('tour.skip');
-  if($('tour').classList.contains('on')) renderTour();
-}
-function setLang(l){
-  LANG=(l==='en'?'en':'ar');
-  try{ localStorage.setItem(LKEY,LANG) }catch(e){}
-  applyI18n(); renderAll();
-  setStatus(rowsHasData()?(idbOK?t('status.saved'):t('status.fallback')):t('status.ready'));
-}
-function rowsHasData(){ return runs.length>0 }
-
-/* ---------- actions ---------- */
+/* ---------- form ---------- */
 function msg(text,cls){ var el=$('formMsg'); el.className='msg '+(cls||''); el.textContent=text||'' }
-function resetQuick(full){
-  $('qIn').value=''; $('qOut').value=''; $('qOut').disabled=false;
-  if(full){ $('inDate').value=todayStr(); $('inProduct').value=''; $('inCustomer').value=''; $('inBatch').value=''; $('inLot').value=''; $('inU').value='g'; $('outU').value='g'; }
-  qPreview(); syncUnitLabels(); syncUnitLabels();
+function syncWeightLabel(){
+  var u=$('inUnit').value;
+  $('lblWeight').textContent=t('f.weight')+' ('+uLabel(u)+')';
 }
-function resetForm(){
-  editingRun=null;
-  resetQuick(true);
-  $('formTitle').textContent=t('q.title'); $('btnQuick').textContent=t('q.add');
+function fillForm(r){
+  $('inItem').value=r?r.item:'';
+  $('inBn').value=r?r.bn:'';
+  $('inWeight').value=r?(+r.weight||''):'';
+  $('inUnit').value=r?r.unit:(lsGet('hasr_last_unit')==='kg'?'kg':'g');
+  $('inDate').value=r?r.date:($('inDate').value||today());
+  $('inTime').value=r?normTime(r.time):($('inTime').value||nowTime());
+  syncWeightLabel();
+}
+function saveForm(){
+  var item=$('inItem').value.trim(), bn=$('inBn').value.trim();
+  var w=num($('inWeight').value), unit=$('inUnit').value==='kg'?'kg':'g';
+  var date=$('inDate').value, time=normTime($('inTime').value);
+  if(!isDate(date)) return msg(t('msg.badDate'),'err');
+  if(!item && !bn) return msg(t('msg.itemReq'),'err');
+  if(!isFinite(w)||w<=0) return msg(t('msg.weightReq'),'err');
+  if(editing){
+    var r=byId(editing);
+    if(r){ r.item=item; r.bn=bn; r.weight=w; r.unit=unit; r.date=date; r.time=time }
+    editing=null;
+    $('formTitle').textContent=t('f.new'); $('btnAdd').textContent=t('f.add');
+    $('btnCancelEdit').style.display='none';
+    msg(t('msg.updated'),'ok');
+  } else {
+    recs.push({id:uid(),date:date,time:time,item:item,bn:bn,weight:w,unit:unit,c:{in:0,out:0,short:0,sort:0},created:Date.now()});
+    msg(t('msg.added'),'ok');
+  }
+  lsSet('hasr_last_unit',unit); lsSet('hasr_last_weight',String(w));
+  fillForm(null); $('inDate').value=date; $('inTime').value=time;
+  persist(); renderAll();
+  try{ $('inItem').focus({preventScroll:true}) }catch(e){}
+}
+
+/* ---------- row actions ---------- */
+function startEdit(id){
+  var r=byId(id); if(!r) return;
+  editing=id; fillForm(r);
+  $('formTitle').textContent=t('f.edit'); $('btnAdd').textContent=t('btn.saveEdit');
+  $('btnCancelEdit').style.display='flex';
+  try{ $('inItem').scrollIntoView({behavior:'smooth',block:'center'}) }catch(e){ window.scrollTo(0,0) }
+  try{ $('inItem').focus({preventScroll:true}) }catch(e){}
+}
+function cancelEdit(){
+  editing=null; fillForm(null);
+  $('formTitle').textContent=t('f.new'); $('btnAdd').textContent=t('f.add');
   $('btnCancelEdit').style.display='none'; msg('');
 }
-function syncUnitLabels(){
-  var a=$('lblQIn'), b=$('lblQOut');
-  if(a) a.textContent=t('q.in')+' · '+uLabel($('inU').value);
-  if(b) b.textContent=t('q.out')+' · '+uLabel($('outU').value);
+function bump(id,k,d){
+  var r=byId(id); if(!r) return;
+  var v=cnt(r,k)+d; if(v<0) v=0;
+  r.c[k]=v;
+  refreshCard(id); renderStats(); renderCount(); persist();
 }
-function qPreview(){
-  var box=$('qPrev'); if(!box) return;
-  var inW=num($('qIn').value), outW=num($('qOut').value), u=$('inU').value, ou=$('outU').value;
-  if(!isFinite(inW)||inW<=0||!isFinite(outW)||outW<0){ box.className='qprev'; box.textContent=t('q.previewEmpty'); return }
-  var inG=toG(inW,u), outG=toG(outW,ou), loss=inG-outG, pct=inG>0?loss/inG*100:0;
-  if(outG>inG){ box.className='qprev bad'; box.textContent=t('q.bad'); return }
-  box.className='qprev';
-  box.innerHTML=t('q.preview',{l:fmt(loss,1)+' '+uLabel('g'),p:numSpan(fmt(pct,2))});
-}
-function startEditRun(id){
-  var r=runs.filter(function(x){return x.id===id})[0]; if(!r) return;
-  editingRun=id;
-  var multi=r.readings.length>1;
-  $('inDate').value=r.date; $('inProduct').value=r.product; $('inCustomer').value=r.customer||''; $('inBatch').value=r.batch||''; $('inLot').value=r.lot||''; $('inU').value=r.inUnit;
-  $('qIn').value=r.inWeight;
-  $('qOut').value=(!multi&&r.readings.length===1)?r.readings[0].weight:'';
-  $('outU').value=(!multi&&r.readings.length===1)?r.readings[0].unit:r.inUnit;
-  $('qOut').disabled=multi;
-  $('qMore').open=true;
-  $('formTitle').textContent=t('form.edit'); $('btnQuick').textContent=t('btn.saveEdit');
-  $('btnCancelEdit').style.display='flex'; msg('');
-  qPreview();
-  if(multi) msg(t('q.editMulti'),'');
-  $('qIn').focus();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function saveQuick(){
-  var d=normDate($('inDate').value)||todayStr(), p=$('inProduct').value.trim();
-  var cust=$('inCustomer').value.trim(), bat=$('inBatch').value.trim(), lot=$('inLot').value.trim();
-  var inW=num($('qIn').value), outW=num($('qOut').value), u=$('inU').value, ou=$('outU').value;
-  if(!isDate(d)) return msg(t('msg.badDate'),'err');
-  if(!isFinite(inW)||inW<=0) return msg(t('msg.inRequired'),'err');
-  if(editingRun){
-    var cur=runs.filter(function(x){return x.id===editingRun})[0]; if(!cur){ resetForm(); return }
-    if(cur.readings.length>1){
-      if(runOutG(cur)>toG(inW,u)) return msg(t('msg.inLtReadings',{o:fmt(runOutG(cur),1)}),'err');
-      runs=runs.map(function(r){ return r.id===editingRun? extend({},r,{date:d,product:p,customer:cust,batch:bat,lot:lot,inWeight:inW,inUnit:u}) : r });
-    } else {
-      if(!isFinite(outW)||outW<0) return msg(t('msg.readBad'),'err');
-      if(toG(outW,ou)>toG(inW,u)) return msg(t('q.bad'),'err');
-      var r0=cur.readings[0];
-      runs=runs.map(function(r){
-        if(r.id!==editingRun) return r;
-        var nr=extend({},r,{date:d,product:p,customer:cust,batch:bat,lot:lot,inWeight:inW,inUnit:u});
-        if(r0) nr.readings=[extend({},r0,{date:d,weight:outW,unit:ou})];
-        return nr;
-      });
-    }
-  } else {
-    if(!isFinite(outW)||outW<0) return msg(t('msg.readBad'),'err');
-    if(toG(outW,ou)>toG(inW,u)) return msg(t('q.bad'),'err');
-    runs.push({id:uid(),date:d,product:p,customer:cust,batch:bat,lot:lot,inWeight:inW,inUnit:u,
-      readings:[{id:uid(),date:d,time:nowTime(),weight:outW,unit:ou,createdAt:Date.now()}],createdAt:Date.now()});
-  }
-  if(editingRun){
-    persist(); resetForm(); renderAll(); msg(t('msg.runUpdated'),'ok');
-  } else {
-    persist(); resetQuick(false); $('qOut').disabled=false; renderAll(); msg(t('q.added'),'ok');
-  }
-  $('qIn').focus();
-}
-
-/* ---------- tutorial ---------- */
-var TOUR_STEPS=5, tourIdx=0;
-function tourArt(i){
-  var s1='<svg width="120" height="76" viewBox="0 0 120 76"><rect x="6" y="10" width="108" height="34" rx="8" fill="#eef7f1" stroke="#9fc9b4"/><text x="60" y="34" font-size="17" font-weight="700" text-anchor="middle" fill="#0f6b46">900</text></svg>';
-  var s2='<svg width="120" height="76" viewBox="0 0 120 76"><rect x="6" y="6" width="108" height="30" rx="8" fill="#eef7f1" stroke="#9fc9b4"/><text x="60" y="27" font-size="15" font-weight="700" text-anchor="middle" fill="#0f6b46">450</text><path d="M60 40 v12" stroke="#0f6b46" stroke-width="3"/><path d="M60 60 l-7-9 h14z" fill="#0f6b46"/><circle cx="98" cy="56" r="15" fill="#0f6b46"/><text x="98" y="62" font-size="16" fill="#fff" text-anchor="middle">+</text></svg>';
-  var s3='<svg width="140" height="76" viewBox="0 0 140 76"><rect x="4" y="20" width="132" height="12" rx="6" fill="#eef2ee"/><rect x="4" y="20" width="66" height="12" rx="6" fill="#b3261e"/><text x="70" y="14" font-size="13" font-weight="700" text-anchor="middle" fill="#b3261e">50%</text></svg>';
-  var s4='<svg width="120" height="76" viewBox="0 0 120 76"><rect x="20" y="8" width="80" height="56" rx="8" fill="#fff" stroke="#0f6b46" stroke-width="2"/><rect x="30" y="20" width="60" height="6" rx="3" fill="#0f6b46"/><rect x="30" y="32" width="60" height="5" rx="2" fill="#cdeade"/><rect x="30" y="42" width="44" height="5" rx="2" fill="#cdeade"/><rect x="30" y="52" width="52" height="5" rx="2" fill="#cdeade"/></svg>';
-  var s5='<svg width="120" height="76" viewBox="0 0 120 76"><path d="M60 8 l30 10 v20 c0 18-14 26-30 30 -16-4-30-12-30-30 V18z" fill="#eef7f1" stroke="#0f6b46" stroke-width="2"/><path d="M47 40 l9 9 18-20" stroke="#0f6b46" stroke-width="4" fill="none" stroke-linecap="round"/></svg>';
-  return [s1,s2,s3,s4,s5][i]||'';
-}
-function renderTour(){
-  $('tourArt').innerHTML=tourArt(tourIdx);
-  $('tourStep').textContent=t('tour.step',{n:tourIdx+1,m:TOUR_STEPS});
-  $('tourTitle').textContent=t('tour.'+(tourIdx+1)+'.t');
-  $('tourBody').textContent=t('tour.'+(tourIdx+1)+'.b');
-  $('tourPrev').style.visibility=tourIdx===0?'hidden':'visible';
-  $('tourPrev').parentNode.style.gridTemplateColumns=(tourIdx===0?'1fr':'1fr 1fr');
-  $('tourNext').textContent=(tourIdx>=TOUR_STEPS-1)?t('tour.done'):t('tour.next');
-}
-function openTour(i){
-  tourIdx=i||0; renderTour();
-  $('tour').classList.add('on');
-}
-function closeTour(done){
-  $('tour').classList.remove('on');
-  if(done){ try{ localStorage.setItem('hasr_tour_done','1') }catch(e){} }
-}
-
-function addRead(runId){
-  var card=document.querySelector('.run[data-id="'+runId+'"]'); if(!card) return;
-  var r=runs.filter(function(x){return x.id===runId})[0]; if(!r) return;
-  var w=num(card.querySelector('.aw').value), u=card.querySelector('.au').value;
-  var tstr=validTime(normTime(card.querySelector('.atime').value))||nowTime();
-  var dstr=isDate(normDate(card.querySelector('.adate').value))?normDate(card.querySelector('.adate').value):((r.date<todayStr())?r.date:todayStr());
-  if(!isFinite(w)||w<0){ msg(t('msg.readBad'),'err'); card.querySelector('.aw').focus(); return }
-  var base=r.readings.filter(function(x){ return !(editingRead&&editingRead.readId===x.id) });
-  var outG=base.reduce(function(a,x){ return a+toG(+x.weight||0,x.unit) },0)+toG(w,u);
-  var inG=runInG(r);
-  if(outG>inG){ msg(t('msg.outGtIn'),'err'); return }
-  if(editingRead&&editingRead.runId===runId){
-    var rid=editingRead.readId;
-    r.readings=r.readings.map(function(x){ return x.id===rid? extend({},x,{date:dstr,time:tstr,weight:w,unit:u}) : x });
-    editingRead=null; msg(t('msg.readUpdated'),'ok');
-  } else {
-    r.readings.push({id:uid(),date:dstr,time:tstr,weight:w,unit:u,createdAt:Date.now()});
-    msg(t('msg.readAdded'),'ok');
-  }
-  focusRun=runId; persist(); renderAll();
-}
-function startEditRead(runId,readId){
-  var r=runs.filter(function(x){return x.id===runId})[0]; if(!r) return;
-  editingRead={runId:runId,readId:readId}; msg(''); renderList(visible());
+function askDelete(id){
+  var r=byId(id); if(!r) return;
+  ask(t('del.title'), t('del.body',{item:r.item||'—',bn:r.bn?' (BN '+r.bn+')':''}), [
+    {label:t('btn.delete'), cls:'primary', danger:true, fn:function(){
+      recs=recs.filter(function(x){ return x.id!==id });
+      if(editing===id) cancelEdit();
+      persist(); renderAll();
+    }},
+    {label:t('btn.cancel'), cls:'ghost'}
+  ]);
 }
 
 /* ---------- modal ---------- */
-function ask(title, body, buttons){
-  return new Promise(function(resolve){
-    var m=$('modal'); $('mTitle').textContent=title; $('mBody').textContent=body;
-    var box=$('mBtns'); box.innerHTML='';
-    function close(v){ m.classList.remove('on'); resolve(v) }
-    buttons.forEach(function(b){
-      var el=document.createElement('button');
-      el.className='btn '+(b.cls||'ghost'); el.textContent=b.label;
-      el.onclick=function(){ close(b.value) }; box.appendChild(el);
-    });
-    m.classList.add('on');
-    m.onclick=function(e){ if(e.target===m) close(null) };
+function ask(title,body,buttons){
+  $('mTitle').textContent=title||''; $('mBody').textContent=body||'';
+  var box=$('mBtns'); box.innerHTML='';
+  (buttons||[]).forEach(function(b){
+    var el=document.createElement('button');
+    el.type='button'; el.className='btn '+(b.cls||'ghost'); el.textContent=b.label;
+    if(b.danger) el.style.background='var(--danger)';
+    el.addEventListener('click',function(){ closeModal(); if(b.fn) b.fn() });
+    box.appendChild(el);
   });
+  $('modal').classList.add('on');
 }
-function removeRun(id){
-  var r=runs.filter(function(x){return x.id===id})[0]; if(!r) return;
-  ask(t('del.run.title'), t('del.run.body',{date:r.date,product:(r.product?' — '+r.product:''),n:r.readings.length}),
-    [{label:t('btn.delete'),cls:'primary',value:true},{label:t('btn.cancel'),value:false}])
-  .then(function(ok){ if(ok!==true) return;
-    runs=runs.filter(function(x){return x.id!==id}); if(editingRun===id) resetForm();
-    if(editingRead&&editingRead.runId===id) editingRead=null;
-    persist(); renderAll(); });
-}
-function removeRead(runId,readId){
-  var r=runs.filter(function(x){return x.id===runId})[0]; if(!r) return;
-  var rd=r.readings.filter(function(x){return x.id===readId})[0]; if(!rd) return;
-  ask(t('del.read.title'), t('del.read.body',{w:fmtW(rd.weight,rd.unit),when:((rd.date||'')+' '+(rd.time||'')).trim()}),
-    [{label:t('btn.delete'),cls:'primary',value:true},{label:t('btn.cancel'),value:false}])
-  .then(function(ok){ if(ok!==true) return;
-    r.readings=r.readings.filter(function(x){return x.id!==readId});
-    if(editingRead&&editingRead.readId===readId) editingRead=null;
-    persist(); renderAll(); });
-}
+function closeModal(){ $('modal').classList.remove('on') }
 
-/* ---------- exports ---------- */
-function q(s){ s=String(s==null?'':s); return /[",\r\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s }
+/* ---------- export ---------- */
+function q(s){ s=String(s==null?'':s); return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s }
 function download(name,blob){
   var url=URL.createObjectURL(blob), a=document.createElement('a');
   a.href=url; a.download=name; a.rel='noopener';
   document.body.appendChild(a); a.click();
   setTimeout(function(){ URL.revokeObjectURL(url); if(a.parentNode) a.parentNode.removeChild(a) },2000);
 }
-function rowsForExport(){
-  var list=visible();
-  if(!list.length){ msg(t('msg.nothingToExport'),'err'); return null }
-  return list;
-}
-function detailedRows(list){
-  var out=[];
-  list.forEach(function(r){
-    var cum=cumList(r);
-    if(!cum.length){ out.push({run:r,read:null}); return }
-    cum.forEach(function(c){ out.push({run:r,read:c}) });
-  });
-  return out;
-}
 function r2(n){ return Math.round(n*100)/100 }
-function r6(n){ return Math.round(n*1e6)/1e6 }
-function csvText(list){
-  var L=[], tt=totalsOf(list);
-  L.push([t('xl.h.date'),t('xl.h.product'),t('xl.h.customer'),t('xl.h.batch'),t('xl.h.lot'),t('xl.h.in'),t('xl.h.inUnit'),t('xl.h.when'),t('xl.h.out'),t('xl.h.outUnit'),t('xl.h.cum'),t('xl.h.cumLoss'),t('xl.h.pct')].map(q).join(','));
-  detailedRows(list).forEach(function(x){
-    var r=x.run, c=x.read;
-    L.push([r.date,q(r.product),q(r.customer),q(r.batch),q(r.lot),r.inWeight,uLabel(r.inUnit), c?((c.date||'')+' '+(c.time||'')).trim():'', c?c.weight:'', c?uLabel(c.unit):'',
-            c?r2(c.outG):'', c?r2(c.lossG):'', c?fmt(c.pct,2):''].join(','));
+function stamp(){ var d=new Date(), m=d.getMonth()+1, dd=d.getDate();
+  return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(dd<10?'0':'')+dd }
+function wCols(){
+  var units={}, mixed=false, first=null;
+  recs.forEach(function(r){ units[r.unit]=1; if(first===null) first=r.unit });
+  mixed=Object.keys(units).length>1;
+  var useG = mixed || first!=='kg';
+  return {useG:useG, head:(useG?t('f.weight')+' ('+uLabel('g')+')':t('f.weight')+' ('+uLabel('kg')+')'),
+    val:function(r){ return useG?unitG(r):(+r.weight||0) }};
+}
+function kilosKg(r){ return kilosG(r)/1000 }
+function lossKg(r){ return lossG(r)/1000 }
+function exportList(){
+  if(!recs.length){ msg(t('msg.nothingToExport'),'err'); return null }
+  if(editing) cancelEdit();
+  return sortList(recs);
+}
+function csvText(){
+  var list=exportList(); if(!list) return null;
+  var tt=totalsOf(list), w=wCols(), L=[];
+  L.push([t('xl.h.item'),t('xl.h.bn'),w.head,t('xl.h.in'),t('xl.h.out'),t('xl.h.short'),t('xl.h.sort'),
+          t('xl.h.cartons'),t('xl.h.kilos')+' ('+uLabel('kg')+')',t('xl.h.loss')+' ('+uLabel('kg')+')',t('xl.h.pct'),t('xl.h.date'),t('xl.h.time')].map(q).join(','));
+  list.forEach(function(r){
+    L.push([q(r.item),q(r.bn),w.val(r),cnt(r,'in'),cnt(r,'out'),cnt(r,'short'),cnt(r,'sort'),
+            cartons(r),r2(kilosKg(r)),r2(lossKg(r)),fmt(lossPct(r),1),q(r.date),q(r.time)].join(','));
   });
-  L.push([t('xl.total'),'','','','','','','','','',r2(tt.out),r2(tt.loss),fmt(tt.pct,2)].map(q).join(','));
+  L.push([q(t('xl.total')),'','','','','','',tt.cartons,r2(tt.kilos/1000),r2(tt.lossK/1000),fmt(tt.pct,1),'',''].join(','));
   return '\uFEFF'+L.join('\r\n');
 }
-
-/* minimal XLSX writer: zip (stored) + spreadsheetML, multiple sheets */
+/* minimal XLSX writer: stored zip + spreadsheetML, two sheets */
 var CRCT=(function(){ var tb=new Uint32Array(256); for(var n=0;n<256;n++){ var c=n; for(var k=0;k<8;k++) c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1); tb[n]=c>>>0 } return tb })();
 function crc32(b){ var c=0xFFFFFFFF; for(var i=0;i<b.length;i++) c=CRCT[(c^b[i])&0xFF]^(c>>>8); return (c^0xFFFFFFFF)>>>0 }
 function zipStore(files){
@@ -1125,35 +807,39 @@ function sheetXml(rows,widths){
     '<sheetData>'+body+'</sheetData></worksheet>';
 }
 function xlsxBytes(list){
-  var tt=totalsOf(list);
-  var d=[], dh=[t('xl.h.date'),t('xl.h.product'),t('xl.h.customer'),t('xl.h.batch'),t('xl.h.lot'),t('xl.h.in'),t('xl.h.inUnit'),t('xl.h.when'),t('xl.h.out'),t('xl.h.outUnit'),t('xl.h.cum'),t('xl.h.cumLoss'),t('xl.h.pct')];
+  var tt=totalsOf(list), w=wCols(), d=[];
+  var dh=[t('xl.h.item'),t('xl.h.bn'),w.head,t('xl.h.in'),t('xl.h.out'),t('xl.h.short'),t('xl.h.sort'),
+          t('xl.h.cartons'),t('xl.h.kilos')+' ('+uLabel('kg')+')',t('xl.h.loss')+' ('+uLabel('kg')+')',t('xl.h.pct'),t('xl.h.date'),t('xl.h.time')];
   d.push(dh.map(function(h){ return {v:h,s:1} }));
-  detailedRows(list).forEach(function(x){
-    var r=x.run, c=x.read;
+  list.forEach(function(r){
     d.push([
-      {v:r.date,s:0},{v:r.product,s:0},{v:r.customer,s:0},{v:r.batch,s:0},{v:r.lot,s:0},
-      {v:r.inWeight,s:2},{v:uLabel(r.inUnit),s:0},
-      {v:c?((c.date||'')+' '+(c.time||'')).trim():'',s:0},
-      c?{v:c.weight,s:2}:null, c?{v:uLabel(c.unit),s:0}:null,
-      c?{v:r2(c.outG),s:2}:null, c?{v:r2(c.lossG),s:2}:null, c?{v:r6(c.pct/100),s:3}:null
+      {v:r.item,s:0},{v:r.bn,s:0},{v:w.val(r),s:2},
+      {v:cnt(r,'in'),s:2},{v:cnt(r,'out'),s:2},{v:cnt(r,'short'),s:2},{v:cnt(r,'sort'),s:2},
+      {v:cartons(r),s:2},{v:r2(kilosKg(r)),s:2},{v:r2(lossKg(r)),s:2},
+      {v:Math.round(lossPct(r)*10)/1000,s:3},{v:r.date,s:0},{v:r.time||'',s:0}
     ]);
   });
-  d.push([{v:t('xl.total'),s:4},{v:'',s:4},{v:'',s:4},{v:'',s:4},{v:'',s:4},{v:'',s:4},{v:'',s:4},{v:'',s:4},{v:'',s:4},{v:'',s:4},
-          {v:r2(tt.out),s:5},{v:r2(tt.loss),s:5},{v:r6(tt.pct/100),s:6}]);
-  var s=[], sh=[t('xl.h.date'),t('xl.h.product'),t('xl.h.customer'),t('xl.h.batch'),t('xl.h.lot'),t('xl.h.in'),t('xl.h.inUnit'),t('xl.h.totalOut'),t('xl.h.loss'),t('xl.h.pct'),t('xl.h.count'),t('xl.h.note')];
-  s.push(sh.map(function(h){ return {v:h,s:1} }));
+  var tot=[{v:t('xl.total'),s:4}];
+  for(var i=1;i<7;i++) tot.push({v:'',s:4});
+  tot.push({v:tt.cartons,s:5},{v:r2(tt.kilos/1000),s:5},{v:r2(tt.lossK/1000),s:5},{v:Math.round(tt.pct*10)/1000,s:6},{v:'',s:4},{v:'',s:4});
+  d.push(tot);
+
+  var groups={}, order=[];
   list.forEach(function(r){
-    var n=r.readings.length;
-    if(!n){
-      s.push([{v:r.date,s:0},{v:r.product,s:0},{v:r.customer,s:0},{v:r.batch,s:0},{v:r.lot,s:0},
-              {v:r.inWeight,s:2},{v:uLabel(r.inUnit),s:0},{v:0,s:2},null,null,{v:0,s:2},{v:t('xl.noReads'),s:0}]);
-    } else {
-      s.push([{v:r.date,s:0},{v:r.product,s:0},{v:r.customer,s:0},{v:r.batch,s:0},{v:r.lot,s:0},
-              {v:r.inWeight,s:2},{v:uLabel(r.inUnit),s:0},
-              {v:r2(runOutG(r)),s:2},{v:r2(runLossG(r)),s:2},{v:r6(runPct(r)/100),s:3},{v:n,s:2},{v:'',s:0}]);
-    }
+    var key=r.item||'—';
+    if(!groups[key]){ groups[key]={item:key,rows:[]}; order.push(key) }
+    groups[key].rows.push(r);
   });
-  s.push([{v:t('xl.total'),s:4},{v:'',s:4},{v:'',s:4},{v:'',s:4},{v:'',s:4},{v:'',s:4},{v:'',s:4},{v:r2(tt.out),s:5},{v:r2(tt.loss),s:5},{v:r6(tt.pct/100),s:6},{v:'',s:4},{v:'',s:4}]);
+  var s=[], sh=[t('xl.h.item'),t('xl.h.count'),t('xl.h.in'),t('xl.h.out'),t('xl.h.short'),t('xl.h.sort'),
+               t('xl.h.cartons'),t('xl.h.kilos')+' ('+uLabel('kg')+')',t('xl.h.loss')+' ('+uLabel('kg')+')',t('xl.h.pct')];
+  s.push(sh.map(function(h){ return {v:h,s:1} }));
+  order.forEach(function(key){
+    var g=groups[key], gt=totalsOf(g.rows);
+    s.push([{v:g.item,s:0},{v:gt.n,s:2},{v:gt.in,s:2},{v:gt.out,s:2},{v:gt.short,s:2},{v:gt.sort,s:2},
+            {v:gt.cartons,s:2},{v:r2(gt.kilos/1000),s:2},{v:r2(gt.lossK/1000),s:2},{v:Math.round(gt.pct*10)/1000,s:3}]);
+  });
+  s.push([{v:t('xl.total'),s:4},{v:tt.n,s:5},{v:tt.in,s:5},{v:tt.out,s:5},{v:tt.short,s:5},{v:tt.sort,s:5},
+          {v:tt.cartons,s:5},{v:r2(tt.kilos/1000),s:5},{v:r2(tt.lossK/1000),s:5},{v:Math.round(tt.pct*10)/1000,s:6}]);
   var styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
     '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'+
     '<fonts count="2"><font><sz val="11"/><color theme="1"/><name val="Calibri"/><family val="2"/></font>'+
@@ -1173,7 +859,7 @@ function xlsxBytes(list){
     '</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
   var wb='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
     '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
-    '<workbookPr/><sheets><sheet name="'+xe(t('xl.detailed'))+'" sheetId="1" r:id="rId1"/><sheet name="'+xe(t('xl.summary'))+'" sheetId="2" r:id="rId2"/></sheets></workbook>';
+    '<workbookPr/><sheets><sheet name="'+xe(t('xl.sheet1'))+'" sheetId="1" r:id="rId1"/><sheet name="'+xe(t('xl.sheet2'))+'" sheetId="2" r:id="rId2"/></sheets></workbook>';
   var wbRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
     '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
     '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'+
@@ -1196,90 +882,29 @@ function xlsxBytes(list){
     {name:'xl/workbook.xml',data:wb},
     {name:'xl/_rels/workbook.xml.rels',data:wbRels},
     {name:'xl/styles.xml',data:styles},
-    {name:'xl/worksheets/sheet1.xml',data:sheetXml(d,[12,20,16,14,12,13,11,20,13,11,19,21,10])},
-    {name:'xl/worksheets/sheet2.xml',data:sheetXml(s,[12,20,16,14,12,13,11,17,15,10,11,32])}
+    {name:'xl/worksheets/sheet1.xml',data:sheetXml(d,[22,10,15,10,10,10,10,11,14,14,12,12,9])},
+    {name:'xl/worksheets/sheet2.xml',data:sheetXml(s,[24,11,10,10,10,10,11,14,14,12])}
   ]);
 }
-
-/* ---------- wiring ---------- */
-$('langAr').addEventListener('click',function(){ setLang('ar') });
-$('langEn').addEventListener('click',function(){ setLang('en') });
-$('btnQuick').addEventListener('click',saveQuick);
-$('btnCancelEdit').addEventListener('click',function(){ resetForm(); renderAll() });
-['qIn','qOut'].forEach(function(id){
-  $(id).addEventListener('input',qPreview);
-  $(id).addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); saveQuick() } });
-});
-['inU','outU'].forEach(function(id){ $(id).addEventListener('change',function(){ syncUnitLabels(); qPreview(); }) });
-$('btnHelp').addEventListener('click',function(){ openTour(0) });
-$('tourNext').addEventListener('click',function(){ if(tourIdx>=TOUR_STEPS-1){ closeTour(true) } else { tourIdx++; renderTour() } });
-$('tourPrev').addEventListener('click',function(){ if(tourIdx>0){ tourIdx--; renderTour() } });
-$('tourSkip').addEventListener('click',function(){ closeTour(true) });
-$('tour').addEventListener('click',function(e){ if(e.target===$('tour')) closeTour(false) });
-$('list').addEventListener('click',function(e){
-  var b=e.target.closest('button[data-act]');
-  var card=e.target.closest('.run'); if(!card) return;
-  var runId=card.getAttribute('data-id');
-  if(b){
-    var a=b.getAttribute('data-act');
-    if(a==='editrun') startEditRun(runId);
-    else if(a==='delrun') removeRun(runId);
-    else if(a==='addread') addRead(runId);
-    else if(a==='delread'){ var row=b.closest('.rd'); removeRead(runId,row.getAttribute('data-read')); }
-    else if(a==='canceledit'){ editingRead=null; renderList(visible()); }
-    else if(a==='toggleread'){
-      var card2=e.target.closest('.run');
-      var f=card2.querySelector('.runform');
-      f.classList.toggle('on');
-      b.textContent=f.classList.contains('on')?t('q.hideRead'):t('q.addRead');
-      if(f.classList.contains('on')){ var w2=f.querySelector('.aw'); if(w2) w2.focus() }
-    }
-    return;
-  }
-  var row2=e.target.closest('.rd');
-  if(row2) startEditRead(runId,row2.getAttribute('data-read'));
-});
-$('list').addEventListener('input',function(e){
-  var card=e.target.closest('.run'); if(!card) return;
-  if(e.target.classList.contains('aw')||e.target.classList.contains('atime')||e.target.classList.contains('adate')) updatePreview(card.getAttribute('data-id'));
-});
-$('list').addEventListener('change',function(e){
-  var card=e.target.closest('.run'); if(!card) return;
-  if(e.target.classList.contains('au')) updatePreview(card.getAttribute('data-id'));
-});
-$('list').addEventListener('keydown',function(e){
-  if(e.key!=='Enter') return;
-  var card=e.target.closest('.run'); if(!card) return;
-  if(e.target.classList.contains('aw')||e.target.classList.contains('atime')){ e.preventDefault(); addRead(card.getAttribute('data-id')) }
-});
-$('sortSel').addEventListener('change',function(){ sortMode=this.value; renderAll() });
-$('fFrom').addEventListener('change',function(){ filt.from=this.value; renderAll() });
-$('fTo').addEventListener('change',function(){ filt.to=this.value; renderAll() });
-$('fProduct').addEventListener('change',function(){ filt.product=this.value; renderAll() });
-$('fCustomer').addEventListener('change',function(){ filt.customer=this.value; renderAll() });
-$('fBatch').addEventListener('change',function(){ filt.batch=this.value; renderAll() });
-$('fLot').addEventListener('change',function(){ filt.lot=this.value; renderAll() });
-$('fSearch').addEventListener('input',function(){ filt.q=this.value.trim(); renderAll() });
-$('btnClearFilter').addEventListener('click',function(){
-  filt={from:'',to:'',product:'',customer:'',batch:'',lot:'',q:''};
-  $('fFrom').value=''; $('fTo').value=''; $('fProduct').value=''; $('fCustomer').value='';
-  $('fBatch').value=''; $('fLot').value=''; $('fSearch').value=''; renderAll();
-});
-
-$('btnCsv').addEventListener('click',function(){
-  var list=rowsForExport(); if(!list) return;
-  download(t('file.csv',{d:todayStr()}), new Blob([csvText(list)],{type:'text/csv;charset=utf-8'})); stampBackup();
-});
-$('btnXlsx').addEventListener('click',function(){
-  var list=rowsForExport(); if(!list) return;
-  download(t('file.xlsx',{d:todayStr()}), new Blob([xlsxBytes(list)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})); stampBackup();
-});
-$('btnJson').addEventListener('click',function(){
-  if(!runs.length){ msg(t('msg.noData'),'err'); return }
-  var data={app:'hasr-lost',version:2,exportedAt:new Date().toISOString(),count:runs.length,runs:runs};
-  download(t('file.json',{d:todayStr()}), new Blob([JSON.stringify(data,null,1)],{type:'application/json'})); stampBackup();
-});
-/* ---------- import: JSON backup / XLSX / CSV ---------- */
+function doXlsx(){
+  var list=exportList(); if(!list) return;
+  var bytes=xlsxBytes(list);
+  download(t('file.xlsx',{d:stamp()}), new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+  impMsg(t('msg.exported',{n:list.length}),'ok');
+}
+function doCsv(){
+  var txt=csvText(); if(txt===null) return;
+  download(t('file.csv',{d:stamp()}), new Blob([txt],{type:'text/csv;charset=utf-8'}));
+  impMsg(t('msg.exported',{n:recs.length}),'ok');
+}
+function doJson(){
+  if(!recs.length){ msg(t('msg.noData'),'err'); impMsg(t('msg.noData'),'err'); return }
+  var payload={app:'hasr-lost',v:3,exportedAt:new Date().toISOString(),lang:LANG,rows:recs};
+  download(t('file.json',{d:stamp()}), new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  lsSet(BKEY,new Date().toISOString()); renderBackupLine();
+  impMsg(t('msg.exported',{n:recs.length}),'ok');
+}
+/* ---------- import ---------- */
 function impMsg(text,cls){
   var el=$('impMsg'); if(!el) return;
   el.className='impmsg '+(cls||''); el.textContent=text||'';
@@ -1293,7 +918,6 @@ function decodeXml(s){
 }
 function xmlTexts(x){ var out=[], re=/<t[^>]*>([\s\S]*?)<\/t>/g, m; while((m=re.exec(x))) out.push(decodeXml(m[1])); return out.join('') }
 function colIdx(letters){ var n=0; for(var i=0;i<letters.length;i++) n=n*26+(letters.charCodeAt(i)-64); return n-1 }
-
 function unzipEntries(buf){
   var dv=new DataView(buf), u8=new Uint8Array(buf), eocd=-1;
   for(var i=u8.length-22;i>=0&&i>u8.length-66000;i--){ if(dv.getUint32(i,true)===0x06054b50){ eocd=i; break } }
@@ -1312,7 +936,7 @@ function unzipEntries(buf){
   }
   return out;
 }
-/* pure-JS raw DEFLATE (fallback when DecompressionStream is missing) */
+/* pure-JS raw DEFLATE fallback (no DecompressionStream) */
 function inflateRaw(data){
   var pos=0,bb=0,bc=0;
   function getBit(){ if(bc===0){ bb=data[pos++]; bc=8 } var b=bb&1; bb>>=1; bc--; return b }
@@ -1375,7 +999,7 @@ function inflateRaw(data){
         var sym=decode(clTree);
         if(sym<16) lens.push(sym);
         else if(sym===16){ var prev=lens[lens.length-1], r1=3+getBits(2); while(r1--) lens.push(prev) }
-        else if(sym===17){ var r2=3+getBits(3); while(r2--) lens.push(0) }
+        else if(sym===17){ var r2b=3+getBits(3); while(r2b--) lens.push(0) }
         else { var r3=11+getBits(7); while(r3--) lens.push(0) }
       }
       lit=build(lens.slice(0,hlit)); dist=build(lens.slice(hlit));
@@ -1397,7 +1021,6 @@ function inflateRaw(data){
   for(var z=0;z<outLen;z++) res[z]=out[z]&255;
   return res;
 }
-
 function entryText(e){
   if(!e) return Promise.reject(new Error('missing'));
   var dec=new TextDecoder('utf-8');
@@ -1409,7 +1032,7 @@ function entryText(e){
       var stream=new Blob([e.raw]).stream().pipeThrough(ds);
       return new Response(stream).arrayBuffer().then(function(ab){ return dec.decode(ab) })
         .catch(function(){ return dec.decode(inflateRaw(e.raw)) });
-    }catch(err){ /* fall through to the JS inflater */ }
+    }catch(err){}
   }
   try{ return Promise.resolve(dec.decode(inflateRaw(e.raw))) }
   catch(err){ return Promise.reject(new Error('zip-unsupported')) }
@@ -1470,148 +1093,304 @@ function parseWorkbook(buf){
     });
   });
 }
+function normHead(s){
+  return String(s==null?'':s).replace(/[\u064B-\u0652\u0640]/g,'').replace(/[()%\[\]:؛،.,]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+}
 var HK={
-  date:['التاريخ','date'], product:['المنتج','المنتج / الخط','product','product / line'],
-  customer:['العميل','customer'], batch:['رقم الباتش','batch','batch no.'], lot:['رقم اللوت','lot','lot no.'],
-  inW:['الوزن الداخل','input weight'], inU:['وحدة الداخل','input unit'],
-  when:['تاريخ ووقت القراءة','reading date & time','reading date and time'],
-  outW:['الوزن الخارج','output weight'], outU:['وحدة الخارج','output unit'],
-  pct:['النسبة %','loss %']
+  item:['العميل الصنف','العميل/الصنف','العميل الصنف ','العميل','الصنف','item','customer item','customer','product','المنتج'],
+  bn:['bn','b n','رقم bn','الباتش','batch','batch no'],
+  weight:['الوزن','وزن','weight','unit weight','وزن الوحدة'],
+  ci:['الدخول','دخول','in','total in'],
+  co:['الخروج','خروج','out','total out'],
+  cs:['العجز','عجز','short','shortage'],
+  cf:['الفرز','فرز','sorted','sorting','sort'],
+  cartons:['الكراتين','كراتين','cartons','carton'],
+  kilos:['الكيلو','كيلو','kilos','kgs','kg'],
+  loss:['الفاقد','فاقد','loss'],
+  pct:['نسبة الفاقد','نسبة الفاقد %','loss %','loss pct','pct'],
+  date:['التاريخ','تاريخ','date'],
+  time:['الوقت','وقت','الساعة','time','hour']
 };
 function headerMap(hdr){
-  var map={};
-  (hdr||[]).forEach(function(h,i){
-    var s=String(h==null?'':h).trim().toLowerCase();
-    Object.keys(HK).forEach(function(k){
-      if(map[k]!=null) return;
-      for(var j=0;j<HK[k].length;j++){ if(s===HK[k][j].toLowerCase()){ map[k]=i; return } }
-    });
-  });
-  return map;
-}
-function unitCode(v){
-  var s=String(v==null?'':v).trim().toLowerCase();
-  if(s==='جم'||s==='جرام'||s==='g'||s==='gram'||s==='grams') return 'g';
-  if(s==='كجم'||s==='كيلو'||s==='kg'||s==='kgs'||s==='kilogram'||s==='kilograms') return 'kg';
-  if(s==='طن'||s==='t'||s==='ton'||s==='tons'||s==='tonne') return 't';
-  return '';
-}
-function rowsToRuns(rows){
-  if(!rows||!rows.length) return [];
-  var hm=headerMap(rows[0]);
-  if(hm.date==null||hm.inW==null) throw new Error('no-headers');
-  var map={}, order=[];
-  for(var i=1;i<rows.length;i++){
-    var r=rows[i]; if(!r) continue;
-    var d=String(r[hm.date]==null?'':r[hm.date]).trim();
-    if(!isDate(d)) continue;
-    var inW=num(r[hm.inW]); if(!isFinite(inW)||inW<=0) continue;
-    var prod=hm.product!=null?String(r[hm.product]==null?'':r[hm.product]).trim():'';
-    var inU=unitCode(r[hm.inU])||'g';
-    var cust=hm.customer!=null?String(r[hm.customer]==null?'':r[hm.customer]).trim():'';
-    var bat=hm.batch!=null?String(r[hm.batch]==null?'':r[hm.batch]).trim():'';
-    var lot=hm.lot!=null?String(r[hm.lot]==null?'':r[hm.lot]).trim():'';
-    var key=[d,prod,cust,bat,lot,inW,inU].join('\u0001');
-    var run=map[key];
-    if(!run){ run={id:uid(),date:d,product:prod,customer:cust,batch:bat,lot:lot,inWeight:inW,inUnit:inU,readings:[],createdAt:Date.now()+order.length}; map[key]=run; order.push(run) }
-    var ow=hm.outW!=null?num(r[hm.outW]):NaN;
-    if(isFinite(ow)&&ow>=0){
-      var when=hm.when!=null?String(r[hm.when]==null?'':r[hm.when]).trim():'';
-      var rd=isDate(when.slice(0,10))?when.slice(0,10):d;
-      var tm=/^\d{1,2}:\d{2}/.test(when.slice(11))?when.slice(11,16):'';
-      run.readings.push({id:uid(),date:rd,time:tm,weight:ow,unit:unitCode(r[hm.outU])||inU,createdAt:Date.now()+run.readings.length});
+  var map={}, used={};
+  for(var k in HK){
+    var alts=HK[k];
+    for(var i=0;i<hdr.length;i++){
+      if(used[i]) continue;
+      var h=normHead(hdr[i]);
+      if(!h) continue;
+      for(var j=0;j<alts.length;j++){
+        var a=normHead(alts[j]);
+        if(h===a || (a.length>3 && h.indexOf(a)===0)){ map[k]=i; used[i]=1; break }
+      }
+      if(map[k]!=null) break;
     }
   }
-  return order;
+  return map;
+}
+function parseWeightCell(v){
+  var s=String(v==null?'':v), unit='g';
+  if(/كجم|كيلو\s*جرام|kgs?|kilogram/i.test(s)) unit='kg';
+  var n=parseFloat(s.replace(/[^\d.\-]/g,''));
+  return {w:isFinite(n)?n:0, unit:unit};
+}
+function recsFromRows(rows){
+  var out=[], map=null, start=0;
+  for(var i=0;i<Math.min(rows.length,12);i++){
+    var m=headerMap(rows[i]||[]);
+    if(m.item!=null||m.bn!=null||m.ci!=null||m.weight!=null){ map=m; start=i+1; break }
+  }
+  if(!map) return out;
+  for(var r=start;r<rows.length;r++){
+    var row=rows[r]||[];
+    var item=String(map.item!=null?(row[map.item]||''):'').trim();
+    var bn=String(map.bn!=null?(row[map.bn]||''):'').trim();
+    var wt=parseWeightCell(map.weight!=null?row[map.weight]:'');
+    var o={item:item,bn:bn,weight:wt.w,unit:wt.unit,
+      c:{in:map.ci!=null?row[map.ci]:0, out:map.co!=null?row[map.co]:0, short:map.cs!=null?row[map.cs]:0, sort:map.cf!=null?row[map.cf]:0},
+      date:map.date!=null?String(row[map.date]||''):'',
+      time:map.time!=null?normTime(row[map.time]):''};
+    var low=normHead(item);
+    if(low==='الاجمالي'||low==='الإجمالي'||low==='total'||low==='sum') continue;
+    var rec=normalize(o);
+    if(!rec) continue;
+    if(!rec.weight && map.kilos!=null){ /* leave as-is */ }
+    out.push(rec);
+  }
+  return out;
 }
 function parseCsvText(text){
-  text=String(text).replace(/^\uFEFF/,'');
+  text=String(text||'').replace(/^\uFEFF/,'');
+  var delim=',';
+  var firstLine=text.split(/\r?\n/)[0]||'';
+  if(firstLine.indexOf(';')>firstLine.indexOf(',')) delim=';';
+  else if(firstLine.indexOf('\t')>firstLine.indexOf(',')) delim='\t';
   var rows=[], row=[], cur='', inQ=false;
   for(var i=0;i<text.length;i++){
     var ch=text[i];
     if(inQ){
       if(ch==='"'){ if(text[i+1]==='"'){ cur+='"'; i++ } else inQ=false }
       else cur+=ch;
-    } else if(ch==='"') inQ=true;
-    else if(ch===','){ row.push(cur); cur='' }
-    else if(ch==='\n'){ row.push(cur); rows.push(row); row=[]; cur='' }
-    else if(ch!=='\r') cur+=ch;
+    } else {
+      if(ch==='"') inQ=true;
+      else if(ch===delim){ row.push(cur); cur='' }
+      else if(ch==='\n'){ row.push(cur); rows.push(row); row=[]; cur='' }
+      else if(ch==='\r'){}
+      else cur+=ch;
+    }
   }
   if(cur!==''||row.length){ row.push(cur); rows.push(row) }
   return rows;
 }
-function parseJsonBackup(text){
-  var data=JSON.parse(text);
-  var arr=Array.isArray(data)?data:(data&&Array.isArray(data.runs)?data.runs:(data&&Array.isArray(data.rows)?data.rows:null));
-  if(!arr) throw new Error('shape');
-  var isRuns=arr.some(function(x){ return x && Array.isArray(x.readings) });
-  return (isRuns? arr.map(normRun) : migrateV1(arr)).filter(Boolean);
-}
 function finishImport(list){
-  var norm=(list||[]).map(normRun).filter(Boolean);
-  var reads=0; norm.forEach(function(r){ reads+=r.readings.length });
-  if(!norm.length){ impMsg(t('msg.noValid'),'err'); return }
-  ask(t('imp.title',{n:norm.length,r:reads,rw:wRun(norm.length),dw:wRead(reads)}), t('imp.body'),
-    [{label:t('imp.merge'),cls:'primary',value:'merge'},{label:t('imp.replace'),value:'replace'},{label:t('btn.cancel'),value:null}])
-  .then(function(v){
-    if(!v) return;
-    if(v==='replace'){ runs=norm }
-    else { var ids={}; runs.forEach(function(r){ ids[r.id]=1 }); norm.forEach(function(r){ if(ids[r.id]) r.id=uid(); runs.push(r) }) }
-    persist(); resetForm(); renderAll();
-    impMsg(t('msg.imported',{n:norm.length,r:reads,rw:wRun(norm.length),dw:wRead(reads)}),'ok');
-  });
+  if(!list||!list.length) return impMsg(t('msg.noValid'),'err');
+  ask(t('imp.title',{n:list.length}), t('imp.body'), [
+    {label:t('imp.merge'), cls:'primary', fn:function(){ applyImport(list,false) }},
+    {label:t('imp.replace'), cls:'ghost', fn:function(){ applyImport(list,true) }},
+    {label:t('btn.cancel'), cls:'ghost'}
+  ]);
+}
+function applyImport(list,replace){
+  if(replace) recs=list.slice();
+  else recs=recs.concat(list);
+  persist(); renderAll();
+  impMsg(t('msg.imported',{n:list.length}),'ok');
 }
 function handleImportFile(file){
-  impMsg(t('imp.reading'),'');
-  file.arrayBuffer().then(function(buf){
+  if(!file) return;
+  impMsg(t('imp.reading'));
+  var name=String(file.name||'').toLowerCase();
+  var reader=new FileReader();
+  reader.onerror=function(){ impMsg(t('msg.badFile'),'err') };
+  if(/\.json$/.test(name)){
+    reader.onload=function(){
+      var parsed=null;
+      try{ var o=JSON.parse(String(reader.result)); var arr=o.rows||(Object.prototype.toString.call(o)==='[object Array]'?o:null);
+        if(arr){ parsed=[]; for(var i=0;i<arr.length;i++){ var r=normalize(arr[i]); if(r) parsed.push(r) } } }catch(e){}
+      if(!parsed) return impMsg(t('msg.badFile'),'err');
+      finishImport(parsed);
+    };
+    reader.readAsText(file,'utf-8');
+    return;
+  }
+  if(/\.csv$/.test(name)||/\.txt$/.test(name)){
+    reader.onload=function(){ finishImport(recsFromRows(parseCsvText(String(reader.result)))) };
+    reader.readAsText(file,'utf-8');
+    return;
+  }
+  reader.onload=function(){
+    var buf=reader.result;
     var u8=new Uint8Array(buf);
-    if(u8.length>4&&u8[0]===0x50&&u8[1]===0x4B){
-      return parseWorkbook(buf).then(function(sheets){
-        if(!sheets.length) throw new Error('no-sheets');
-        var pick=null;
-        sheets.forEach(function(s){ if(/تفصيلي|detailed/i.test(s.name)) pick=s });
-        pick=pick||sheets[0];
-        var got=rowsToRuns(pick.rows);
-        if(!got.length){
-          for(var i=0;i<sheets.length&&!got.length;i++){ if(sheets[i]!==pick) got=rowsToRuns(sheets[i].rows) }
-        }
-        finishImport(got);
-      });
+    if(!(u8[0]===0x50&&u8[1]===0x4B)){
+      var txt='';
+      try{ txt=new TextDecoder('utf-8').decode(u8) }catch(e){}
+      var rows=txt?recsFromRows(parseCsvText(txt)):null;
+      if(rows&&rows.length) return finishImport(rows);
+      return impMsg(t('msg.badFile'),'err');
     }
-    var text=new TextDecoder('utf-8').decode(u8), trimmed=text.trim();
-    if(trimmed.charAt(0)==='{'||trimmed.charAt(0)==='['){ finishImport(parseJsonBackup(trimmed)); return }
-    finishImport(rowsToRuns(parseCsvText(text)));
-  }).catch(function(err){
-    var code=err&&err.message;
-    impMsg(code==='zip-unsupported'||code==='zip-method'?t('msg.zipUnsupported'):t('msg.badFile'),'err');
-  });
+    parseWorkbook(buf).then(function(sheets){
+      if(!sheets.length) return impMsg(t('msg.badFile'),'err');
+      var best=null;
+      for(var i=0;i<sheets.length;i++){
+        var rr=recsFromRows(sheets[i].rows||[]);
+        if(rr.length && (!best||rr.length>best.length)) best=rr;
+      }
+      if(!best||!best.length) return impMsg(t('msg.noValid'),'err');
+      finishImport(best);
+    }).catch(function(e){
+      impMsg(e&&/zip-unsupported/.test(String(e.message))?t('msg.zipUnsupported'):t('msg.badFile'),'err');
+    });
+  };
+  reader.readAsArrayBuffer(file);
 }
-$('fileImport').addEventListener('change',function(e){
-  var f=e.target.files&&e.target.files[0];
-  if(f) handleImportFile(f);
-  e.target.value='';
+
+/* ---------- legacy ---------- */
+var LEGACY=null;
+function loadLegacy(){
+  var found=[];
+  OLDKEYS.forEach(function(k){
+    var raw=lsGet(k); if(!raw) return;
+    try{
+      var o=JSON.parse(raw);
+      var arr=o.rows||o.runs||(Object.prototype.toString.call(o)==='[object Array]'?o:null);
+      if(arr&&arr.length) found=found.concat(arr);
+    }catch(e){}
+  });
+  if(!found.length) return;
+  LEGACY=found;
+  $('legacyText').textContent=t('legacy.text',{n:found.length});
+  $('legacyBox').style.display='block';
+}
+function downloadLegacy(){
+  if(!LEGACY||!LEGACY.length) return;
+  var keys={}, L=[];
+  LEGACY.forEach(function(o){ for(var k in o) keys[k]=1 });
+  var cols=Object.keys(keys);
+  L.push(cols.map(q).join(','));
+  LEGACY.forEach(function(o){ L.push(cols.map(function(k){ var v=o[k]; if(v&&typeof v==='object') v=JSON.stringify(v); return q(v) }).join(',')) });
+  download(t('file.legacy',{d:stamp()}), new Blob(['\uFEFF'+L.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+}
+
+/* ---------- language ---------- */
+function applyI18n(){
+  var els=document.querySelectorAll('[data-i18n]');
+  for(var i=0;i<els.length;i++) els[i].textContent=t(els[i].getAttribute('data-i18n'));
+  var ph=document.querySelectorAll('[data-i18n-ph]');
+  for(var j=0;j<ph.length;j++) ph[j].setAttribute('placeholder',t(ph[j].getAttribute('data-i18n-ph')));
+  var ar=document.querySelectorAll('[data-i18n-aria]');
+  for(var k=0;k<ar.length;k++) ar[k].setAttribute('aria-label',t(ar[k].getAttribute('data-i18n-aria')));
+  if(editing){ $('formTitle').textContent=t('f.edit'); $('btnAdd').textContent=t('btn.saveEdit'); $('btnCancelEdit').textContent=t('btn.cancelEdit') }
+  syncWeightLabel();
+}
+function setLang(l){
+  LANG=(l==='en')?'en':'ar';
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=(LANG==='ar')?'rtl':'ltr';
+  $('langAr').className=(LANG==='ar')?'on':'';
+  $('langEn').className=(LANG==='en')?'on':'';
+  lsSet(LKEY,LANG);
+  applyI18n(); renderAll();
+}
+
+/* ---------- tour ---------- */
+var TOUR_STEPS=5, tourIdx=0;
+function tourArt(i){
+  var art=[
+    '<svg viewBox="0 0 120 70" width="150" height="88"><rect x="8" y="10" width="104" height="16" rx="5" fill="#eef2ee"/><rect x="12" y="14" width="52" height="8" rx="3" fill="#c9d8ce"/><rect x="8" y="32" width="104" height="16" rx="5" fill="#eef2ee"/><rect x="70" y="36" width="36" height="8" rx="3" fill="#0f6b46" opacity=".7"/><rect x="8" y="54" width="104" height="10" rx="5" fill="#f6f8f5"/></svg>',
+    '<svg viewBox="0 0 120 70" width="150" height="88"><circle cx="60" cy="34" r="24" fill="#eef7f1" stroke="#0f6b46" stroke-width="2"/><text x="60" y="41" font-size="18" font-weight="700" text-anchor="middle" fill="#0f6b46" font-family="sans-serif">50</text><text x="60" y="66" font-size="9" text-anchor="middle" fill="#5f6f66" font-family="sans-serif">g</text></svg>',
+    '<svg viewBox="0 0 120 70" width="150" height="88"><g fill="#0f6b46"><rect x="10" y="18" width="22" height="18" rx="4"/><rect x="36" y="18" width="22" height="18" rx="4"/><rect x="62" y="18" width="22" height="18" rx="4"/><rect x="88" y="18" width="22" height="18" rx="4"/></g><g fill="#b3261e" opacity=".85"><rect x="10" y="42" width="22" height="14" rx="4"/><rect x="36" y="42" width="22" height="14" rx="4"/><rect x="62" y="42" width="22" height="14" rx="4"/><rect x="88" y="42" width="22" height="14" rx="4"/></g></svg>',
+    '<svg viewBox="0 0 120 70" width="150" height="88"><rect x="12" y="16" width="96" height="10" rx="5" fill="#eef2ee"/><rect x="12" y="32" width="70" height="10" rx="5" fill="#0f6b46" opacity=".75"/><rect x="12" y="48" width="40" height="10" rx="5" fill="#b3261e" opacity=".7"/></svg>',
+    '<svg viewBox="0 0 120 70" width="150" height="88"><rect x="26" y="8" width="68" height="54" rx="7" fill="#eef7f1" stroke="#0f6b46" stroke-width="2"/><path d="M60 20v22m0 0l-8-8m8 8l8-8" stroke="#0f6b46" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="44" y="50" width="32" height="4" rx="2" fill="#0f6b46" opacity=".5"/></svg>'
+  ];
+  return art[i]||art[0];
+}
+function renderTour(){
+  $('tourArt').innerHTML=tourArt(tourIdx);
+  $('tourStep').textContent=t('tour.step',{n:tourIdx+1,m:TOUR_STEPS});
+  $('tourTitle').textContent=t('tour.'+(tourIdx+1)+'.t');
+  $('tourBody').textContent=t('tour.'+(tourIdx+1)+'.b');
+  $('tourPrev').textContent=t('tour.prev');
+  $('tourNext').textContent=(tourIdx>=TOUR_STEPS-1)?t('tour.done'):t('tour.next');
+  $('tourSkip').textContent=t('tour.skip');
+  $('tourPrev').style.visibility=tourIdx?'visible':'hidden';
+}
+function openTour(i){ tourIdx=i||0; renderTour(); $('tour').classList.add('on') }
+function closeTour(done){
+  $('tour').classList.remove('on');
+  if(done) lsSet('hasr_tour_done','1');
+}
+
+/* ---------- wiring ---------- */
+$('langAr').addEventListener('click',function(){ setLang('ar') });
+$('langEn').addEventListener('click',function(){ setLang('en') });
+$('btnAdd').addEventListener('click',saveForm);
+$('btnCancelEdit').addEventListener('click',function(){ cancelEdit(); renderAll() });
+['inItem','inBn'].forEach(function(id){
+  $(id).addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); saveForm() } });
 });
-
-/* ---------- app shell: installable + offline (single-file build only) ---------- */
-
+$('inWeight').addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); saveForm() } });
+$('inUnit').addEventListener('change',syncWeightLabel);
+$('list').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-act]'); if(!b) return;
+  var card=e.target.closest('.ws'); if(!card) return;
+  var id=card.getAttribute('data-id'), a=b.getAttribute('data-act');
+  if(a==='inc') bump(id,b.getAttribute('data-k'),1);
+  else if(a==='dec') bump(id,b.getAttribute('data-k'),-1);
+  else if(a==='edit') startEdit(id);
+  else if(a==='del') askDelete(id);
+});
+$('sortSel').addEventListener('change',function(){ sortMode=this.value; renderList() });
+$('fSearch').addEventListener('input',function(){ filt.q=this.value; renderList(); renderCount() });
+$('fFrom').addEventListener('change',function(){ filt.from=this.value; renderList(); renderCount() });
+$('fTo').addEventListener('change',function(){ filt.to=this.value; renderList(); renderCount() });
+$('fFromT').addEventListener('change',function(){ filt.fromT=this.value; renderList(); renderCount() });
+$('fToT').addEventListener('change',function(){ filt.toT=this.value; renderList(); renderCount() });
+$('fItem').addEventListener('change',function(){ filt.item=this.value; renderList(); renderCount() });
+$('fBn').addEventListener('change',function(){ filt.bn=this.value; renderList(); renderCount() });
+$('btnClearFilter').addEventListener('click',function(){
+  filt={from:'',to:'',fromT:'',toT:'',item:'',bn:'',q:''};
+  $('fSearch').value=''; $('fFrom').value=''; $('fTo').value=''; $('fFromT').value=''; $('fToT').value='';
+  renderPickers(); renderList(); renderCount();
+});
+$('btnXlsx').addEventListener('click',doXlsx);
+$('btnCsv').addEventListener('click',doCsv);
+$('btnJson').addEventListener('click',doJson);
+$('fileImport').addEventListener('change',function(){ var f=this.files&&this.files[0]; this.value=''; handleImportFile(f) });
+$('btnLegacy').addEventListener('click',downloadLegacy);
+$('btnHelp').addEventListener('click',function(){ openTour(0) });
+$('tourNext').addEventListener('click',function(){ if(tourIdx>=TOUR_STEPS-1) closeTour(true); else { tourIdx++; renderTour() } });
+$('tourPrev').addEventListener('click',function(){ if(tourIdx>0){ tourIdx--; renderTour() } });
+$('tourSkip').addEventListener('click',function(){ closeTour(true) });
+$('tour').addEventListener('click',function(e){ if(e.target===$('tour')) closeTour(false) });
+$('modal').addEventListener('click',function(e){ if(e.target===$('modal')) closeModal() });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ closeModal(); closeTour(false) } });
 
 /* ---------- boot ---------- */
-(function(){
-  var saved=null; try{ saved=localStorage.getItem(LKEY) }catch(e){}
-  LANG=(saved==='en'?'en':'ar');
-  applyI18n(); resetForm();
-  loadAll().then(function(res){
-    if(res.rows){ runs=migrateV1(res.rows); }
-    else { runs=(res.runs||[]).map(normRun).filter(Boolean); }
+function boot(){
+  LANG=lsGet(LKEY)==='en'?'en':'ar';
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=(LANG==='ar')?'rtl':'ltr';
+  $('langAr').className=(LANG==='ar')?'on':'';
+  $('langEn').className=(LANG==='en')?'on':'';
+  applyI18n();
+  idbGet(function(raw){
+    var data=parseData(raw);
+    if(!data) data=parseData(lsGet(KEY));
+    if(data&&data.length) storeMode='idb';
+    recs=data||[];
+    var lw=lsGet('hasr_last_weight');
+    $('inDate').value=today();
+    $('inTime').value=nowTime();
+    $('inUnit').value=lsGet('hasr_last_unit')==='kg'?'kg':'g';
+    if(lw) $('inWeight').value=lw;
+    syncWeightLabel();
+    loadLegacy();
     renderAll();
-    setStatus(runs.length?(idbOK?t('status.saved'):t('status.fallback')):t('status.ready'));
-    if(res.rows && runs.length) persist();
-    var done=null; try{ done=localStorage.getItem('hasr_tour_done') }catch(e){}
-    if(!done) setTimeout(function(){ openTour(0) },400);
-  }).catch(function(){
-    runs=(lsGet(KEY)||[]).map(normRun).filter(Boolean); renderAll(); setStatus(t('status.fallback'));
+    setStatus(recs.length?'status.saved':'status.ready');
+    if(!lsGet('hasr_tour_done')) setTimeout(function(){ openTour(0) },700);
   });
-})();
+}
+boot();
 })();
 </script>
 

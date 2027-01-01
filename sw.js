@@ -1,6 +1,6 @@
 /* حساب الفاقد — كاش أوفلاين، محصور في نطاق التطبيق ده بس.
-   لو حدّثت الملفات، غيّر رقم النسخة تحت (v3 -> v4). */
-const CACHE = 'hasr-lost-v3';
+   لو حدّثت الملفات، غيّر رقم النسخة تحت (v4 -> v5). */
+const CACHE = 'hasr-lost-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (e) => {
